@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코트 노트</title>
+<meta name="description" content="영상 하루마다, 사람마다 카드 하나. 서브·포핸드를 프로·숙련 선수와 겹쳐 보고 고칠 점을 보여 줘요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="코트 노트 — 테니스 영상 분석">
+<meta property="og:description" content="영상 하루마다, 사람마다 카드 하나. 서브·포핸드를 프로·숙련 선수와 겹쳐 보고 고칠 점을 보여 줘요.">
+<meta property="og:url" content="https://sgmath12.github.io/court-note/">
+<meta property="og:image" content="https://sgmath12.github.io/court-note/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>/* 화면 점검(pipelines/site/check_site.py)이 읽는 오류 기록 — 사용자에겐 아무 영향 없음 */
+window.__errs = []; addEventListener('error', e => __errs.push(e.message ? 'error: ' + e.message : 'load: ' + (e.target && (e.target.currentSrc || e.target.src || e.target.href) || '?')), true);
+addEventListener('unhandledrejection', e => __errs.push('promise: ' + (e.reason && e.reason.message || e.reason)));
+{ const ce = console.error; console.error = (...a) => { __errs.push('console: ' + a.map(x => x && x.message || x).join(' ')); ce.apply(console, a); }; }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 아마추어가 자기 테니스를 보는 개인 분석 노트
+   IDEA 하드 코트 위 중계 화면. 코트 파랑 바닥, 흰 선, 공 노랑이 '나'. 탭 = 중계 그래픽의 화면 전환
+   PICTURE 탭마다 하나: 서브 = 나와 프로를 겹친 3D, 포핸드 = 프로 포핸드 3D와 라켓 궤적, 통계 = 포인트가 끝난 방식 막대 + 타점 지도
+   COLOUR 코트 파랑 #17407a, 흰 선, 공 노랑 #d7f238, 아래쪽은 흰 바탕+먹색+코트 파랑
+   TYPE Archivo 112/800 숫자 + IBM Plex Sans KR 본문·제목
+   LAYOUT 위: 탭 막대(고정). 서브·포핸드: 캔버스 전체 폭, 제목 왼쪽 위, 카드 오른쪽 아래. 통계: 결론 제목 + 큰 숫자 줄 + 차트 두 칸 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0d1b2e,#e8eef7);--soft:light-dark(#4a5a70,#9fb0c6);--line:light-dark(#d9e0ea,#22324a);--court:#17407a;--ball:#d7f238;--blue:light-dark(#1f5aa6,#7fb0ff);--tint:light-dark(#f2f6fb,#111f33);--err:light-dark(#9db3d1,#3b5578);--err2:light-dark(#c3d1e4,#2b4262);--band:light-dark(#dde7f3,#1d3352)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.num{font-family:Archivo,"IBM Plex Sans KR",sans-serif;font-variation-settings:"wdth" 112;font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px max(5vw,16px);background:#0f2f5c;color:#fff}
+.top .brand{margin-right:auto;color:inherit;text-decoration:none}.top b{font-size:17px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:#d6e2f3;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ball);color:#0d1b2e;font-weight:700}
+.tabs button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.top a{font-size:14px;color:#d6e2f3;padding:8px 4px}
+.hauth{position:relative;margin-left:6px}
+.hbtn{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #6f8fbf;background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+.hbtn:hover{border-color:#fff}.hbtn:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.hmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:grid;gap:8px;min-width:220px;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.hmenu[hidden]{display:none}
+.hmenu button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.hmenu .kakao{background:#FEE500;color:#191919;border-color:#FEE500}.hmenu .google{background:#fff;color:#1f1f1f}
+.hmenu small{font-size:12px;color:var(--soft)}
+.board{max-width:860px}
+.bbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.bkinds{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.bkinds button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bkinds button[aria-pressed=true]{background:var(--court);color:#fff;border-color:var(--court)}
+#bForm{display:grid;gap:12px}#bForm[hidden]{display:none}
+#bForm .f{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+#bForm select,#bForm input,#bForm textarea,#cForm textarea{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#bForm select,#bForm input{min-height:44px;padding:0 10px}
+#bForm textarea{resize:vertical;min-height:140px;line-height:1.55}
+.blist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.blist li{border-bottom:1px solid var(--line)}
+.blist li.empty{padding:24px 4px}
+.blist a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 4px;color:var(--ink);text-decoration:none}
+.blist a:hover b{text-decoration:underline}
+.blist b{font-size:16px}
+.blist small{margin-left:auto;font-size:13px;color:var(--soft)}
+.bk{font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--tint);color:var(--ink)}
+.bc{font-size:13px;color:var(--blue);font-weight:700}
+.bpost h2{font-size:24px;margin:12px 0 8px}
+.bpost p{font-size:16px;line-height:1.7}
+.bpost .reply{background:var(--tint);border-radius:10px;padding:10px 12px}
+.bpost .del{font:inherit;font-size:13px;min-height:32px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;margin-left:auto}
+#cForm{display:grid;gap:8px;margin-top:12px}#cForm[hidden]{display:none}
+#cForm button{justify-self:end}
+a.back{font-size:15px}
+
+[role=tabpanel][hidden]{display:none}
+.hero{position:relative;background:var(--court);color:#fff;overflow:hidden}
+.stage{position:relative;height:min(calc(100svh - 60px),820px);min-height:600px;touch-action:pan-y;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage.drag{cursor:grabbing}
+.title{position:absolute;top:36px;left:max(5vw,16px);max-width:min(520px,44vw);z-index:2;pointer-events:none}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}
+.title p{margin:0;color:#d6e2f3;max-width:34em}
+.hpick{margin:12px 0 0;pointer-events:auto}.pick.hpick button{min-height:36px;font-size:14px;padding:0 12px;background:rgba(13,27,46,.55);color:#fff;border-color:rgba(255,255,255,.35)}
+.pick.hpick button[aria-pressed=true]{background:var(--ball);border-color:var(--ball);color:#0d1b2e}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px}
+.fix{position:absolute;right:max(5vw,16px);bottom:124px;width:min(360px,34vw);z-index:2;background:#0e2d58;border:1px solid #3a65a3;border-radius:14px;padding:18px 20px}
+.fix h2{font-size:15px;font-weight:500;margin:0 0 4px;color:#c9d8ee}
+.fix .big{font-size:44px;line-height:1.05;color:var(--ball);white-space:nowrap}
+.fix .big small{font-size:20px;color:#fff;font-weight:700}
+.fix p{margin:8px 0 0;font-size:15px;color:#e6eef9}
+.fix q{display:block;margin-top:10px;font-size:17px;font-weight:700;color:#fff;quotes:"“" "”"}
+.fix dl{display:grid;grid-template-columns:auto auto;gap:6px 16px;margin:8px 0 0;font-size:15px}
+.fix dt{color:#c9d8ee}
+.fix dd{margin:0;text-align:right;font-weight:700;white-space:nowrap}
+.fix button,.ctrl button{font:inherit;font-size:15px;min-height:44px;border-radius:10px;cursor:pointer}
+.fix button{margin-top:14px;background:var(--ball);color:#0d1b2e;border:0;padding:0 16px;font-weight:700}
+.ctrl{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:16px;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ctrl button{width:48px;background:#fff;color:var(--court);border:0;font-weight:700}
+.ctrl button:focus-visible,.fix button:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.track{position:relative;height:68px}
+.track input{position:absolute;left:0;right:0;top:0;width:100%;margin:0;height:24px;accent-color:var(--ball);cursor:pointer}
+.ticks{position:absolute;left:0;right:0;top:26px;height:40px;font-size:13px;color:#d6e2f3}
+.ticks button{position:absolute;transform:translateX(-50%);background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:2px 4px;cursor:pointer;white-space:nowrap}
+.ticks button.on{color:var(--ball);font-weight:700}
+.ticks button.low{top:18px}
+.ticks button.end{transform:translateX(-100%)}
+.badge{display:inline-block;font-size:13px;font-weight:700;color:#0d1b2e;background:var(--ball);padding:2px 10px;border-radius:99px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pick button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--court);border-color:var(--court);color:#fff}
+.pick button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:900px}
+.vbox,.tbox{position:relative;aspect-ratio:562/720;border-radius:12px;overflow:hidden;background:#0e2d58}
+.vbox video,.vbox canvas,.tbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vbox video{object-fit:fill}
+.tbox{touch-action:pan-y;cursor:grab}
+.tbox.drag{cursor:grabbing}
+.duo.fh .vbox,.duo.fh .tbox{aspect-ratio:540/720}
+.duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px}
+.duo .tag{position:absolute;left:10px;top:10px;z-index:2;font-size:13px;color:#fff;background:rgba(7,26,54,.7);padding:3px 9px;border-radius:99px;pointer-events:none}
+.ctrl2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;max-width:900px}
+.ctrl2>button{width:48px;min-height:44px;background:var(--court);color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.ctrl2>button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ctrl2 .track input{accent-color:var(--blue)}
+.ctrl2 .ticks{color:var(--soft)}
+.ctrl2 .ticks button.on{color:var(--blue)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px;font-size:15px}
+.toggles label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.toggles input{width:20px;height:20px;accent-color:var(--blue)}
+.toggles i{display:inline-block;width:22px;height:4px;border-radius:2px}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#d6e2f3;font-size:15px;padding:16px;text-align:center}
+h2.sec{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--soft);margin:0 0 28px;max-width:46em}
+.cards{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.4em;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .lab{font-weight:500}
+.row .lab small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.row .val{text-align:right;white-space:nowrap}
+.bar{position:relative;height:28px}
+.bar .axis{position:absolute;left:0;right:0;top:13px;height:2px;background:var(--line)}
+.bar .ax0,.bar .ax1{position:absolute;top:24px;font-size:11px;line-height:1;color:var(--soft);white-space:nowrap}
+.bar .ax0{left:0}.bar .ax1{right:0}
+.bar .rng{position:absolute;top:7px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--blue) 26%,transparent)}
+.bar .pro{position:absolute;top:3px;width:2px;height:22px;background:var(--blue)}
+.bar .me{position:absolute;top:5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ball);border:2px solid #0d1b2e}
+.row.out .val{color:light-dark(#b0300f,#ff9a7a);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;vertical-align:middle;margin-right:6px}
+.order{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;padding:16px 18px;border-radius:12px;background:var(--tint)}
+.step .n{font-size:26px;color:var(--blue);line-height:1}
+.step h3{margin:0 0 2px;font-size:17px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.step.now{background:var(--court);color:#fff}
+.step.now .n{color:var(--ball)}
+.step.now p{color:#d6e2f3}
+.upload button:focus-visible,.dup button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+button.ghost{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.demo{margin-top:12px!important;font-size:14px;color:var(--ball)!important}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;margin:-4px 0 14px;font-size:14px;color:var(--soft)}
+.filters select{font:inherit;font-size:15px;min-height:40px;margin-left:6px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rt{width:100%;border-collapse:collapse;font-size:15px}
+.rt th,.rt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.rt th{font-weight:500;color:var(--soft);font-size:13px}
+.rt .r{text-align:right}
+.rt tbody tr[data-name]{cursor:pointer}
+.rt tbody tr[data-name]:hover,.rt tbody tr.on{background:var(--tint)}
+.rt tbody tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.rt tr.few{color:var(--soft)}
+.rt small{color:var(--soft);font-weight:400}
+.rt.sm{font-size:14px}
+.rate{display:inline-block;width:64px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;margin-right:8px;overflow:hidden}
+.rate span{display:block;height:100%;background:var(--blue)}
+.form{display:inline-flex;gap:3px}
+.form i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.form i.w{background:var(--ball);outline:1px solid #0d1b2e;outline-offset:-1px}
+.form i.l{background:var(--line)}
+.empty{color:var(--soft)}
+.upload{background:var(--tint);border-radius:14px;padding:20px}
+.upload .sec{font-size:24px}
+#rForm{display:grid;gap:12px}
+#rForm .f{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+#rForm input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#rForm input:focus-visible,.filters select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.seg{border:0;margin:0;padding:0;display:flex;gap:6px}
+.seg legend{font-size:14px;color:var(--soft);margin-bottom:4px;padding:0}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.seg input:checked+span{background:var(--court);color:#fff;border-color:var(--court)}
+.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.team{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr) 4.2em;gap:6px;align-items:center}
+.team .tl{font-size:14px;font-weight:700}
+.team input[hidden]{display:none}
+.team:has(input[hidden]){grid-template-columns:3em minmax(0,1fr) 4.2em}
+#rForm input.sc{text-align:center;font-family:Archivo,sans-serif;font-weight:800}
+button.primary{font:inherit;font-size:16px;font-weight:700;min-height:48px;border-radius:10px;border:0;background:var(--court);color:#fff;cursor:pointer;padding:0 18px}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.msgline{margin:0;font-size:14px;min-height:1.4em}
+.msgline.bad{color:light-dark(#b0300f,#ff9a7a)}
+.msgline.ok{color:light-dark(#1d6b2f,#8be39d)}
+.dup{margin-top:16px;border:2px solid var(--ball);border-radius:12px;padding:16px;background:var(--bg)}
+.dup p{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.fixl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;max-width:900px}
+.fixl li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--tint)}
+.fixl .n{font-size:20px;font-weight:800;color:#d9822b;text-align:center}
+.fixl li.ok .n{color:var(--blue)}
+.fixl li.wn .n{color:var(--soft)}
+.fixl b{margin-right:8px}
+.fixl small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.fixl li.g{grid-template-columns:2.2em 72px minmax(0,1fr) auto}
+.fixl small.mean{color:var(--ink);opacity:.8}
+.fixl em.dir{font-style:normal;font-weight:700;color:light-dark(#b8640f,#f0a35a);margin-left:6px}
+.gl{display:flex;align-items:center;justify-content:center}
+.glyph{display:block;overflow:visible}
+.row.g{grid-template-columns:48px 9em minmax(0,1fr) 4.4em}
+.fixl button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:var(--court);color:#fff;cursor:pointer}
+.count{font-size:13px;color:var(--soft);text-align:right;margin-top:-6px}
+.ql{list-style:none;margin:0;padding:0}
+.ql li{padding:14px 0;border-bottom:1px solid var(--line)}
+.ql p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.qs{padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--ink);font-weight:700}
+.qs.s-doing{background:color-mix(in srgb,var(--blue) 20%,transparent)}
+.qs.s-done{background:var(--ball);color:#0d1b2e}
+.ql .del{font:inherit;font-size:13px;min-height:32px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;margin-left:auto}
+.dup .hint{color:var(--soft);font-size:13px;margin-left:6px}
+.dup .pick button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--ball);color:#0d1b2e;cursor:pointer}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.h3{font-size:18px;margin:0 0 8px}
+.ml{list-style:none;margin:0;padding:0}
+.mc{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mc .d{font-weight:700;font-variant-numeric:tabular-nums}
+.mc .d small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.mc .t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.mc .t .win{font-weight:700}
+.mc .sc{font-size:18px;color:var(--blue);padding:0 4px}
+.mc .meta{font-size:13px;color:var(--soft);text-align:right}
+.mc .meta em{font-style:normal;color:light-dark(#1d6b2f,#8be39d);font-weight:700}
+.mc .del{font:inherit;font-size:13px;min-height:32px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;margin-left:6px}
+.mc .pick{grid-column:1/-1}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.figs.dark div{border-top-color:var(--line)}
+.figs.dark .num{color:var(--blue)}
+.figs.dark span:not(.num){color:var(--soft)}
+.why{margin-top:28px;max-width:46em;border-top:1px solid var(--line);padding-top:12px}
+.why summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
+.why summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.whyb p{color:var(--soft);margin:10px 0}
+.whyb .ref{max-width:28em}
+.ref{width:100%;border-collapse:collapse;font-size:15px}
+.ref th,.ref td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ref th{font-weight:500;color:var(--soft);font-size:14px}
+.ref td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ref td small{display:block;color:var(--soft);font-size:13px}
+.scroll{overflow-x:auto}
+.statsHead{background:var(--court);color:#fff}
+.statsHead h1{max-width:20em}
+.statsHead p{color:#d6e2f3;margin:0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:28px}
+.figs div{border-top:2px solid rgba(255,255,255,.35);padding-top:10px}
+.figs .num{font-size:clamp(34px,4vw,48px);line-height:1;color:var(--ball);display:block}
+.figs span{font-size:14px;color:#d6e2f3}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.chart h3{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.chart p.note{color:var(--soft);font-size:14px;margin:0 0 16px}
+.hb{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:10px 0}
+.hb .seg{display:flex;height:34px;border-radius:6px;overflow:hidden}
+.hb .seg span{display:flex;align-items:center;justify-content:center;font-size:13px;color:#0d1b2e;font-weight:700;min-width:0}
+.hb .tot{text-align:right;font-weight:700}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;height:180px;border-bottom:1px solid var(--line)}
+.cols div{position:relative;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px}
+.cols div.short{background:var(--ball);outline:1px solid #0d1b2e;outline-offset:-1px}
+.cols div b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:13px;font-weight:500;color:var(--soft)}
+.colx{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.map svg{width:100%;height:auto;display:block;background:var(--court);border-radius:10px}
+.map h4{margin:0 0 6px;font-size:16px}
+.map p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.hl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.hl video{width:100%;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}
+.chap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chap button{width:100%;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;font:inherit;font-size:15px;min-height:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chap button .num{color:var(--blue);font-size:20px}
+.chap button small{color:var(--soft);white-space:nowrap}
+.chap button.on{background:var(--court);border-color:var(--court);color:#fff}
+.chap button.on .num{color:var(--ball)}
+.chap button.on small{color:#d6e2f3}
+.chap button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sv{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.sv th,.sv td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sv th:first-child,.sv td:first-child{text-align:left}
+.sv th{font-weight:500;color:var(--soft);font-size:14px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.stn{position:relative;padding:44px 14px 0 0}
+.stn::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:var(--court)}
+.stn:last-child::before{right:auto;width:16px}
+.stn::after{content:"";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--court)}
+.stn:last-child::after{background:var(--ball);border-color:#0d1b2e}
+.stn h3{margin:0 0 4px;font-size:16px}
+.stn p{margin:0;color:var(--soft);font-size:14px}
+.can{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.can h3{font-size:18px;margin:0 0 8px}
+.can ul{margin:0;padding-left:1.1em;color:var(--soft)}
+.can li{margin:5px 0}
+.can li b{color:var(--ink);font-weight:500}
+footer{background:var(--court);color:#d6e2f3;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer a{color:#fff}
+footer p{margin:0 0 8px}
+footer .cred{margin:0 0 8px;padding-left:1.1em}
+@media(max-width:900px){.title{max-width:62vw}.fix{width:min(340px,44vw)}}
+@media(max-width:760px){
+.duo.tri{grid-template-columns:minmax(0,1fr)}
+.rgrid{grid-template-columns:minmax(0,1fr)}
+.hide-s{display:none}
+.mc{grid-template-columns:3.2em minmax(0,1fr)}
+.mc .meta{grid-column:2;text-align:left}
+.duo{grid-template-columns:minmax(0,1fr)}
+.tbox{aspect-ratio:1/1}
+.hl{grid-template-columns:minmax(0,1fr)}
+.top{padding:8px 12px;gap:4px}.top b{font-size:15px}.tabs{gap:0}.tabs button{padding:0 9px;font-size:14px;min-height:38px}.hbtn{padding:0 10px;min-height:36px;font-size:13px;max-width:9em;overflow:hidden;text-overflow:ellipsis}.hauth{margin-left:2px}
+.stage{height:auto;min-height:0;display:flex;flex-direction:column}
+.title{position:relative;top:auto;left:auto;max-width:none;padding:20px 16px 8px}
+.stage canvas{position:relative;height:56svh;min-height:340px}
+.ctrl{position:relative;left:auto;right:auto;bottom:auto;padding:4px 16px 8px}
+.fix{position:relative;right:auto;bottom:auto;width:auto;margin:8px 16px 20px}
+.cards,.can,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.route{grid-template-columns:minmax(0,1fr)}
+.stn{padding:0 0 18px 40px}
+.stn::before{left:8px;right:auto;top:0;bottom:0;width:4px;height:auto}
+.stn:last-child::before{height:12px;width:4px}
+.stn::after{top:0}
+.row{grid-template-columns:6.6em minmax(0,1fr) 3.6em;gap:10px}
+.row.g{grid-template-columns:40px 6.6em minmax(0,1fr) 3.6em}
+.row.g .glyph{width:40px;height:40px}
+.fixl li.g{grid-template-columns:1.6em 48px minmax(0,1fr)}
+.fixl li.g .glyph{width:48px;height:48px}
+.fixl li.g button{grid-column:1/-1}
+}
+@media(max-width:600px){.ref,.sv{font-size:13px}.ref th,.ref td,.sv th,.sv td{padding:6px 4px}}
+/* ---------- 피드 ---------- */
+.fd .fseg{display:inline-flex;gap:4px;background:#0f2f5c;border-radius:99px;padding:4px;margin:0 0 18px}
+.fd .fseg a{font-size:15px;min-height:38px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;color:#d6e2f3;text-decoration:none}
+.fd .fseg a[aria-current=true]{background:#fff;color:#0d1b2e;font-weight:700}
+/* 머리의 큰 숫자 한 줄 */
+.fd .today{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;background:#0f2f5c;border-radius:16px;padding:18px 22px;max-width:640px}
+.fd .today .big{font-size:clamp(44px,6vw,64px);line-height:1;color:var(--ball)}
+.fd .today .t{font-weight:700;font-size:18px}
+.fd .today .s{color:#c9d8ee;font-size:14px}
+/* 피드 카드 */
+.fd .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.fd .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);text-decoration:none}
+.fd .card:hover{border-color:var(--blue)}
+.fd .card.mine{border:3px solid var(--ball)}
+.fd .cov{position:relative;aspect-ratio:3/4;background:var(--court)}
+.fd .cov canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fd .cov .tag{position:absolute;left:10px;top:10px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(13,27,46,.72);color:#fff}
+.fd .cov .me{position:absolute;right:10px;top:10px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ball);color:#0d1b2e}
+.fd .cov .mom{position:absolute;left:10px;bottom:10px;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(13,27,46,.6);color:#d6e2f3}
+.fd .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.fd .body .who{font-weight:700;font-size:18px}
+.fd .body .who small{font-weight:400;color:var(--soft);font-size:14px;margin-left:6px}
+.fd .body .hlv{font-size:15px}
+.fd .body .hlv b{font-size:22px}
+.fd .body .hlv span{color:var(--soft);font-size:14px}
+.fd .body .sub{color:var(--soft);font-size:14px}
+.fd .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fd .chips span{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--ink)}
+.fd .chips span.off{color:var(--soft);opacity:.6}
+.fd .chips span[data-go]{cursor:pointer;border:1px solid transparent}.fd .chips span[data-go]:hover{border-color:var(--blue)}
+.fd .card.hlc{grid-column:1/-1;flex-direction:row}
+.fd .hlc .cov{aspect-ratio:16/9;width:min(58%,660px);flex:none}
+.fd .hlc .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fd .hlc .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(13,27,46,.6);color:#fff;font-size:26px;display:grid;place-items:center;padding-left:5px}
+.fd .hlc .body{justify-content:center}
+.fd .hls{margin:4px 0 6px;padding-left:1.3em;font-size:15px;line-height:1.7}
+@media(max-width:760px){.fd .card.hlc{flex-direction:column}.fd .hlc .cov{width:100%}}
+.fd .hlv i.kd{font-style:normal;font-size:12px;font-weight:700;color:var(--soft);margin-right:6px}
+/* 내 기록 차트의 '숫자로 보기' */
+.fd details{margin-top:4px;font-size:14px;color:var(--soft)}
+.fd summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.fd table{border-collapse:collapse;font-size:14px;width:100%}
+.fd th,.fd td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fd th{color:var(--soft);font-weight:500}
+/* 내 기록 */
+.fd .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fd .chart{border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
+.fd .chart h3{margin:0;font-size:17px}
+.fd .chart .sub{margin:0 0 6px;color:var(--soft);font-size:14px}
+.fd .chart .sub b{color:var(--ink)}
+.fd .flag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--ball);color:#0d1b2e;margin-left:6px;vertical-align:2px}
+.fd .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+@media (max-width:760px){.fd .charts{grid-template-columns:minmax(0,1fr)}.fd .today{grid-template-columns:1fr}}
+
+.fd .kick{font-size:14px;color:#c9d8ee;margin:0 0 6px}
+.fd .note{color:var(--soft);font-size:14px;margin:14px 0 0}
+.fd [hidden]{display:none}
+.cardhead{background:#0f2f5c;color:#fff;padding-bottom:18px}
+.cardhead .back{font:inherit;font-size:15px;border:0;background:none;color:#d6e2f3;cursor:pointer;padding:0;margin:0 0 6px;min-height:32px}
+.cardhead .kick{font-size:14px;color:#c9d8ee;margin:0 0 4px}
+.cardhead h1{margin:0 0 14px}
+.pick.hp button{background:transparent;color:#fff;border-color:#4a6c9c}
+.pick.hp button[aria-pressed=true]{background:var(--ball);border-color:var(--ball);color:#0d1b2e;font-weight:700}
+.pick.hp button:disabled{opacity:.4;cursor:default}
+/* 카드에서 열었을 땐 사람 고르기 줄은 숨긴다 (이미 그 사람). 서브 맨 위 3D·'각도 비교'의 순서 카드는 11/24 연습(나)만의 내용 */
+body.detail #oPick,body.detail #fhWho{display:none}
+body[data-panel=p-records] .about,body[data-panel=p-board] .about{display:none}
+body.detail:not(.d-hero) #p-serve>.hero,body.detail:not(.d-hero) #p-serve .order,body.detail:not(.d-hero) #p-serve .why{display:none}
+/* 사람 카드에서 열면 그 사람 영상이 바로 보이게: 포핸드 맨 위 숙련 선수 3D(→ 피드 '키포인트 레슨'으로 옮김)·만드는 법 설명·할 일 목록은 숨긴다 */
+body.detail #p-forehand>.hero,body.detail #p-forehand .order,body.detail #p-forehand .why,
+body.detail #p-forehand .lead,body.detail #p-serve .lead,body.detail .band.vfirst h2.sec{display:none}
+body.detail .band.vfirst{padding-top:22px}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#feed" id="brand"><b>코트 노트</b></a>
+  <nav class="tabs" role="tablist" aria-label="화면">
+    <button role="tab" id="t-feed" aria-controls="p-feed" aria-selected="true">피드</button>
+    <button role="tab" id="t-records" aria-controls="p-records" aria-selected="false">통계</button>
+    <button role="tab" id="t-board" aria-controls="p-board" aria-selected="false">게시판</button>
+  </nav>
+  <div class="hauth" id="hAuth"><button type="button" class="hbtn">로그인</button></div>
+</header>
+
+<main>
+<!-- 피드 (첫 화면) — 데이터 feed/feed.json (pipelines/site/export_feed.py). '피드 | 내 기록' 은 이 안의 두 칸 버튼 -->
+<section role="tabpanel" id="p-feed" aria-labelledby="t-feed" class="fd">
+  <section id="vFeed">
+    <div class="band statsHead"><div class="wrap">
+      <div class="fseg"><a href="#" aria-current="true">피드</a><a href="#mine" aria-current="false">내 기록</a></div>
+      <p class="kick" id="fKick"></p>
+      <h1>오늘의 코트 노트</h1>
+      <p>영상 하루마다, 사람마다 카드 하나. 누르면 그 사람 그날의 서브·포핸드를 자세히 볼 수 있어요.</p>
+      <div class="today" id="fToday"></div>
+    </div></div>
+    <div class="band"><div class="wrap">
+      <div class="pick" id="fFilter" role="group" aria-label="누구 카드 볼지">
+        <button data-f="all" aria-pressed="true">전체</button>
+        <button data-f="me" aria-pressed="false">나만</button>
+        <button data-f="others" aria-pressed="false">다른 사람</button>
+      </div>
+      <div class="feed" id="fList"></div>
+      <p class="note">지금은 미리 보기라 영상 3개(10/30 단식 · 11/24 연습 · 11/29 복식)만 들어 있어요. 로그인과 영상 올리기가 붙으면 올린 날마다 카드가 생깁니다. 저 말고 다른 사람은 이름 대신 옷으로 적었어요.</p>
+    </div></div>
+  </section>
+
+  <!-- 내 기록 -->
+  <section id="vMe" hidden>
+    <div class="band statsHead"><div class="wrap">
+      <div class="fseg"><a href="#" aria-current="false">피드</a><a href="#mine" aria-current="true">내 기록</a></div>
+      <p class="kick">내 영상만 모아 보기</p>
+      <h1>내 기록 — 나아지고 있나</h1>
+      <p>날짜마다 제 서브(점)와 그 영상 카메라로 다시 잰 프로 80% 범위(띠)를 놓았어요. 점이 띠 안으로 들어오면 나아진 거예요.</p>
+      <div class="today" id="mToday"></div>
+    </div></div>
+    <div class="band"><div class="wrap">
+      <div class="pick" id="mPick" role="group" aria-label="무엇을 볼지">
+        <button data-m="serve" aria-pressed="true">서브</button>
+        <button data-m="forehand" aria-pressed="false">포핸드</button>
+        <button data-m="backhand" aria-pressed="false">백핸드</button>
+      </div>
+      <div class="charts" id="mCharts"></div>
+      <p class="note">띠가 날마다 다른 건 카메라 자리가 달라서예요. 같은 프로 서브도 카메라가 바뀌면 화면 각도가 달라지니까, 영상마다 프로를 그 카메라로 다시 비춰서 범위를 쟀어요. 그래서 숫자끼리 바로 비교하지 말고 '띠 안에 들어왔나'를 보세요. 날짜가 두 개뿐이라 아직은 흐름이 아니라 '같은 결과가 또 나왔나' 정도로만 볼 수 있습니다.</p>
+    </div></div>
+  </section>
+</section>
+
+<!-- 카드를 열면: 이 머리 + 아래 서브·포핸드·경기 패널 중 하나 (그 사람으로 맞춰서) -->
+<div class="cardhead band" id="dHead" hidden><div class="wrap">
+  <button class="back" id="dBack">← 피드로</button>
+  <p class="kick" id="dKick"></p>
+  <h1 id="dH1"></h1>
+  <div class="pick hp" id="dTabs" role="group" aria-label="무엇을 볼지"></div>
+</div></div>
+<!-- 그날의 하이라이트 (#h/<날짜>) — feed/highlights.json (pipelines/highlight/day_highlights.py) -->
+<section role="tabpanel" id="p-hl" aria-label="그날의 하이라이트" hidden>
+  <div class="band"><div class="wrap">
+    <div class="hl"><video id="hdV" controls playsinline preload="metadata"></video><ol class="chap" id="hdC"></ol></div>
+    <p class="note" id="hdMsg" style="margin-top:12px"></p>
+    <p class="note" id="hdRule" style="color:var(--soft);font-size:14px"></p>
+  </div></div>
+</section>
+<section role="tabpanel" id="p-empty" aria-label="아직 없음" hidden>
+  <div class="band"><div class="wrap"><p class="lead" id="eMsg" style="margin:0"></p></div></div>
+</section>
+<!-- 서브 -->
+<section role="tabpanel" id="p-serve" aria-label="서브 자세히" hidden>
+  <div class="hero"><div class="stage" id="sStage">
+    <div class="title">
+      <h1>내 서브, 드 미노와 겹쳐 보기</h1>
+      <p>11월 24일 연습 때 베이스라인 뒤에서 휴대폰으로 찍은 서브입니다. 관절 위치만 뽑아서 3D로 다시 그렸고, 끌어서 돌려 볼 수 있어요. 위아래로 끌면 위에서도, 아래에서도 볼 수 있어요. 실제 영상은 아래에 있어요.</p>
+      <div class="legend"><span><i style="background:var(--ball)"></i>나</span><span><i style="background:rgba(255,255,255,.6)"></i><span id="proName">프로</span></span></div>
+    </div>
+    <canvas id="sCv" aria-label="내 서브와 프로 서브를 겹친 3D 막대 인형"></canvas>
+    <div class="msg" id="sMsg">3D 서브를 불러오는 중…</div>
+    <div class="ctrl"><button id="sPlay" aria-label="재생/멈춤">❚❚</button><div class="track"><input id="sT" type="range" min="0" max="1" value="0" aria-label="서브 진행"><div class="ticks" id="sTicks"></div></div></div>
+    <aside class="fix">
+      <h2>요즘 고치는 것: 임팩트 때 팔 높이</h2>
+      <div class="big num"><span id="armMe">131°</span> <small>→ 프로 <span id="armPro">149°</span></small></div>
+      <p>오른 위팔이 프로보다 낮아서 공을 옆에서 치게 됩니다.</p>
+      <q>위팔이 귀를 스치게</q>
+      <button id="sImpact">임팩트에서 멈추기</button>
+    </aside>
+  </div></div>
+  <div class="band vfirst"><div class="wrap">
+    <h2 class="sec">실제 영상에 관절 겹쳐 보기</h2>
+    <p class="lead">왼쪽은 실제 영상을 4배 느리게 틀고 관절을 그린 것, 오른쪽은 같은 순간을 3D로 다시 그린 것입니다. 흰 선은 비교용 프로 서브를 같은 카메라 자리에서 보이게 맞춰 겹친 거예요. 가운데 3D는 끌어서 돌려 볼 수 있고, 오른쪽 "고친 스윙"은 프로 범위를 벗어난 각도만 범위 안으로 바꾼 것입니다. 바뀌는 관절이 주황색으로 반짝이고 그 순간 앞뒤로 부드럽게 바뀌었다 돌아와요. 각도만 바꾼 그림이라 실제로 그렇게 치면 다른 곳도 같이 달라집니다.</p>
+    <div class="pick" id="oPick" role="group" aria-label="누구 서브 볼지 고르기">
+      <button data-k="me" aria-pressed="true">나 · 11/24 연습</button>
+      <button data-k="me1030" data-n="4" aria-pressed="false">나 · 10/30 단식</button>
+      <button data-k="logo1030" data-n="4" aria-pressed="false">10/30 단식 · 상대 (로고 옷)</button>
+      <button data-k="hood" aria-pressed="false">11/29 복식 · 후드 선수</button>
+      <button data-k="me1124" data-n="4" aria-pressed="false" hidden>나 · 11/24 연습 (4개)</button>
+      <button data-k="dark" aria-pressed="false" hidden>11/29 복식 · 짙은 회색 상의</button>
+    </div>
+    <div class="pick" id="oSub" role="group" aria-label="몇 번째 서브" hidden></div>
+    <p class="note" id="oNote" style="margin:-4px 0 12px;color:var(--soft);font-size:14px"></p>
+    <div class="duo tri">
+      <div class="vbox"><video id="oVid" muted playsinline preload="auto" poster="serve/hero_serve_real.jpg" src="serve/hero_serve_real.mp4" aria-label="실제 서브 영상, 4배 느리게"></video><canvas id="oOv" aria-hidden="true"></canvas><span class="tag">실제 영상</span></div>
+      <div class="tbox" id="oStage"><canvas id="oCv" aria-label="같은 서브의 3D 막대 인형"></canvas><span class="tag">3D · 끌어서 돌리기</span></div>
+      <div class="tbox" id="oFix"><canvas id="oFixCv" aria-label="고칠 관절을 바꾼 서브 3D"></canvas><span class="tag">고친 스윙</span></div>
+    </div>
+    <div class="ctrl2"><button id="oPlay" aria-label="재생/멈춤">❚❚</button><div class="track"><input id="oT" type="range" min="0" max="1" value="0" aria-label="서브 진행"><div class="ticks" id="oTicks"></div></div></div>
+    <div class="toggles"><label><input type="checkbox" id="oMe" checked><i style="background:var(--ball);outline:1px solid #0d1b2e"></i><span id="oMeL">내 관절</span></label><label><input type="checkbox" id="oPro" checked><i style="background:#9fb0c6"></i><span id="oProL">드 미노 겹치기</span></label></div>
+    <ol class="fixl" id="oList"></ol>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2 class="sec">각도 비교</h2>
+    <p class="lead">파란 띠는 프로 서브 80%가 들어오는 범위(이 영상 카메라 자리에서 다시 잰 것), 세로선은 위에서 겹쳐 본 비교용 프로, 노란 점은 고른 서브입니다. 팔·무릎뿐 아니라 다리로 밀기(임팩트 때 무릎 펴짐)와 토스 팔도 같이 봅니다. 왼쪽 그림의 파란 부채꼴도 같은 프로 범위예요.</p>
+    <div class="cards">
+      <div>
+        <div class="rows" id="sRows"></div>
+        <div class="key"><span><i style="width:14px;height:14px;border-radius:50%;background:var(--ball);border:2px solid #0d1b2e"></i><span id="sKeyMe">나 (연습 서브 2)</span></span><span><i style="width:2px;height:16px;background:var(--blue)"></i><span id="keyPro">프로</span></span><span><i style="width:26px;height:10px;border-radius:5px;background:color-mix(in srgb,var(--blue) 26%,transparent)"></i>프로 80% 범위</span></div>
+      </div>
+      <div class="order">
+        <div class="step now"><span class="n num">1</span><div><h3>팔 높이 (연습 중)</h3><p>같은 날 찍은 다른 서브에서도 낮게 나왔습니다.</p></div></div>
+        <div class="step"><span class="n num">2</span><div><h3>무릎 (다음)</h3><p>145°로 프로(74~116°)보다 덜 앉았습니다. 추운 아침에 가볍게 친 거라 다른 날 다시 찍어 볼게요.</p></div></div>
+        <div class="step"><span class="n num">✓</span><div><h3>괜찮은 것</h3><p>토스 팔은 범위 안이고, 임팩트 때 팔꿈치도 잘 펴져 있습니다.</p></div></div>
+      </div>
+    </div>
+    <details class="why">
+      <summary>왜 드 미노예요?</summary>
+      <div class="whyb">
+        <p>프로 594개 서브를 내 자리, 내 카메라로 옮겨 놓고 준비부터 끝까지 관절 위치를 비교해서 가장 가까운 선수를 골랐습니다. 다만 위쪽 몇 명은 사실상 동점이에요.</p>
+        <table class="ref"><thead><tr><th>가까운 순</th><th style="text-align:right">차이 (작을수록 닮음)</th></tr></thead><tbody>
+          <tr><td>알렉스 드 미노</td><td class="v num">0.318</td></tr><tr><td>마테오 베레티니</td><td class="v num">0.322</td></tr><tr><td>프랜시스 티아포</td><td class="v num">0.332</td></tr><tr><td>프로 35명 가운데값</td><td class="v">0.411</td></tr></tbody></table>
+        <p>드 미노는 프로 중에서 무릎을 가장 덜 굽히는 편입니다 (트로피 때 114°, 프로 가운데값 103°). 아마추어는 대개 무릎을 덜 굽혀서, 누구를 넣어도 드 미노가 위쪽에 나옵니다. 그래서 "가장 닮은 프로"라기보다 "비교용 프로"로 봐 주세요. 이 쏠림을 빼는 보정을 하면 제 경우 1위가 베레티니로 바뀌는데, 다시 뽑아 보면 절반 정도만 그렇게 나와서 아직 확정할 수는 없습니다.</p>
+        <p>비교 방법 자체는 쓸 만합니다. 프로 서브 하나를 빼고 같은 방법으로 "누구 서브냐"를 맞혀 보면, 다른 경기 서브만으로도 64% 맞힙니다 (찍어서 맞힐 확률 5%).</p>
+        <p>각도는 이 사이트 방식으로 잰 값입니다. 골반·어깨·팔꿈치가 이루는 각을 손목이 가장 높을 때 쟀기 때문에, 논문에 나오는 숫자(예: 임팩트 때 어깨 들림 평균 약 111°)와 바로 비교하면 안 됩니다.</p>
+      </div>
+    </details>
+  </div></div>
+</section>
+
+<!-- 포핸드 -->
+<section role="tabpanel" id="p-forehand" aria-label="포핸드 자세히" hidden>
+  <div class="hero"><div class="stage" id="fStage">
+    <div class="title">
+      <h1 id="fH1">숙련 선수 포핸드는 이렇게 칩니다</h1>
+      <p id="fDesc">실험실에서 찍은 숙련 선수 스윙입니다.</p>
+      <div class="pick hpick" id="fKind" role="group" aria-label="스트로크"><button data-v="forehand" aria-pressed="true">포핸드</button><button data-v="backhand" aria-pressed="false">백핸드</button></div>
+      <div class="pick hpick" id="fDs" role="group" aria-label="데이터셋"></div>
+      <div class="legend"><span><i style="background:#fff"></i><span id="fWho">숙련 선수</span></span><span><i style="background:var(--ball)"></i><span id="fTrail">라켓 끝이 지나간 길</span></span></div>
+    </div>
+    <canvas id="fCv" aria-label="숙련 선수 포핸드 3D 막대 인형"></canvas>
+    <div class="msg" id="fMsg">숙련 선수 포핸드를 불러오는 중…</div>
+    <div class="ctrl"><button id="fPlay" aria-label="재생/멈춤">❚❚</button><div class="track"><input id="fT" type="range" min="0" max="1" value="0" aria-label="포핸드 진행"><div class="ticks" id="fTicks"></div></div></div>
+    <aside class="fix">
+      <h2 id="fKeyH">숙련 선수 가운데값</h2>
+      <dl id="fKey"></dl>
+      <button id="fImpact">임팩트에서 멈추기</button>
+    </aside>
+  </div></div>
+  <div class="band vfirst"><div class="wrap">
+    <h2 class="sec">실제 포핸드에 숙련 선수 겹쳐 보기 <span class="badge">만드는 중</span></h2>
+    <div class="pick" id="fhWho" role="group" aria-label="누구의 포핸드"></div>
+    <div class="pick" id="fhSwing" role="group" aria-label="몇 번째 포핸드"></div>
+    <p class="lead"><span id="fhLead"></span> 왼쪽은 실제 영상을 4배 느리게 틀고 관절과 라켓을 그린 것(노랑), 흰 선은 숙련 선수 포핸드 가운데 이 스윙과 가장 닮은 것을 같은 자리·같은 키로 맞춰 겹친 거예요. 가운데 3D는 끌어서 돌려 볼 수 있고, 오른쪽 "고친 스윙"은 숙련 선수 범위를 벗어난 동작만 범위 안으로 바꿔 바뀌는 관절이 반짝입니다. 카메라가 등 뒤 하나라 3D 깊이는 숙련 선수 것을 빌린 추정이에요.</p>
+    <div class="duo tri fh">
+      <div class="vbox"><video id="fhV" muted playsinline preload="auto" aria-label="실제 포핸드 영상, 4배 느리게"></video><canvas id="fhOv" aria-hidden="true"></canvas><span class="tag">실제 영상</span></div>
+      <div class="tbox" id="fhStage"><canvas id="fhCv" aria-label="같은 포핸드의 3D 막대 인형"></canvas><span class="tag">3D · 끌어서 돌리기</span></div>
+      <div class="tbox" id="fhFix"><canvas id="fhFixCv" aria-label="고칠 관절을 바꾼 포핸드 3D"></canvas><span class="tag">고친 스윙</span></div>
+    </div>
+    <div class="ctrl2"><button id="fhPlay" aria-label="재생/멈춤">❚❚</button><div class="track"><input id="fhT" type="range" min="0" max="1" value="0" aria-label="포핸드 진행"><div class="ticks" id="fhTicks"></div></div></div>
+    <div class="toggles"><label><input type="checkbox" id="fhMe" checked><i style="background:var(--ball);outline:1px solid #0d1b2e"></i>선수 관절·라켓</label><label><input type="checkbox" id="fhPro" checked><i style="background:#9fb0c6"></i><span id="fhProName">숙련 선수 겹치기</span></label></div>
+    <div class="pick" id="fhGhost" role="group" aria-label="겹쳐 볼 숙련 선수" style="margin-top:10px"></div>
+    <p class="note" id="fhGhostNote" style="margin:-6px 0 12px;color:var(--soft);font-size:14px"></p>
+    <ol class="fixl" id="fhList"></ol>
+    <p class="note" id="fhMsg" style="margin-top:10px;color:var(--soft);font-size:14px"></p>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2 class="sec">포핸드 기준표</h2>
+    <p class="lead">실험실 데이터셋 세 곳, 숙련 선수 38명의 포핸드와 비교합니다. 파란 띠는 그 데이터셋 선수들 가운데 80%, 세로선은 가운데값, 노란 점은 위에서 고른 사람·스윙입니다. 선수마다 최대 10샷을 같은 카메라 자리에 세워 똑같은 방법으로 쟀습니다(무릎만 3D 추정). 찍는 장비가 달라 데이터셋끼리 범위가 다르게 나와서 섞지 않고 따로 봅니다.</p>
+    <div class="pick" id="fhDs" role="group" aria-label="비교할 데이터셋"></div>
+    <div class="cards">
+      <div>
+        <div class="rows" id="fRows"></div>
+        <div class="key"><span><i style="width:14px;height:14px;border-radius:50%;background:var(--ball);border:2px solid #0d1b2e"></i><span id="fKeyMe">고른 스윙</span></span><span><i style="width:2px;height:16px;background:var(--blue)"></i>숙련 선수 가운데값</span><span><i style="width:26px;height:10px;border-radius:5px;background:color-mix(in srgb,var(--blue) 26%,transparent)"></i>숙련 선수 80% 범위</span></div>
+        <details class="why"><summary>항목 전부 보기</summary><div class="scroll"><table class="ref" id="fRef"><thead><tr><th>순간 · 항목</th><th style="text-align:right">중앙값</th><th style="text-align:right">10~90%</th></tr></thead><tbody></tbody></table></div></details>
+      </div>
+      <div class="order">
+        <div class="step now"><span class="n num">1</span><div><h3>다음에 할 것</h3><p>공 던져 주는 연습에서 내 포핸드 10개를 옆이나 비스듬한 쪽에서 찍어, 등 뒤 카메라로는 못 재는 타점·라켓 속도까지 봅니다.</p></div></div>
+        <div class="step"><span class="n num">2</span><div><h3>해 본 것</h3><p>10월 30일 단식에서 제 포핸드 4개와 상대 선수 포핸드 4개, 11월 29일 복식에서 다른 선수 포핸드 하나에 겹쳐 봤습니다. 카메라가 등 뒤 하나라 각도는 추정입니다.</p></div></div>
+        <div class="step"><span class="n num">!</span><div><h3>이 데이터의 한계</h3><p>실험실에서 비슷한 높이의 공을 친 기록입니다. 아주 높은 공이나 뛰어가며 치는 공은 거의 없습니다.</p></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 경기 통계 -->
+<section role="tabpanel" id="p-stats" aria-label="경기 자세히" hidden>
+  <div class="band statsHead"><div class="wrap">
+    <h1 id="stTitle">포인트 대부분은 범실로 끝났습니다</h1>
+    <p id="stSub">10월 30일 단식, 1세트와 2세트 첫 게임입니다. 타구는 영상에서 자동으로 찾았고, 포인트 결과는 영상과 점수 흐름으로 붙였습니다.</p>
+    <div class="figs" id="stFigs"></div>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div class="chart">
+      <h3>포인트는 어떻게 끝났나</h3>
+      <p class="note">선수별로 따낸 포인트를, 그 포인트가 끝난 방식으로 나눴습니다.</p>
+      <div id="stHow"></div>
+      <div class="key" id="stHowKey"></div>
+    </div>
+    <div class="chart">
+      <h3 id="stRallyTitle">랠리 길이</h3>
+      <p class="note">한 포인트에서 오간 타구 수 (서브 포함). 노랑은 3구 이하입니다.</p>
+      <div class="cols" id="stCols"></div>
+      <div class="colx" id="stColx"></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--tint)"><div class="wrap two">
+    <div class="chart">
+      <h3>어디서 쳤나</h3>
+      <p class="note">자기 쪽 코트 기준 타구 위치입니다. 아래가 베이스라인, 위가 네트예요.</p>
+      <div class="maps" id="stMaps"></div>
+      <div class="key"><span><i style="width:12px;height:12px;border-radius:50%;background:var(--ball)"></i>서브</span><span><i style="width:12px;height:12px;border-radius:50%;background:#fff"></i>스트로크</span><span><i style="width:12px;height:12px;border-radius:50%;background:#ff7ab0"></i>네트·스매시</span></div>
+    </div>
+    <div class="chart">
+      <h3>서브</h3>
+      <p class="note">첫 서브 성공은 첫 서브가 들어간 포인트 비율입니다.</p>
+      <div class="scroll"><table class="sv" id="stServe"></table></div>
+      <p class="note" id="stBasis" style="margin-top:16px"></p>
+      <p class="note"><a href="game/singles.html">포인트별 영상은 매치 센터에서 →</a></p>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2 class="sec">11월 29일 복식, 길었던 랠리 5개</h2>
+    <p class="lead">일부만 찍은 경기라 점수는 없습니다. 공 치는 소리가 나는 순간 실제로 라켓을 휘두른 사람이 있고, 양쪽 코트가 번갈아 친 구간을 후보로 뽑았습니다. 그중 실제 랠리인지 화면으로 확인한 것만 넣었고, 긴 순서대로 이었습니다.</p>
+    <div class="hl">
+      <video id="hlV" controls playsinline preload="metadata" poster="game/doubles-1129-poster.jpg" src="game/doubles-1129-highlight.mp4"></video>
+      <ol class="chap" id="hlC"></ol>
+    </div>
+    <p class="note" id="hlMsg" style="margin-top:12px"></p>
+  </div></div>
+</section>
+
+<!-- 통계 (클럽 기록) -->
+<section role="tabpanel" id="p-records" aria-labelledby="t-records" hidden>
+  <div class="band statsHead"><div class="wrap">
+    <h1>우리 클럽 전적</h1>
+    <p>그날 친 경기 스코어를 올리면 개인별 승률이 쌓입니다. 보는 건 누구나, 올리는 건 로그인(오른쪽 위)해서 할 수 있어요.</p>
+    <p class="demo" id="rDemo" hidden>체험 모드: 아직 저장 서버를 연결하지 않아서, 올린 기록은 이 브라우저에만 남습니다.</p>
+  </div></div>
+  <div class="band"><div class="wrap rgrid">
+    <div>
+      <h2 class="sec">개인 승률</h2>
+      <div class="filters">
+        <label>종류 <select id="rKindF"><option value="all">전체</option><option value="doubles">복식</option><option value="singles">단식</option></select></label>
+        <label>기간 <select id="rPeriod"><option value="all">전체</option><option value="year">올해</option><option value="90">최근 3개월</option></select></label>
+        <label>정렬 <select id="rSort"><option value="rate">승률</option><option value="n">경기 수</option><option value="name">이름</option></select></label>
+      </div>
+      <div id="rTable" class="scroll"></div>
+    </div>
+    <aside class="upload">
+      <h2 class="sec">경기 올리기</h2>
+      <form id="rForm" novalidate>
+        <label class="f">날짜 <input type="date" id="rDate" required></label>
+        <fieldset class="seg"><legend>종류</legend>
+          <label><input type="radio" name="rKind" value="doubles" checked><span>복식</span></label>
+          <label><input type="radio" name="rKind" value="singles"><span>단식</span></label>
+        </fieldset>
+        <div class="team"><span class="tl">A 팀</span><input id="rA1" list="rNames" placeholder="이름" autocomplete="off" aria-label="A 팀 첫 번째 이름"><input id="rA2" list="rNames" placeholder="이름" autocomplete="off" aria-label="A 팀 두 번째 이름"><input id="rSA" type="number" inputmode="numeric" min="0" max="99" placeholder="0" aria-label="A 팀 게임 수" class="sc"></div>
+        <div class="team"><span class="tl">B 팀</span><input id="rB1" list="rNames" placeholder="이름" autocomplete="off" aria-label="B 팀 첫 번째 이름"><input id="rB2" list="rNames" placeholder="이름" autocomplete="off" aria-label="B 팀 두 번째 이름"><input id="rSB" type="number" inputmode="numeric" min="0" max="99" placeholder="0" aria-label="B 팀 게임 수" class="sc"></div>
+        <datalist id="rNames"></datalist>
+        <label class="f">메모 (선택) <input id="rNote" maxlength="200" placeholder="예: 타이브레이크 7-5"></label>
+        <button type="submit" class="primary" id="rSubmit" disabled>올리기</button>
+        <p class="note" id="rNeed">오른쪽 위에서 로그인하면 올릴 수 있어요.</p>
+        <p class="msgline" id="rMsg" role="status" aria-live="polite"></p>
+      </form>
+      <div id="rDup" class="dup" hidden></div>
+    </aside>
+  </div></div>
+  <div class="band" id="rDetailWrap" style="background:var(--tint)" hidden><div class="wrap" id="rDetail"></div></div>
+  <div class="band"><div class="wrap"><h2 class="sec">최근 경기</h2><div id="rRecent"></div></div></div>
+</section>
+
+<!-- 게시판 — site/stats/board.js -->
+<section role="tabpanel" id="p-board" aria-labelledby="t-board" hidden>
+  <div class="band statsHead"><div class="wrap">
+    <h1>게시판</h1>
+    <p>있었으면 하는 기능, 이상한 점, 분석해 봤으면 하는 영상, 아무 이야기나 적어 주세요. 글은 누구나 볼 수 있고, 쓰기는 로그인(오른쪽 위)하면 됩니다.</p>
+    <p class="demo" id="bDemo" hidden>체험 모드: 아직 저장 서버를 연결하지 않아서, 남긴 글은 이 브라우저에만 남습니다.</p>
+  </div></div>
+  <div class="band"><div class="wrap board">
+    <div id="bListView">
+      <div class="bbar"><div class="bkinds" id="bKinds"></div>
+        <button type="button" class="primary" id="bNew">글쓰기</button></div>
+      <p class="note" id="bNeed">글을 쓰려면 오른쪽 위에서 로그인해 주세요.</p>
+      <div class="upload" id="bFormBox" hidden>
+        <form id="bForm" hidden>
+          <label class="f">종류 <select id="bKind"></select></label>
+          <label class="f">제목 <input id="bTitle" maxlength="80" placeholder="예: 백핸드도 숙련 선수랑 겹쳐 보고 싶어요"></label>
+          <label class="f">내용 <textarea id="bBody" rows="7" maxlength="4000"></textarea></label>
+          <span class="count" id="bCount">0 / 4000</span>
+          <button type="submit" class="primary">올리기</button>
+        </form>
+      </div>
+      <p class="msgline" id="bMsg" role="status" aria-live="polite"></p>
+      <ul class="blist" id="bList"></ul>
+    </div>
+    <div id="bPost" hidden>
+      <p><a href="#board" class="back">← 목록으로</a></p>
+      <article class="bpost" id="bPostBody"></article>
+      <h3 class="sec">댓글</h3>
+      <ul class="ql" id="bComments"></ul>
+      <p class="note" id="cNeed">댓글을 쓰려면 오른쪽 위에서 로그인해 주세요.</p>
+      <form id="cForm" hidden><textarea id="cBody" rows="3" maxlength="1000" placeholder="댓글"></textarea><button type="submit" class="primary">댓글 달기</button></form>
+      <p class="msgline" id="cMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="band about" id="how"><div class="wrap">
+  <h2 class="sec">처리 과정</h2>
+  <div class="route">
+    <div class="stn"><h3>촬영</h3><p>베이스라인 뒤, 휴대폰 30fps</p></div>
+    <div class="stn"><h3>관절 검출</h3><p>프레임마다 어깨, 팔꿈치, 손목, 무릎</p></div>
+    <div class="stn"><h3>카메라 보정</h3><p>코트 선으로 카메라 위치를 구해 미터 단위로</p></div>
+    <div class="stn"><h3>3D 복원</h3><p>프로 동작도 같은 카메라 위치에서 보이게 맞춤</p></div>
+    <div class="stn"><h3>비교</h3><p>각도는 프로 범위와, 경기는 포인트별로</p></div>
+  </div>
+</div></section>
+
+<section class="band about" id="limits" style="background:var(--tint)"><div class="wrap">
+  <h2 class="sec">한계</h2>
+  <div class="can">
+    <div><h3>되는 것</h3><ul><li><b>관절 각도</b>: 카메라 위치 영향을 보정한 추정값</li><li><b>동작 시점</b>: 트로피, 드롭, 임팩트, 타구 순간</li><li><b>코트 위 위치, 이동 거리</b></li><li><b>시간</b>: 편집 안 한 원본 영상일 때만</li></ul></div>
+    <div><h3>안 되는 것</h3><ul><li><b>공 속도, 회전</b>: 공은 추적하지 않음</li><li><b>손목 회전(프로네이션)</b>: 휴대폰 영상으로는 어려움</li><li><b>왼손잡이</b>: 테스트할 영상이 없음</li><li>표본이 작아서 차이는 전부 참고용</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><p><b style="color:#fff">코트 노트</b>: 개인 테니스 분석 프로젝트</p><p><a href="#board">게시판</a> · <a href="report.html">이전 리포트</a></p><p>코드: <a href="https://github.com/sgmath12/tennis_analysis">github.com/sgmath12/tennis_analysis</a></p></div>
+  <div><p>프로 서브 3D: Wang 외, <a href="https://github.com/jasnwag/tennis_serve_dataset">tennis_serve_dataset</a> (2024 US Open 중계 영상에서 뽑은 관절 데이터), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 이 사이트에서 관절 위치를 다시 계산해 그렸습니다.</p><p>숙련 선수 포핸드·백핸드 (기준표·겹쳐 보기·손 속도):</p><ul class="cred"><li>3DTennisDS — The used tennis motion capture dataset was obtained from <a href="https://tennisdb.cs.pollub.pl">tennisdb.cs.pollub.pl</a> at the Lublin University of Technology.</li><li>Bath 피로 실험 데이터 — <a href="https://doi.org/10.6084/m9.figshare.30328375">doi.org/10.6084/m9.figshare.30328375</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li><li>Tennis-MoCap — <a href="https://github.com/jdpulgarin/Tennis-MoCap">github.com/jdpulgarin/Tennis-MoCap</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. 이 데이터로 만든 숫자도 같은 라이선스입니다.</li></ul></div>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BONES = [[12,7],[12,6],[7,9],[9,11],[6,8],[8,10],[12,13],[13,1],[13,0],[1,3],[3,5],[0,2],[2,4],[6,7],[0,1]];
+const KO = {'Alex de Minaur':'알렉스 드 미노', 'Matteo Berrettini':'마테오 베레티니'};
+
+/* ---------- 3D 무대: 서브·포핸드가 같이 쓴다 ---------- */
+function makeStage(o) {
+  // o: cv, stage, slider, ticks, play, n, figs:[{get(i)->[[x,y,z]..], color, w, alpha, racket}], trail, phases:[[name,idx]], origin, tgt, dist, fps
+  const V = o.video;
+  if (V) { V.muted = true; V.loop = true; const r = () => { V.playbackRate = o.fps / 30; }; r(); V.addEventListener('loadedmetadata', r); }
+  const seekV = i => { if (V && V.readyState >= 1 && !playing) V.currentTime = Math.min(i, Math.round(V.duration * 30) - 1) / 30 + 0.001; };
+  let f = 0, ph = 0, playing = !reduce, yaw = o.yaw ?? -0.6, pitch = 0.35, auto = !reduce, last = 0, drag = null, visible = true;
+  const proj = (p, W, H) => {
+    const [tx, ty, tz] = o.tgt, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const dx = p[0] - tx, dy = p[1] - ty, dz = p[2] - tz, xr = cy * dx + sy * dy, yr = -sy * dx + cy * dy;
+    const depth = o.dist + yr * cp - dz * sp, up = dz * cp + yr * sp, narrow = W < 700 * (W / o.cv.clientWidth);
+    const fl = Math.min(W * (narrow ? 1.3 : 0.95), H * (narrow ? 1.25 : 1.15));
+    return [W * 0.5 + xr * fl / depth, H * (narrow ? 0.5 : 0.52) - up * fl / depth, depth];
+  };
+  function court(ctx, W, H, dpr) {
+    const [ox, oy] = o.origin, L = (a, b) => { const A = proj(a, W, H), B = proj(b, W, H); if (A[2] < .3 || B[2] < .3) return; ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); };
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3 * dpr; ctx.beginPath();
+    const xs = [-5.485, -4.115, 4.115, 5.485].map(x => x - ox), y0 = -oy, ys = 5.485 - oy, yn = 11.885 - oy;
+    L([xs[0], y0, 0], [xs[3], y0, 0]); L([xs[1], ys, 0], [xs[2], ys, 0]); L([-ox, ys, 0], [-ox, yn, 0]);     for (const x of xs) L([x, y0, 0], [x, yn, 0]);
+    ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2 * dpr; ctx.beginPath(); L([xs[0], yn, 0], [xs[3], yn, 0]); ctx.stroke();
+  }
+  function figure(ctx, P, W, H, fg, dpr) {
+    const Q = P.map(p => proj(p, W, H)), w = fg.w * dpr;
+    ctx.globalAlpha = fg.alpha; ctx.strokeStyle = fg.color; ctx.fillStyle = fg.color; ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.beginPath();
+    for (const [a, b] of BONES) { ctx.moveTo(Q[a][0], Q[a][1]); ctx.lineTo(Q[b][0], Q[b][1]); }
+    ctx.moveTo(Q[13][0], Q[13][1]); ctx.lineTo(Q[14][0], Q[14][1]); ctx.stroke();
+    if (fg.racket && Q[15]) { ctx.lineWidth = w * 0.55; ctx.beginPath(); ctx.moveTo(Q[5][0], Q[5][1]); ctx.lineTo(Q[15][0], Q[15][1]); ctx.stroke(); ctx.beginPath(); ctx.arc(Q[15][0], Q[15][1], w * 0.9, 0, 7); ctx.fill(); }
+    const r = Math.max(6, w * 2.1); ctx.beginPath(); ctx.arc(Q[14][0], Q[14][1] - r * 0.4, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    if (fg.glow) {                                         // 고치는 관절: 반짝이는 고리 (세기 = 바뀌는 정도)
+      const pulse = 0.75 + 0.25 * Math.sin(performance.now() / 140);
+      for (const [j, k] of fg.glow(f)) { if (k < 0.04 || !Q[j]) continue;
+        const R0 = w * (1.6 + 1.6 * k * pulse), g = ctx.createRadialGradient(Q[j][0], Q[j][1], 0, Q[j][0], Q[j][1], R0 * 2.2);
+        g.addColorStop(0, `rgba(255,170,60,${0.85 * k})`); g.addColorStop(1, 'rgba(255,170,60,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(Q[j][0], Q[j][1], R0 * 2.2, 0, 7); ctx.fill();
+        ctx.strokeStyle = `rgba(255,214,140,${k})`; ctx.lineWidth = 2.5 * dpr; ctx.beginPath(); ctx.arc(Q[j][0], Q[j][1], R0, 0, 7); ctx.stroke(); }
+    }
+    return Q;
+  }
+  function draw(quiet) {
+    const ctx = o.cv.getContext('2d'), W = o.cv.width, H = o.cv.height; if (!W) return;
+    if (o.onView && !quiet) o.onView(yaw, pitch);
+    const dpr = W / o.cv.clientWidth, g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#13366a'); g.addColorStop(1, '#1d4d91'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    court(ctx, W, H, dpr);
+    const figs0 = o.figs.filter(fg => !fg.on || fg.on()), Ps0 = figs0.map(fg => fg.get(f)), keepF = Ps0.map(P => P && P.length >= 15);
+    const figs = figs0.filter((_, k) => keepF[k]), Ps = Ps0.filter((_, k) => keepF[k]);
+    for (const P of Ps) { const c = proj([(P[10][0] + P[11][0]) / 2, (P[10][1] + P[11][1]) / 2, 0], W, H); ctx.globalAlpha = .25; ctx.fillStyle = '#071a36'; ctx.beginPath(); ctx.ellipse(c[0], c[1], 46 * dpr, 12 * dpr, 0, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    if (o.trail) {                                         // 라켓 끝이 지나간 길 (지금까지)
+      ctx.strokeStyle = '#d7f238'; ctx.lineWidth = 3 * dpr; ctx.beginPath();
+      for (let i = 0; i <= f; i++) { const q = proj(o.trail(i), W, H); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+      ctx.stroke();
+    }
+    figs.forEach((fg, k) => figure(ctx, Ps[k], W, H, fg, dpr));
+    for (const [a, b, col, lw, dash, al] of (o.lines ? o.lines(f) : [])) {   // 몸 돌림 방향선 (원래 = 흰 점선, 고친 = 주황)
+      const A = proj(a, W, H), B = proj(b, W, H); if (A[2] < .3 || B[2] < .3) continue;
+      ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.lineWidth = lw * dpr; ctx.lineCap = 'round'; ctx.setLineDash(dash ? [6 * dpr, 6 * dpr] : []);
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+    for (const [a, b, k] of (o.arrows ? o.arrows(f) : [])) {     // 고칠 방향 화살표 (원래 자리 → 고친 자리)
+      const A = proj(a, W, H), B = proj(b, W, H), dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy); if (L < 6 * dpr) continue;
+      const ux = dx / L, uy = dy / L, mx = (A[0] + B[0]) / 2 - uy * L * 0.25, my = (A[1] + B[1]) / 2 + ux * L * 0.25;
+      ctx.globalAlpha = k; ctx.strokeStyle = '#ffaa3c'; ctx.fillStyle = '#ffaa3c'; ctx.lineWidth = 4 * dpr; ctx.lineCap = 'round'; ctx.setLineDash([2 * dpr, 7 * dpr]);
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(mx, my, B[0], B[1]); ctx.stroke(); ctx.setLineDash([]);
+      const tx = B[0] - mx, ty = B[1] - my, tl = Math.hypot(tx, ty) || 1, hx = tx / tl, hy = ty / tl, s2 = 13 * dpr;
+      ctx.beginPath(); ctx.moveTo(B[0] + hx * 4 * dpr, B[1] + hy * 4 * dpr); ctx.lineTo(B[0] - hx * s2 - hy * s2 * 0.6, B[1] - hy * s2 + hx * s2 * 0.6); ctx.lineTo(B[0] - hx * s2 + hy * s2 * 0.6, B[1] - hy * s2 - hx * s2 * 0.6); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    const cap = o.caption && o.caption(f);
+    if (cap) { ctx.font = `700 ${Math.round(15 * dpr)}px Pretendard, sans-serif`; const tw = ctx.measureText(cap.text).width, x = W / 2 - tw / 2 - 12 * dpr, y = H - 52 * dpr;
+      ctx.globalAlpha = Math.min(1, cap.k * 1.6); ctx.fillStyle = 'rgba(7,26,54,.78)'; ctx.beginPath(); ctx.roundRect(x, y, tw + 24 * dpr, 32 * dpr, 16 * dpr); ctx.fill();
+      ctx.fillStyle = '#ffd68c'; ctx.textBaseline = 'middle'; ctx.fillText(cap.text, x + 12 * dpr, y + 16 * dpr); ctx.globalAlpha = 1; }
+  }
+  function setFrame(i) {
+    f = Math.max(0, Math.min(o.n - 1, i | 0)); o.slider.value = f;
+    let cur = o.phases[0][1]; for (const [, k] of o.phases) if (f >= k - 2) cur = k;
+    for (const b of o.ticks.children) b.classList.toggle('on', +b.dataset.k === cur);
+    seekV(f); draw(); if (o.onFrame) o.onFrame(f);
+  }
+  function setPlaying(p) { playing = p; o.play.textContent = p ? '❚❚' : '▶'; if (V) { if (p && visible) { V.playbackRate = o.fps / 30; V.play().catch(() => {}); } else V.pause(); } }
+  function loop(ts) {
+    const dt = Math.min(64, ts - (last || ts)); last = ts;
+    if (visible && (playing || auto)) {
+      if (playing) { if (V && !V.paused && V.readyState >= 2) ph = Math.min(o.n - 1, V.currentTime * 30); else { ph += dt / 1000 * o.fps; if (ph >= o.n - 1) ph = 0; } setFrame(ph); }
+      if (auto) { yaw += dt / 1000 * 0.18; draw(); }
+    }
+    requestAnimationFrame(loop);
+  }
+  const size = () => { const r = o.cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); o.cv.width = Math.round(r.width * d); o.cv.height = Math.round(r.height * d); draw(); };
+  o.stage.addEventListener('pointerdown', e => { if (e.target !== o.cv) return; drag = [e.clientX, e.clientY, yaw, pitch]; auto = false; o.stage.classList.add('drag'); o.cv.setPointerCapture(e.pointerId); });
+  o.cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] - (e.clientX - drag[0]) * 0.008; pitch = drag[3] + (e.clientY - drag[1]) * 0.005; pitch = Math.atan2(Math.sin(pitch), Math.cos(pitch)); draw(); });
+  o.cv.addEventListener('pointerup', () => { drag = null; o.stage.classList.remove('drag'); });
+  o.slider.max = o.n - 1;
+  o.slider.addEventListener('input', () => { setPlaying(false); setFrame(+o.slider.value); ph = f; });
+  o.play.addEventListener('click', () => setPlaying(!playing));
+  const ticks = () => { o.ticks.innerHTML = o.phases.map(([n, k], i) => `<button data-k="${k}"${(i % 2 && o.phases.length > 3) || k === o.n - 1 ? ` class="${[i % 2 && o.phases.length > 3 ? 'low' : '', k === o.n - 1 ? 'end' : ''].join(' ').trim()}"` : ''} style="left:${(k / (o.n - 1) * 100).toFixed(1)}%">${esc(n)}</button>`).join('');
+  for (const b of o.ticks.children) b.addEventListener('click', () => { setPlaying(false); setFrame(+b.dataset.k); ph = f; }); };
+  ticks();
+  const ro = new ResizeObserver(size); ro.observe(o.cv);
+  if (o.linked) { playing = false; auto = false; }      // 옆 칸이 시간·보는 방향을 정해 주는 칸
+  setPlaying(playing); setFrame(0); requestAnimationFrame(loop);
+  return { redraw() { draw(); if (o.onFrame) o.onFrame(f); },
+    seek(i) { setFrame(i); ph = f; },
+    config(p) { Object.assign(o, p); o.slider.max = o.n - 1; },
+    setView(y, p) { yaw = y; pitch = p; auto = false; draw(true); },
+    reload(p) {                                   // 같은 칸에 다른 사람 서브 (n·phases·origin·영상 바꾸기)
+      Object.assign(o, p); o.slider.max = o.n - 1; ticks(); f = 0; ph = 0;
+      if (V && p.src) { V.poster = p.poster || ''; V.src = p.src; V.load(); }
+      setPlaying(true); setFrame(0); },
+    jump(i, y, p) { setPlaying(false); auto = false; if (y != null) yaw = y; if (p != null) pitch = p; setFrame(i); ph = f; }, show(v) { visible = v; if (v) size(); if (V) { if (v && playing) V.play().catch(() => {}); else V.pause(); } } };
+}
+
+const unpack = (arr, i, nj) => { const a = arr[i], o = []; for (let j = 0; j < nj; j++) o.push([a[j*3]/100, a[j*3+1]/100, a[j*3+2]/100]); return o; };
+const stages = {};
+let FEED = null;                                  // feed/feed.json — 피드·내 기록 그리기와 카드 열기(openCard)가 같이 쓴다
+const feedReady = fetch('feed/feed.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(F => (FEED = F)).catch(() => null);
+
+/* ---------- 고친 스윙: 범위를 벗어난 각도만 범위 안으로 바꿔 그린다 ----------
+   관절 순서 = l_sh r_sh l_el r_el l_wr r_wr l_hip r_hip l_kn r_kn l_an r_an 골반 목 머리 (+라켓 끝).
+   kind: armUp(골반-오른어깨-팔꿈치 각, 팔·라켓을 어깨 중심으로 돌림) · elbow(오른 팔꿈치 각, 손목·라켓을 팔꿈치 중심으로)
+         knee(오른 무릎 각, 몸을 내리고 두 다리를 뼈 길이 그대로 다시 굽힘). 사건 앞뒤 hw 장에 걸쳐 부드럽게 바뀌었다 돌아온다. */
+const V3 = { sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]], mul: (a, k) => [a[0]*k, a[1]*k, a[2]*k],
+  dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]] };
+V3.len = a => Math.hypot(...a); V3.unit = a => V3.mul(a, 1 / (V3.len(a) || 1));
+const angAt = (a, b, c) => { const u = V3.sub(a, b), v = V3.sub(c, b); return Math.acos(Math.max(-1, Math.min(1, V3.dot(u, v) / (V3.len(u) * V3.len(v) || 1)))) * 180 / Math.PI; };
+const rotAbout = (p, c, n, deg) => { const t = deg * Math.PI / 180, v = V3.sub(p, c), cs = Math.cos(t), sn = Math.sin(t);
+  return V3.add(c, V3.add(V3.add(V3.mul(v, cs), V3.mul(V3.cross(n, v), sn)), V3.mul(n, V3.dot(n, v) * (1 - cs)))); };
+const innerTarget = (v, lo, hi) => { const a = lo + (hi - lo) * 0.25, b = hi - (hi - lo) * 0.25; return Math.min(b, Math.max(a, v)); };
+function fixPose(P0, sp, w) {                                     // 자세 하나에 고치기 하나를 세기 w(0~1)로
+  const k = w * (sp.delta ?? 1); let P = P0.map(p => p.slice()); if (!w) return P;
+  if (sp.kind === 'armUp' || sp.kind === 'elbow' || sp.kind === 'tossUp' || sp.kind === 'tossElbow') {   // 관절 c 에서 a–c–b 각을 k 만큼 벌림(+)/좁힘(−)
+    const [c, a, b, move] = { armUp: [1, 12, 3, [3, 5, 15]], elbow: [3, 1, 5, [5, 15]], tossUp: [0, 12, 2, [2, 4]], tossElbow: [2, 0, 4, [4]] }[sp.kind];
+    const nrm = V3.unit(V3.cross(V3.sub(P[a], P[c]), V3.sub(P[b], P[c])));
+    for (const j of move) if (P[j]) P[j] = rotAbout(P[j], P[c], nrm, k);
+  } else if (sp.kind === 'turn') {                                 // 세로축으로 어깨 위(팔·라켓·머리)는 dSh, 골반은 dHip 만큼 더 돌림
+    const c = P[12], rz = (p, deg) => { const t = deg * Math.PI / 180 * sp.sign, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(t) - y * Math.sin(t), c[1] + x * Math.sin(t) + y * Math.cos(t), p[2]]; };
+    P = P.map((p, j) => [0, 1, 2, 3, 4, 5, 13, 14, 15].includes(j) ? rz(p, w * sp.dSh) : [6, 7].includes(j) ? rz(p, w * sp.dHip) : p);
+  } else if (sp.kind === 'knee') {
+    const A = V3.len(V3.sub(P[7], P[9])), B = V3.len(V3.sub(P[9], P[11])), th = Math.max(45, angAt(P[7], P[9], P[11]) + k) * Math.PI / 180;
+    const d1 = Math.sqrt(A*A + B*B - 2*A*B*Math.cos(th)), hipN = V3.add(P[11], V3.mul(V3.unit(V3.sub(P[7], P[11])), d1)), sh = V3.sub(hipN, P[7]);
+    P = P.map((p, j) => [8, 9, 10, 11].includes(j) ? p : V3.add(p, sh));
+    for (const [h, kn, an] of [[6, 8, 10], [7, 9, 11]]) {               // 무릎은 원래 굽은 쪽으로, 뼈 길이 그대로
+      const a = V3.len(V3.sub(P0[h], P0[kn])), b = V3.len(V3.sub(P0[kn], P0[an]));
+      const d = Math.min(a + b - 1e-4, V3.len(V3.sub(P[an], P[h]))), u = V3.unit(V3.sub(P[an], P[h])), x = (a*a - b*b + d*d) / (2 * d), hh = Math.sqrt(Math.max(0, a*a - x*x));
+      let v = V3.sub(P[kn], P[h]); v = V3.unit(V3.sub(v, V3.mul(u, V3.dot(v, u))));
+      P[kn] = V3.add(P[h], V3.add(V3.mul(u, x), V3.mul(v, hh)));
+    }
+  }
+  return P;
+}
+// 대본: 원래 스윙을 틀다가 고칠 순간에 멈춰서(HOLD 장) 관절이 반짝이며 부드럽게 바뀌고, 다시 틀면서 사건 뒤 hw 장에 걸쳐 원래대로 돌아온다.
+function fixScript(get, n, specs, who = '프로', HOLD = 46) {
+  const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x), seq = [];
+  const after = (sp, i) => sp.ramp != null && i <= sp.at ? (i < sp.ramp ? 0 : ease((i - sp.ramp) / Math.max(1, sp.at - sp.ramp)))   // ramp: ramp 장부터 at 까지 서서히 고쳐짐
+    : i < sp.at ? 0 : i - sp.at >= sp.hw ? 0 : 0.5 * (1 + Math.cos(Math.PI * (i - sp.at) / sp.hw));
+  for (let i = 0; i < n; i++) {
+    for (const [q, sp] of specs.entries()) if (sp.at === i) for (let h = 0; h < HOLD; h++)
+      seq.push({ i, w: specs.map((s2, r) => r === q ? (s2.ramp != null ? 1 : ease(h / (HOLD * 0.55))) : after(s2, i) * (s2.at < i ? 1 : 0)), hold: q, h });
+    seq.push({ i, w: specs.map(sp => after(sp, i)) });
+  }
+  const pose = t => { const st = seq[t]; let P = get(st.i); st.w.forEach((w, q) => { if (w > 0.001) P = fixPose(P, specs[q], w); }); return P; };
+  const MOV = { armUp: [3, 5], elbow: [5], knee: [12], turn: [0, 1, 6, 7, 15], tossUp: [2, 4], tossElbow: [4] },
+        GLOW = { armUp: [1, 3, 5], elbow: [3, 5], knee: [8, 9], turn: [12], tossUp: [0, 2, 4], tossElbow: [2, 4] };   // 몸 돌림은 고리가 몸을 덮어 가운데 하나만
+  return { seq, n: seq.length, pose, specs,
+    holdAt: q => seq.findIndex(x => x.hold === q && x.h === Math.round(HOLD * 0.7)),
+    idxOf: i => Math.max(0, seq.findIndex(x => x.i >= i)),
+    glow: t => { const st = seq[t]; return specs.flatMap((sp, q) => GLOW[sp.kind].map(j => [j, st.hold === q ? 1 : st.w[q]])); },
+    arrows: t => { const st = seq[t]; if (st.hold == null) return []; const sp = specs[st.hold], P0 = get(st.i), P1 = fixPose(P0, sp, 1), k = Math.min(1, st.h / 8);
+      if (sp.kind === 'turn') {                     // 몸 돌림: 관절은 몇 cm 밖에 안 움직여 화살표가 안 보인다 → 골반·어깨 둘레에 크게 (원래 방향 → 더 돈 방향)
+        const ring = (a, b, r, on) => { if (!on) return null; const c = V3.mul(V3.add(P0[a], P0[b]), 0.5), u = P => { const v = V3.sub(P[b], P[a]); return V3.unit([v[0], v[1], 0]); };
+          return [V3.add(c, V3.mul(u(P0), r)), V3.add(c, V3.mul(u(P1), r)), k]; };
+        return [ring(6, 7, 0.75, sp.dHip > 0), ring(0, 1, 0.9, sp.dSh > 0)].filter(Boolean); }
+      return MOV[sp.kind].map(j => [P0[j], P1[j], k]); },
+    // 몸 돌림 방향선: 고치는 동안(세기 > 0.05) 골반·어깨를 지나는 긴 선 — 원래(흰 점선)와 지금 고친 자세(주황) 사이 각이 '더 돈 만큼'
+    lines: t => { const st = seq[t], P0 = get(st.i), P = pose(t), out = [];
+      specs.forEach((sp, q) => { const w = st.hold === q ? 1 : st.w[q]; if (sp.kind !== 'turn' || w < 0.05) return;
+        for (const [a, b, on, r] of [[6, 7, sp.dHip > 0, 0.75], [0, 1, sp.dSh > 0, 0.9]]) { if (!on) continue;
+          const ax = Q => { const c = V3.mul(V3.add(Q[a], Q[b]), 0.5), v = V3.sub(Q[b], Q[a]), u = V3.unit([v[0], v[1], 0]); return [V3.sub(c, V3.mul(u, r)), V3.add(c, V3.mul(u, r))]; };
+          const [a0, b0] = ax(P0), [a1, b1] = ax(P);
+          out.push([a0, b0, '#ffffff', 3, true, 0.8 * Math.min(1, w * 2)], [a1, b1, '#ffaa3c', 5, false, Math.min(1, w * 2)]); } });
+      return out; },
+    caption: t => { if (!specs.length) return { text: `${who} 범위를 확실히 벗어난 자세 없음 · 원래 스윙`, k: 1 }; const st = seq[t]; if (st.hold != null) return { text: specs[st.hold].label, k: Math.min(1, st.h / 6) };
+      let best = null; specs.forEach((sp, q) => { if (st.w[q] > 0.35 && (!best || st.w[q] > best.k)) best = { text: specs[q].label, k: st.w[q] }; }); return best; } };
+}
+const dummyCtrl = () => { const sl = document.createElement('input'); sl.type = 'range'; return { slider: sl, ticks: document.createElement('div'), play: document.createElement('button') }; };
+function makeFix(cvId, stageId, main, base) {                 // '고친 스윙' 칸: 자기 대본대로 돈다 (보는 방향은 가운데 3D 와 같이)
+  const st = { get: null, S: null };
+  const S = makeStage({ ...base, ...dummyCtrl(), cv: $(cvId), stage: $(stageId), n: 2, linked: false,
+    figs: [{ get: i => st.S && st.get(st.S.seq[Math.min(i, st.S.n - 1)].i), color: '#ffffff', w: 6, alpha: .4, racket: base.racket },
+           { get: i => st.S && st.S.pose(Math.min(i, st.S.n - 1)), color: '#d7f238', w: 7, alpha: 1, racket: base.racket, glow: i => st.S ? st.S.glow(Math.min(i, st.S.n - 1)) : [] }],
+    arrows: i => st.S ? st.S.arrows(Math.min(i, st.S.n - 1)) : [], lines: i => st.S ? st.S.lines(Math.min(i, st.S.n - 1)) : [], caption: i => st.S && st.S.caption(Math.min(i, st.S.n - 1)),
+    onView: (y, p) => main().setView(y, p) });
+  return { stage: S, set(get, n, specs, extra) { st.get = get; st.S = fixScript(get, n, specs, base.who);
+      const ph = (extra && extra.phases || base.phases).map(([nm, k]) => [nm, st.S.idxOf(k)]);
+      S.config({ ...(extra || {}), n: st.S.n, phases: ph }); S.seek(0); },
+    show(q) { if (!st.S) return; const h = st.S.holdAt(q);
+      // 몸 돌림은 뒤에서 보면 깊이 방향이라 안 보인다 → 위에서 내려다보게 (가운데 3D 도 같이 따라온다)
+      if (st.S.specs[q] && st.S.specs[q].kind === 'turn') S.jump(h, null, 1.15); else S.jump(h);           // 고친 칸은 고칠 순간에 멈추고
+      const m = main(); if (m && h >= 0) m.jump(st.S.seq[h].i); } };          // 실제 영상·3D 칸도 같은 순간으로 옮겨 멈춘다 (나란히 비교)
+}
+// 서브 10가지 (같은 카메라로 잰 화면 각도 · 프로 서브를 같은 자리에 세워 잰 범위). [고치기 종류, 사건, 제목, 늘릴 때 말, 줄일 때 말, 타이밍 검사 관절(a,c,b)]
+const SERVE_ITEMS = {
+  trophy_knee:       ['knee',      'trophy', '트로피 때 무릎 굽힘',          '무릎을 덜 굽히기', '무릎을 더 굽히기', null],
+  trophy_elbow:      ['elbow',     'trophy', '트로피 때 치는 팔 팔꿈치',     '팔꿈치 펴기', '팔꿈치 더 접기', null],
+  trophy_toss_up:    ['tossUp',    'trophy', '트로피 때 토스 팔 들림',       '토스 팔 더 들기', '토스 팔 덜 들기', null],
+  trophy_toss_arm:   ['tossElbow', 'trophy', '트로피 때 토스 팔 펴짐',       '토스 팔 펴기', '토스 팔 굽히기', null],
+  trophy_tilt:       [null,        'trophy', '트로피 때 왼 어깨 높이',       '', '', null],
+  impact_arm_up:     ['armUp',     'impact', '임팩트 때 팔 들림',            '팔을 더 들기', '팔을 덜 들기', [12, 1, 3]],
+  impact_elbow:      ['elbow',     'impact', '임팩트 때 팔꿈치 펴짐',        '팔꿈치 더 펴기', '팔꿈치 덜 펴기', [1, 3, 5]],
+  impact_knee:       ['knee',      'impact', '임팩트 때 무릎 펴짐 (다리로 밀기)', '무릎 더 펴기', '무릎 덜 펴기', [7, 9, 11]],
+  impact_toss_elbow: ['tossElbow', 'impact', '임팩트 때 토스 팔 접기',       '토스 팔 펴기', '토스 팔 몸쪽으로 접기', [0, 2, 4]],
+  impact_tilt:       [null,        'impact', '임팩트 때 오른 어깨 높이',     '', '', null] };
+// 어깨 높이는 각도가 아니라 '두 어깨 높이 차 ÷ 몸통 길이'. 사이트에는 높은 쪽 어깨 기준 % 로 보인다 (값이 작을수록 덜 올라감).
+let TURN = {};                                   // serve/serve_turn.json (pipelines/serve3d/serve_turn.py) — overlay 키 → 트로피 때 몸 돌림
+const turnReady = fetch('serve/serve_turn.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => (TURN = j.people)).catch(() => {});
+const tiltShow = (k, v) => k === 'impact_tilt' ? -v * 100 : v * 100;
+function serveFixes(A, E, M) {                                   // '후보'(범위 밖) 각도만 범위 안쪽으로
+  // 고치지 않고 '?'로만 두는 두 경우 (사람마다 다르게 판단):
+  //  ① 임팩트 순간 항목이 공 맞는 앞뒤(원래 영상 ±2장 = 3D ±8장)로 12° 넘게 바뀜 → 자세보다 타이밍·스윙 속도 문제일 수 있음
+  //  ② 프로끼리도 범위(10~90%)가 90° 넘게 벌어짐 → 이 카메라 자리에서는 고칠 양을 정할 수 없음 (트로피 때 팔꿈치가 그렇다)
+  const angJ = ([a, c, b]) => i => { const P = M(Math.max(0, i)); return angAt(P[a], P[c], P[b]); };
+  const items = [], specs = [];
+  for (const [k, [kind, ev, title, up, down, tj]] of Object.entries(SERVE_ITEMS)) { const a = A && A[k]; if (!a) continue;
+    const at = E[ev], tilt = k.endsWith('_tilt');
+    const mine = tilt ? tiltShow(k, a.mine) : a.mine, lo = tilt ? Math.min(tiltShow(k, a.p10), tiltShow(k, a.p90)) : a.p10, hi = tilt ? Math.max(tiltShow(k, a.p10), tiltShow(k, a.p90)) : a.p90;
+    const unit = tilt ? '%' : '°', rng = `프로 범위 ${Math.round(lo)}~${Math.round(hi)}${unit}`;
+    const win = tj && M ? [-8, -4, 0, 4, 8].map(d => angJ(tj)(at + d)) : [], swing = win.length ? Math.max(...win) - Math.min(...win) : 0;
+    const out = a.verdict === '후보', timing = out && swing > 12, wide = out && !tilt && hi - lo > 90, noDraw = out && !kind;
+    const fix = out && !!kind && !timing && !wide, target = innerTarget(mine, lo, hi), delta = target - mine;
+    const word = a.word ? ` · ${a.word}` : '';
+    const note = fix ? `${rng} 안쪽으로${tj ? ` · 공 맞는 앞뒤로 ${Math.round(swing)}°만 바뀌어 타이밍이 아니라 자세 차이` : ''}`
+      : timing ? `${rng}${word} · 공 맞는 앞뒤로 ${Math.round(swing)}°나 바뀌어 자세보다 스윙 속도·타이밍 문제일 수 있음`
+      : wide ? `${rng}${word} · 프로끼리도 이렇게 넓게 달라 이 카메라 자리에서는 고칠 양을 정할 수 없음`
+      : noDraw ? `${rng}${word} · 어깨 높이는 고친 스윙에 아직 그리지 않음`
+      : a.verdict === '경계' ? `${rng} · 경계${word}` : a.verdict === '참고' ? `${rng} 밖이지만 손해 아닌 쪽${word}` : `${rng} · 그대로`;
+    items.push({ title, mine, target, fix, at, unit, warn: timing || wide || noDraw, note, key: tilt ? null : k, lo, hi, dir: fix ? (delta > 0 ? up : down) : '' });
+    if (fix) specs.push({ kind, at, hw: 30, delta, label: `${delta > 0 ? up : down} ${delta > 0 ? '+' : '−'}${Math.abs(Math.round(delta))}${unit}` }); }
+  // 트로피 때 몸 돌리기 (serve/serve_turn.json — 뒤에서 보이는 어깨·골반 폭, 카메라 비켜난 각 보정). 0° = 가슴이 네트, 90° = 옆으로 섬. 덜 돈 쪽만 고침
+  const tS = A && A.trophy_turn_sh, tH = A && A.trophy_turn_hip;
+  if (tS && tH && tS.mine != null && tH.mine != null) {
+    const at = E.trophy, out = v => v.verdict === '후보', fx = out(tS) || out(tH), warn = !fx && (tS.verdict === '경계' || tH.verdict === '경계');
+    const sh = out(tS) || !out(tH), v = sh ? tS : tH, tgt = r => out(r) ? innerTarget(r.mine, r.p10, r.p90) : r.mine;
+    const dSh = Math.max(0, tgt(tS) - tS.mine), dHip = Math.max(0, tgt(tH) - tH.mine), rng = r => `${Math.round(r.p10)}~${Math.round(r.p90)}°`;
+    items.push({ title: `트로피 때 몸 돌리기 · ${sh ? '어깨' : '골반'}`, mine: v.mine, target: fx ? tgt(v) : undefined, fix: fx, warn, at, unit: '°', key: sh ? 'trophy_turn_sh' : 'trophy_turn_hip',
+      lo: v.p10, hi: v.p90, dir: fx ? '몸 더 돌리기' : '',
+      note: `어깨 ${Math.round(tS.mine)}° · 골반 ${Math.round(tH.mine)}° — 프로 어깨 ${rng(tS)} · 골반 ${rng(tH)}` + (fx ? ' 안쪽으로' : warn ? ' · 경계 (트로피 앞뒤 순간 중 일부만 범위 밖)' : tS.verdict === '참고' || tH.verdict === '참고' ? ' · 프로보다 더 돌림 (손해 아님)' : ' · 범위 안')
+        + ' · 뒤에서 보이는 어깨·골반 폭으로 잰 추정 (카메라가 옆으로 비켜난 만큼은 뺌)' });
+    if (fx) specs.push({ kind: 'turn', at, hw: Math.max(1, Math.round((E.impact - at) * 0.6)), sign: -1, dSh, dHip,      // sign −1 = 위에서 볼 때 시계 방향 = 등이 네트 쪽으로 (오른손잡이)
+      label: `몸 더 돌리기 · ${[dSh > 0 ? `어깨 +${Math.round(dSh)}°` : '', dHip > 0 ? `골반 +${Math.round(dHip)}°` : ''].filter(Boolean).join(' ')}` });
+  }
+  items.sort((a, b) => b.fix - a.fix || b.warn - a.warn || a.at - b.at); specs.sort((a, b) => a.at - b.at);
+  return { items, specs };
+}
+
+/* ---------- 항목 그림 (glyph): 숫자가 무슨 각도인지 한눈에 ----------
+   관절 각은 실제 관절 모양(고정된 마디 회색 + 내 마디 노랑), 파란 부채꼴 = 프로(숙련 선수) 범위, 주황 화살표 = 고칠 방향.
+   몸 돌림은 위에서 본 몸 (네트가 위), 몸 앞으로는 옆에서 본 이동 거리. 값 → 화면 각은 kind 마다 하나의 식. */
+const GLYPH = { trophy_knee: 'knee', impact_knee: 'knee', knee_min_load: 'knee', trophy_elbow: 'elbow', impact_elbow: 'elbow',
+  trophy_toss_arm: 'elbow', impact_toss_elbow: 'elbow', trophy_toss_up: 'armup', impact_arm_up: 'armup',
+  shoulder_back: 'turn', hip_back: 'turn', shoulder_turn_back: 'turn', hip_turn_back: 'turn',
+  trophy_turn_sh: 'turn', trophy_turn_hip: 'turn',
+  shoulder_finish: 'turnf', hip_finish: 'turnf', pelvis_forward: 'shift', lag: 'lag', elbow_impact: 'elbow' };
+const MEAN = { knee: '무릎 각도 — 180°가 다리를 쭉 편 것, 작을수록 더 앉은 것',
+  elbow: '팔꿈치 각도 — 180°가 팔을 쭉 편 것, 작을수록 접은 것',
+  armup: '몸통과 위팔 사이 — 180°면 팔이 머리 위로 똑바로, 90°면 옆으로 수평',
+  turn: '위에서 본 몸 — 가슴이 네트를 보면 0°, 옆으로 서면 90°, 90°를 넘으면 등이 네트 쪽으로',
+  turnf: '위에서 본 몸 — 공 친 뒤 가슴이 네트를 지나 반대쪽으로 더 돈 각',
+  shift: '백스윙 끝부터 공 친 직후까지 골반이 네트 쪽으로 나간 거리 — 키의 5%면 키 170 cm 기준 약 8 cm',
+  lag: '아래팔과 라켓 사이 각 — 0°면 일직선, 클수록 라켓이 손목 뒤로 젖혀져 끌려옴' };
+function glyph(key, mine, lo, hi, size = 64, arrow = true) {      // arrow = 고칠 방향 화살표를 그릴지 (범위 밖이어도 손해 아닌 쪽이면 false)
+  const kind = GLYPH[key]; if (!kind || !isFinite(mine)) return '';
+  const C = kind === 'turn' || kind === 'turnf' ? [36, 44] : [36, 36], R = kind === 'turn' || kind === 'turnf' ? 20 : 23, rad = d => d * Math.PI / 180, pt = (a, r, c = C) => [c[0] + Math.cos(rad(a)) * r, c[1] + Math.sin(rad(a)) * r];
+  const f1 = v => v.toFixed(1), P = q => `${f1(q[0])},${f1(q[1])}`;
+  const out = arrow && isFinite(lo) && isFinite(hi) && (mine < lo || mine > hi), tgt = mine < lo ? lo : hi;
+  const ORG = '#d9822b', ME = '#d7f238', INK = '#0d1b2e', FIX = 'var(--soft)';
+  const seg = (a, b, col, w) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const meSeg = (a, b) => seg(a, b, INK, 7) + seg(a, b, ME, 4);
+  const wedge = (a0, a1, r = R + 4) => { if (!isFinite(a0) || !isFinite(a1)) return ''; const [x, y] = [Math.min(a0, a1), Math.max(a0, a1)];
+    return `<path d="M${P(C)} L${P(pt(x, r))} A${r} ${r} 0 ${y - x > 180 ? 1 : 0} 1 ${P(pt(y, r))} Z" fill="color-mix(in srgb,var(--blue) 24%,transparent)"/>`; };
+  const arrowArc = (a0, a1, r = R + 9) => { if (Math.abs(a1 - a0) < 3) return ''; const sw = a1 > a0 ? 1 : 0, e = pt(a1, r), sg = a1 > a0 ? 1 : -1;
+    const t = [-Math.sin(rad(a1)) * sg, Math.cos(rad(a1)) * sg], n = [-t[1], t[0]], h = 5;
+    return `<path d="M${P(pt(a0, r))} A${r} ${r} 0 0 ${sw} ${P(e)}" fill="none" stroke="${ORG}" stroke-width="2.5"/>`
+      + `<path d="M${P([e[0] + t[0] * h, e[1] + t[1] * h])} L${P([e[0] + n[0] * h * .8, e[1] + n[1] * h * .8])} L${P([e[0] - n[0] * h * .8, e[1] - n[1] * h * .8])} Z" fill="${ORG}"/>`; };
+  let body = '';
+  if (kind === 'shift') {                       // 옆에서 본 골반 이동 (오른쪽이 네트)
+    const m = Math.max(hi || 0, mine, 1) * 1.15, X = v => 12 + Math.max(0, v) / m * 46, y = 40;
+    body = `<line x1="8" y1="${y + 12}" x2="64" y2="${y + 12}" stroke="var(--line)" stroke-width="2"/>`
+      + (isFinite(lo) ? `<rect x="${f1(X(lo))}" y="${y - 6}" width="${f1(X(hi) - X(lo))}" height="12" rx="6" fill="color-mix(in srgb,var(--blue) 24%,transparent)"/>` : '')
+      + `<circle cx="12" cy="${y}" r="5" fill="none" stroke="${FIX}" stroke-width="2"/>` + meSeg([12, y], [X(mine), y]) + `<circle cx="${f1(X(mine))}" cy="${y}" r="5" fill="${ME}" stroke="${INK}" stroke-width="2"/>`
+      + (out ? `<path d="M${f1(X(mine) + (tgt > mine ? 7 : -7))} ${y - 13} L${f1(X(tgt))} ${y - 13}" stroke="${ORG}" stroke-width="2.5"/><path d="M${f1(X(tgt) + (tgt > mine ? 4 : -4))} ${y - 13} l${tgt > mine ? -6 : 6} -4 v8 Z" fill="${ORG}"/>` : '')
+      + `<text x="64" y="20" text-anchor="end" font-size="9" fill="var(--soft)">네트 쪽 →</text>`;
+  } else if (kind === 'turn' || kind === 'turnf') {   // 위에서 본 몸: 네트가 위(−90°). 백스윙 돌림은 시계 방향, 끝까지 돌기는 반대
+    const sg = kind === 'turn' ? 1 : -1, A = v => -90 + sg * v, fa = A(mine), sh = [pt(fa - 90, 17), pt(fa + 90, 17)];
+    body = `<text x="36" y="8" text-anchor="middle" font-size="9" fill="var(--soft)">네트</text><line x1="10" y1="13" x2="62" y2="13" stroke="var(--soft)" stroke-width="2" stroke-dasharray="3 3"/>`
+      + (isFinite(lo) ? wedge(A(lo), A(hi)) : '') + seg(C, pt(-90, R), FIX, 1.5)
+      + seg(sh[0], sh[1], INK, 7) + seg(sh[0], sh[1], '#8fa3bf', 4) + meSeg(C, pt(fa, R)) + `<circle cx="${C[0]}" cy="${C[1]}" r="6" fill="${ME}" stroke="${INK}" stroke-width="2"/>`
+      + (out ? arrowArc(fa, A(tgt)) : '');
+  } else {
+    // 관절: 고정 마디 방향 a0, 내 마디 = A(v)
+    const cfg = { knee: [-90, v => -90 + v], elbow: [180, v => 180 + v], armup: [90, v => 90 - v], lag: [180, v => -v] }[kind];
+    const [a0, A] = cfg, am = A(mine);
+    body = (isFinite(lo) ? wedge(A(lo), A(hi)) : '') + seg(C, pt(a0, R), FIX, 5) + `<circle cx="${f1(pt(a0, R)[0])}" cy="${f1(pt(a0, R)[1])}" r="3.5" fill="${FIX}"/>`
+      + (kind === 'armup' ? `<circle cx="${f1(C[0] - 14)}" cy="${f1(C[1] - 11)}" r="6" fill="none" stroke="${FIX}" stroke-width="2"/>` : '')
+      + meSeg(C, pt(am, R + 2)) + (kind === 'lag' ? `<ellipse cx="${f1(pt(am, R + 8)[0])}" cy="${f1(pt(am, R + 8)[1])}" rx="7" ry="4.5" transform="rotate(${f1(am)} ${f1(pt(am, R + 8)[0])} ${f1(pt(am, R + 8)[1])})" fill="none" stroke="${INK}" stroke-width="2"/>` : '')
+      + `<circle cx="36" cy="36" r="4" fill="${INK}"/>` + (out ? arrowArc(am, A(tgt)) : '');
+  }
+  return `<svg class="glyph" viewBox="0 0 72 72" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`;
+}
+
+// 손 속도 곡선 그림: 가로 = 시간 (가장 빠른 때를 가운데 세로선), 세로 = 손 속도. 파란 띠 = 숙련 선수 10~90%, 노랑 = 이 스윙
+function speedGlyph(curve, band, SR, size = 72) {
+  const all = [...curve, ...band.p90].filter(v => v != null), top = Math.max(...all, 1) * 1.08, n = curve.length;
+  const X = i => 6 + i / (n - 1) * 60, Y = v => 62 - v / top * 50, g0 = Math.round(SR.pre * SR.fps);
+  const line = (a, col, w) => { let d = '', on = false; a.forEach((v, i) => { if (v == null) { on = false; return; } d += `${on ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; on = true; }); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`; };
+  let area = ''; const ok = band.p10.map((v, i) => v != null && band.p90[i] != null);
+  const idx = ok.map((o, i) => o ? i : -1).filter(i => i >= 0);
+  if (idx.length) area = `<path d="M${idx.map(i => `${X(i).toFixed(1)} ${Y(band.p90[i]).toFixed(1)}`).join(' L')} L${idx.slice().reverse().map(i => `${X(i).toFixed(1)} ${Y(band.p10[i]).toFixed(1)}`).join(' L')} Z" fill="color-mix(in srgb,var(--blue) 24%,transparent)"/>`;
+  return `<svg class="glyph" viewBox="0 0 72 72" width="${size}" height="${size}" aria-hidden="true">${area}
+    <line x1="6" y1="62" x2="66" y2="62" stroke="var(--line)" stroke-width="1.5"/><line x1="${X(g0).toFixed(1)}" y1="10" x2="${X(g0).toFixed(1)}" y2="62" stroke="var(--soft)" stroke-width="1" stroke-dasharray="2 2"/>
+    ${line(curve, '#0d1b2e', 5)}${line(curve, '#d7f238', 2.8)}<text x="66" y="70" text-anchor="end" font-size="8" fill="var(--soft)">시간 →</text></svg>`;
+}
+function fixList(el, items, onJump) {
+  let c = 0, q = 0;
+  items.forEach(it => { if (it.fix) it.q = q++; });
+  el.innerHTML = items.map(it => { const g = it.svg || (it.key ? glyph(it.key, it.mine, it.lo, it.hi, 72, !!it.fix) : ''); return `<li class="${it.fix ? 'fx' : it.warn ? 'wn' : 'ok'}${g ? ' g' : ''}"><span class="n num">${it.fix ? '①②③④⑤⑥⑦⑧⑨⑩'[c++] || c : it.warn ? '?' : '✓'}</span>${g ? `<span class="gl">${g}</span>` : ''}<div><b>${esc(it.title)}</b>
+    <span class="num">${it.digits ? it.mine.toFixed(it.digits) : Math.round(it.mine)}${it.unit || '°'}${it.fix ? ` → ${Math.round(it.target)}${it.unit || '°'}` : ''}</span>${it.dir ? `<em class="dir">${esc(it.dir)}</em>` : ''}${it.mean || (it.key && MEAN[GLYPH[it.key]]) ? `<small class="mean">${esc(it.mean || MEAN[GLYPH[it.key]])}</small>` : ''}<small>${esc(it.note)}</small></div>${it.fix ? `<button type="button" data-q="${it.q}">고친 모습 보기</button>` : ''}</li>`; }).join('');
+  el.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => onJump(+b.dataset.q)));
+}
+
+/* ---------- 서브 ---------- */
+function serveRows(A, proLabel) {
+  const order = Object.keys(SERVE_ITEMS).filter(k => A[k] && !k.endsWith('_tilt'));      // 각도 8가지 (어깨 높이 2가지는 단위가 달라 목록에만)
+  const lo = 0, hi = 185, x = v => ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * 100).toFixed(1);
+  $('sRows').innerHTML = order.map(k => { const a = A[k], t = SERVE_ITEMS[k][2].split(' 때 ');
+    return `<div class="row g${a.verdict === '후보' ? ' out' : ''}" title="${esc(MEAN[GLYPH[k]] || '')}"><span class="gl">${glyph(k, a.mine, a.p10, a.p90, 48, a.verdict === '후보')}</span><div class="lab">${esc(t[1])}<small>${esc(t[0])}${a.word ? ' · ' + esc(a.word) : ''}</small></div>
+      <div class="bar"><span class="axis"></span><span class="ax0">0°</span><span class="ax1" style="left:${x(180)}%;right:auto;transform:translateX(-50%)">180°</span><span class="rng" style="left:${x(a.p10)}%;width:${(x(a.p90) - x(a.p10)).toFixed(1)}%"></span>
+      ${a.pro != null ? `<span class="pro" style="left:${x(a.pro)}%" title="${esc(proLabel)} ${Math.round(a.pro)}°"></span>` : ''}<span class="me" style="left:${x(a.mine)}%"></span></div>
+      <div class="val num">${Math.round(a.mine)}°</div></div>`; }).join('');
+}
+fetch('serve/hero_serve.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  $('sMsg').remove();
+  const proKo = KO[d.pro.name] || d.pro.name;
+  $('proName').textContent = `${proKo} (${d.pro.kmh} km/h)`; $('keyPro').textContent = proKo + ' 서브 하나';
+  const A = d.angles.impact_arm_up; $('armMe').textContent = Math.round(A.mine) + '°'; $('armPro').textContent = Math.round(A.pro) + '°';
+  serveRows(d.angles, proKo);
+  const E = d.events;
+  stages.serve = makeStage({ cv: $('sCv'), stage: $('sStage'), slider: $('sT'), ticks: $('sTicks'), play: $('sPlay'), n: d.me.length,
+    figs: [{ get: i => unpack(d.pro3d, i, 15), color: '#ffffff', w: 7, alpha: .5 }, { get: i => unpack(d.me, i, 15), color: '#d7f238', w: 8, alpha: 1 }],
+    phases: [['준비', E.ready], ['트로피', E.trophy], ['라켓 드롭', E.drop], ['임팩트', E.impact]], origin: d.origin, tgt: [0.2, -0.1, 0.95], dist: 4.6, fps: 30 * d.step * 2.2 });
+  $('sImpact').addEventListener('click', () => stages.serve.jump(E.impact, -0.35, 0.3));
+  // 본문 '실제 영상에 관절 겹쳐 보기': 사람마다 {3D me·pro3d, 2D me2d·pro2d, crop, 영상}. 나 = hero_serve + hero_overlay, 후드 = overlay_hood.json
+  fetch('serve/hero_overlay.json').then(r => r.json()).then(O => {
+    const ov = $('oOv'), V = $('oVid');
+    const P = { me: { me: d.me, pro3d: d.pro3d, me2d: O.me, pro2d: O.pro, crop: O.crop, events: E, origin: d.origin, step: d.step, pro: d.pro, angles: d.angles,
+                      src: 'serve/hero_serve_real.mp4', poster: 'serve/hero_serve_real.jpg', who: '내 관절', note: '', tkey: 'hero' } };
+    let cur = P.me;
+    const phasesOf = e => [['준비', e.ready], ['트로피', e.trophy], ['라켓 드롭', e.drop], ['임팩트', e.impact]];
+    const draw2d = i => {
+      const r = ov.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      if (ov.width !== Math.round(r.width * dpr)) { ov.width = Math.round(r.width * dpr); ov.height = Math.round(r.height * dpr); }
+      const ctx = ov.getContext('2d'), W = ov.width, H = ov.height, s = W / 400, c = cur.crop; ctx.clearRect(0, 0, W, H);
+      const one = (arr, col, w, al) => { const a = arr[i]; if (!a) return; const P = []; for (let j = 0; j < 15; j++) P.push(a[j*2] || a[j*2+1] ? [(a[j*2] - c.x) / c.w * W, (a[j*2+1] - c.y) / c.h * H] : null);
+        ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w * s; ctx.lineCap = 'round'; ctx.beginPath();
+        for (const [p, q] of [...BONES, [13, 14]]) if (P[p] && P[q]) { ctx.moveTo(...P[p]); ctx.lineTo(...P[q]); }
+        ctx.stroke(); for (const p of P.slice(0, 13)) if (p) { ctx.beginPath(); ctx.arc(p[0], p[1], w * 0.75 * s, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; };
+      if ($('oPro').checked) one(cur.pro2d, '#ffffff', 3.2, .75);
+      if ($('oMe').checked) one(cur.me2d, '#d7f238', 3.6, 1);
+    };
+    let FX = null;
+    stages.serve_o = makeStage({ cv: $('oCv'), stage: $('oStage'), slider: $('oT'), ticks: $('oTicks'), play: $('oPlay'), video: V, n: d.me.length,
+      figs: [{ get: i => unpack(cur.pro3d, Math.min(i, cur.pro3d.length - 1), 15), color: '#ffffff', w: 6, alpha: .5 },
+             { get: i => unpack(cur.me, Math.min(i, cur.me.length - 1), 15), color: '#d7f238', w: 7, alpha: 1 }],
+      phases: phasesOf(E), origin: d.origin, tgt: [0.1, -0.1, 1.0], dist: 3.4, fps: 30 * d.step * 2.2,
+      onFrame: draw2d, onView: (y, p) => { if (FX) FX.stage.setView(y, p); } });
+    FX = makeFix('oFixCv', 'oFix', () => stages.serve_o, { phases: phasesOf(E), origin: d.origin, tgt: [0.1, -0.1, 1.0], dist: 3.4, fps: 30 * d.step * 2.2, n: d.me.length });
+    stages.serve_fix = FX.stage;
+    const setFix = () => { const { items, specs } = serveFixes({ ...cur.angles, ...(TURN[cur.tkey] || {}) }, cur.events, i => unpack(cur.me, Math.min(i, cur.me.length - 1), 15));
+      FX.set(i => unpack(cur.me, Math.min(i, cur.me.length - 1), 15), cur.me.length, specs, { origin: cur.origin, phases: phasesOf(cur.events) });
+      fixList($('oList'), items, q => FX.show(q)); };
+    setFix(); turnReady.then(setFix);          // 몸 돌림 값이 늦게 오면 한 번 더
+    const label = () => { $('oMeL').textContent = cur.who; $('oProL').textContent = (KO[cur.pro.name] || cur.pro.name) + ' 겹치기'; $('oNote').textContent = cur.note; };
+    const show = k => {
+      cur = P[k];
+      $('oPick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+      serveRows(cur.angles, KO[cur.pro.name] || cur.pro.name);
+      $('sKeyMe').textContent = cur === P.me ? '나 (연습 서브 2)' : cur.who === '내 관절' ? '나 (고른 서브)' : '선수 (고른 서브)';
+      label(); setFix(); stages.serve_o.reload({ n: cur.me.length, phases: phasesOf(cur.events), origin: cur.origin, fps: 30 * cur.step * 2.2, src: cur.src, poster: cur.poster });
+    };
+    // 사람 버튼: data-n 이 있으면 서브가 여러 개 (overlay_<키>_<번호>.json) → 아래 '서브 1~n' 버튼
+    const NOTE = { hood: h => `11월 29일 복식에서 가까운 쪽에 있던 선수의 서브예요 (제가 아닙니다). 비교용 프로는 이 사람 서브와 가장 닮았던 ${KO[h.pro.name] || h.pro.name}입니다.`,
+                   me1030: h => `10월 30일 단식에서 제 서브(무지 옷)예요. 들어간 서브 중 몸 전체가 잘 보인 ${h._n}개를 골랐습니다. 비교용 프로는 이 서브와 가장 닮은 ${KO[h.pro.name] || h.pro.name}입니다.`,
+                   logo1030: h => `같은 단식의 상대 선수(로고 옷, 제가 아닙니다) 서브예요. 비교용 프로는 이 서브와 가장 닮은 ${KO[h.pro.name] || h.pro.name}입니다.`,
+                   me1124: h => `11월 24일 혼자 연습한 제 서브 ${h._n}개예요. 비교용 프로는 이 서브와 가장 닮은 ${KO[h.pro.name] || h.pro.name}입니다.`,
+                   dark: h => `11월 29일 복식의 짙은 회색 상의 선수 서브예요 (제가 아닙니다). 토스 팔이 화면 밖으로 나간 장면이 있어 토스 팔 값은 믿기 어렵습니다.` };
+    const open_ = async (k, n) => {
+      const key = n ? `${k}_${n}` : k;
+      if (!P[key]) {
+        try { const h = await fetch(`serve/overlay_${key}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+          h._n = n ? +$('oPick').querySelector(`[data-k="${k}"]`).dataset.n : 1;
+          P[key] = { ...h, tkey: key, src: `serve/overlay_${key}.mp4`, poster: `serve/overlay_${key}.jpg`, who: k.startsWith('me') ? '내 관절' : '선수 관절', note: NOTE[k](h) }; }
+        catch { $('oNote').textContent = '이 선수 데이터를 불러오지 못했습니다.'; return; }
+      }
+      show(key);
+      $('oPick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+      const cnt = +($('oPick').querySelector(`[data-k="${k}"]`).dataset.n || 0);
+      $('oSub').hidden = !cnt;
+      $('oSub').innerHTML = cnt ? Array.from({ length: cnt }, (_, i) => `<button data-n="${i + 1}" aria-pressed="${i + 1 === n}">서브 ${i + 1}</button>`).join('') : '';
+      $('oSub').dataset.k = k;
+    };
+    $('oPick').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.k;
+      if (k === 'me') { $('oSub').hidden = true; show('me'); return; }
+      open_(k, b.dataset.n ? 1 : 0);
+    }));
+    $('oSub').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open_($('oSub').dataset.k, +b.dataset.n); });
+    V.addEventListener('error', () => { if (cur !== P.me) $('oNote').textContent = '이 선수 영상은 아직 내 컴퓨터에서만 재생됩니다. 오른쪽 3D는 볼 수 있어요.'; });
+    for (const id of ['oMe', 'oPro']) $(id).addEventListener('change', () => draw2d(+$('oT').value));
+    new ResizeObserver(() => draw2d(+$('oT').value)).observe(ov);
+    label(); stages.serve_o.show(!$('p-serve').hidden); FX.stage.show(!$('p-serve').hidden);
+    window._ready = { ...(window._ready || {}), serve: true };
+  });
+  stages.serve.show(!$('p-serve').hidden);
+}).catch(() => { $('sMsg').textContent = '3D 서브 데이터를 불러오지 못했습니다. 페이지를 웹 서버로 열어 주세요.'; });
+
+/* ---------- 포핸드 ---------- */
+const FREF = [
+  ['백스윙 끝', 'shoulder_turn_back', '어깨 돌림', '°', '치는 방향 기준, 90° = 완전히 옆으로'],
+  ['백스윙 끝', 'hip_turn_back', '골반 돌림', '°', ''],
+  ['백스윙 끝', 'separation_max', '어깨와 골반 차이', '°', '꼬임이 클수록 몸통 힘을 쓰기 좋음'],
+  ['가장 앉은 순간', 'knee_min_load', '무릎 (더 굽힌 쪽)', '°', '180° = 다 펴짐 · 임팩트 1초 전부터 임팩트까지 가장 작은 값'],
+  ['임팩트', 'shoulder_at_impact', '어깨 방향', '°', '0° = 네트 정면'],
+  ['임팩트', 'elbow_impact', '팔꿈치', '°', '180° = 다 펴짐'],
+  ['임팩트', 'contact_front', '타점: 골반보다 앞', '% 키', ''],
+  ['임팩트', 'contact_side', '타점: 몸 옆으로', '% 키', ''],
+  ['임팩트', 'contact_height', '타점: 골반보다 위', '% 키', ''],
+  ['순서', 'hip_peak_ms', '골반이 가장 빨리 도는 때', 'ms', '임팩트 기준, 30fps 영상으로는 못 잼'],
+  ['순서', 'shoulder_peak_ms', '어깨가 가장 빨리 도는 때', 'ms', ''],
+];
+const rnd = v => Math.round(v);
+// 맨 위 3D: 포핸드·백핸드 × 데이터셋 3곳, 각 데이터셋 가운데값에 가장 가까운 샷 (pipelines/site/export_strokes.py)
+fetch('forehand/strokes.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(J => {
+  $('fMsg').remove();
+  const KO = { forehand: '포핸드', backhand: '백핸드' }, sel = { kind: 'forehand', ds: '3dtennisds' };
+  let cur = J.items[0];
+  const fig = { get: i => unpack(cur.frames, Math.min(i, cur.frames.length - 1), 16), color: '#ffffff', w: 8, alpha: 1, racket: true };
+  const phasesOf = it => [['준비', 0], ['백스윙 끝', it.events.back], ['임팩트', it.events.impact], ['마무리', it.frames.length - 1]];
+  $('fDs').innerHTML = [...new Set(J.items.map(it => it.ds))].map(ds => `<button data-v="${ds}" aria-pressed="false">${esc(J.items.find(it => it.ds === ds).ds_name)}</button>`).join('');
+  const show = first => {
+    cur = J.items.find(it => it.kind === sel.kind && it.ds === sel.ds) || J.items.find(it => it.kind === sel.kind);
+    sel.ds = cur.ds; fig.racket = cur.racket; $('fTrail').textContent = cur.racket ? '라켓 끝이 지나간 길' : '손목이 지나간 길';
+    for (const [id, v] of [['fKind', sel.kind], ['fDs', sel.ds]]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    const k = KO[cur.kind], D = cur.dist;
+    $('fH1').textContent = `숙련 선수 ${k}는 이렇게 칩니다`;
+    $('fDesc').textContent = `${cur.ds_name} — ${cur.level}. ${cur.n.players}명이 친 ${k} ${cur.n.shots}개 중 그 데이터셋 가운데값에 가장 가까운 하나예요. ` +
+      (cur.racket ? '흰 선 끝이 라켓 끝입니다.' : '이 데이터셋은 라켓 기록이 없어 손목까지만 그렸습니다.');
+    $('fWho').textContent = `${cur.player}` + (cur.racket_speed ? ` · 라켓 끝 ${Math.round(cur.racket_speed * 3.6)} km/h` : '');
+    $('fKeyH').textContent = `${cur.ds_name} ${cur.n.players}명 가운데값`;
+    const kv = (key, f) => D[key] ? f(D[key].p50) : '—';
+    $('fKey').innerHTML = [['백스윙 어깨 돌림', kv('shoulder_turn_back', v => rnd(v) + '°')], ['임팩트 어깨', kv('shoulder_at_impact', v => rnd(v) + '°')], ['임팩트 팔꿈치', kv('elbow_impact', v => rnd(v) + '°')], ['타점', kv('contact_front', v => `골반 앞 키의 ${rnd(v)}%`)]]
+      .map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+    $('fRef').querySelector('tbody').innerHTML = FREF.filter(r => D[r[1]]).map(([ph, key, lab, u, note]) => { const v = D[key];
+      return `<tr><td>${esc(ph)} · ${esc(lab)}${note ? `<small>${esc(note)}</small>` : ''}</td><td class="v num">${rnd(v.p50)}${esc(u === '°' ? '°' : ' ' + u)}</td><td class="v">${rnd(v.p10)} ~ ${rnd(v.p90)}</td></tr>`; }).join('');
+    if (!first) stages.forehand.reload({ n: cur.frames.length, phases: phasesOf(cur) });
+  };
+  for (const id of ['fKind', 'fDs']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel[id === 'fKind' ? 'kind' : 'ds'] = b.dataset.v; show(false); });
+  show(true);
+  stages.forehand = makeStage({ cv: $('fCv'), stage: $('fStage'), slider: $('fT'), ticks: $('fTicks'), play: $('fPlay'), n: cur.frames.length,
+    figs: [fig], trail: i => unpack(cur.frames, Math.min(i, cur.frames.length - 1), 16)[15],
+    phases: phasesOf(cur), origin: [2.2, -0.6], tgt: [0, 0.2, 0.9], dist: 4.2, fps: 25, yaw: -1.9 });
+  $('fImpact').addEventListener('click', () => stages.forehand.jump(cur.events.impact, -1.2, 0.3));
+  stages.forehand.show(!$('p-forehand').hidden);
+}).catch(() => { $('fMsg').textContent = '숙련 선수 포핸드 데이터를 불러오지 못했습니다. 페이지를 웹 서버로 열어 주세요.'; });
+
+/* ---------- 포핸드 겹쳐 보기: 사람(나 · 후드 선수) × 스윙, 실제 영상 + 2D 관절·라켓 + 돌려 보는 3D + 고친 스윙 ---------- */
+fetch('forehand/fh_people.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(PJ => {
+  const ov = $('fhOv'), V = $('fhV');
+  const GN = { '3dtennisds': '3DTennisDS', bath: 'Bath', tennis_mocap: 'Tennis-MoCap' };
+  const DSW = { '3dtennisds': '마커 · 라켓까지', bath: '카메라 8대 · 라켓 없음', tennis_mocap: '모션캡처 · 라켓 없음' };
+  const LEAD = { me: n => `10월 30일 단식에서 제가(무지 옷) 가까운 쪽에서 친 포핸드 중 제자리에서 깨끗하게 친 ${n}개입니다(뛰면서 친 공·화면에 잘린 공·실점한 공은 뺌). 번호를 눌러 하나씩 볼 수 있어요.`,
+                 logo: n => `같은 10월 30일 단식의 상대 선수(로고 옷, 제가 아닙니다)가 가까운 쪽에서 친 포핸드 ${n}개입니다.`,
+                 hood: () => '11월 29일 복식의 긴 랠리에서 가까운 쪽 후드 선수(제가 아닙니다)가 뒤에서 친 포핸드입니다.' };
+  let d = null, P = null, FHX = null, GH = [], SWc = null;
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const draw2d = i => { if (!d) return; const c = d.crop;
+    const r = ov.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (ov.width !== Math.round(r.width * dpr)) { ov.width = Math.round(r.width * dpr); ov.height = Math.round(r.height * dpr); }
+    const ctx = ov.getContext('2d'), W = ov.width, H = ov.height, s = W / 400; ctx.clearRect(0, 0, W, H);
+    const one = (arr, col, w, al, rk = true) => { const a = arr[i]; if (!a) return; const Q = []; for (let j = 0; j < 16; j++) Q.push([(a[j*2] - c.x) / c.w * W, (a[j*2+1] - c.y) / c.h * H]);
+      ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = w * s; ctx.beginPath();
+      for (const [p, q] of BONES) if (p !== 14 && q !== 14) { ctx.moveTo(...Q[p]); ctx.lineTo(...Q[q]); }
+      ctx.stroke(); if (rk) { ctx.lineWidth = w * 0.7 * s; ctx.beginPath(); ctx.moveTo(...Q[5]); ctx.lineTo(...Q[15]); ctx.stroke();
+      ctx.beginPath(); ctx.arc(Q[15][0], Q[15][1], w * 1.1 * s, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; };
+    if ($('fhPro').checked) one(d.pro2, '#ffffff', 3.2, .75, gfig.racket);
+    if ($('fhMe').checked) one(d.me2, '#d7f238', 3.6, 1);
+  };
+  const gfig = { get: i => unpack(d.pro3, Math.min(i, d.n - 1), 16), color: '#ffffff', w: 6, alpha: .55, racket: true, on: () => $('fhPro').checked };
+  const mfig = { get: i => unpack(d.me3, Math.min(i, d.n - 1), 16), color: '#d7f238', w: 7, alpha: 1, racket: true, on: () => $('fhMe').checked };
+  const pickGhost = g => { d.pro3 = g.pro3; d.pro2 = g.pro2; gfig.racket = g.racket;
+    $('fhProName').textContent = `${GN[g.ds]} ${g.player} 겹치기`;
+    $('fhGhostNote').textContent = `관절 위치 차이 평균 = 몸통 길이의 ${Math.round(g.fit_err * 100)}% (작을수록 닮음)` + (g.racket ? ' · 라켓까지 기록됨' : ' · 이 데이터셋은 라켓이 없어 손목까지만 그림');
+    $('fhGhost').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ds === g.ds));
+    if (stages.forehand_o) { stages.forehand_o.redraw(); draw2d(+$('fhT').value); } };
+  $('fhGhost').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickGhost(GH.find(g => g.ds === b.dataset.ds)); });
+  const phasesOf = x => [['시작', 0], ['백스윙 끝', x.events.back], ['임팩트', x.events.impact], ['끝', x.n - 1]];
+  const DSN = GN;
+  const ROWS = [['shoulder_back', '어깨 돌림', '백스윙', '°'], ['hip_back', '골반 돌림', '백스윙', '°'], ['lag', '래깅 (라켓 뒤로 끌림)', '앞으로 휘두를 때', '°'],
+                ['pelvis_forward', '몸 앞으로', '백스윙 끝 → 임팩트 직후 · 키 대비', '%'], ['shoulder_finish', '끝까지 돌기 · 어깨', '임팩트 뒤 0.4초', '°'], ['hip_finish', '끝까지 돌기 · 골반', '임팩트 뒤 0.4초', '°'],
+                ['knee_min_load', '무릎 굽힘', '가장 앉은 순간 · 영상으로 추정', '°']];
+  const BAD = { knee_min_load: 1 };                  // 손해 쪽: 무릎은 각이 클수록(덜 굽힘), 나머지는 작을수록
+  const badOut = (k, m, v) => (BAD[k] || -1) < 0 ? m < v.p10 : m > v.p90;
+  let dsNow = '3dtennisds';
+  // 판정: 데이터셋마다 범위 밖인지 본 뒤, 잰 데이터셋의 과반이 같은 쪽으로 밖이라고 할 때만 '고칠 것'. 갈리면 '?'.
+  const voteOf = (O, B, k) => { const r = Object.keys(B).map(ds => { const v = B[ds].dist ? B[ds].dist[k] : B[ds][k]; return [ds, !v || O[k] == null ? null : O[k] < v.p10 ? -1 : O[k] > v.p90 ? 1 : 0]; }).filter(([, s_]) => s_ !== null);
+    const lo_ = r.filter(([, s_]) => s_ < 0).length, hi_ = r.filter(([, s_]) => s_ > 0).length; return { r, n: r.length, lo: lo_, hi: hi_, dir: lo_ * 2 > r.length ? -1 : hi_ * 2 > r.length ? 1 : 0 }; };
+  const midRange = (B, k) => { const L = Object.values(B).map(b => b.dist[k]).filter(Boolean), med = a => a.sort((x, y) => x - y)[Math.floor((a.length - 1) / 2)];
+    return [med(L.map(v => v.p10)), med(L.map(v => v.p90))]; };                       // 데이터셋들 가운데의 범위 (고칠 양을 정할 때)
+  function analyse() {
+    const M = i => unpack(d.me3, i, 16), n = d.n, E = d.events;
+    const knee = Math.min(...Array.from({ length: E.impact + 1 }, (_, i) => { const Q = M(i); return Math.min(angAt(Q[6], Q[8], Q[10]), angAt(Q[7], Q[9], Q[11])); }));
+    const C = d.check, O = { ...C.ours, knee_min_load: knee }, B = C.by_dataset, DS = Object.keys(B);
+    const drawRows = ds => { dsNow = ds; const Q = B[ds].dist;
+      $('fRows').innerHTML = ROWS.map(([k, lab, when, u]) => { const v = Q[k], mine = O[k];
+        if (!v) return `<div class="row"><div class="lab">${esc(lab)}<small>${esc(when)}</small></div><div class="bar" style="font-size:13px;color:var(--soft);display:flex;align-items:center">이 데이터셋엔 라켓이 없어 못 잼</div><div class="val num">${Math.round(mine)}${u}</div></div>`;
+        const pad = u === '%' ? 8 : 20, lo = Math.min(v.p10, mine) - pad, hi = Math.max(v.p90, mine) + pad;
+        const x = t => ((t - lo) / (hi - lo) * 100).toFixed(1), out = badOut(k, mine, v);
+        return `<div class="row g${out ? ' out' : ''}" title="${esc(MEAN[GLYPH[k]] || '')}"><span class="gl">${glyph(k, mine, v.p10, v.p90, 48, out)}</span><div class="lab">${esc(lab)}<small>${esc(when)}</small></div>
+          <div class="bar"><span class="axis"></span><span class="ax0">${Math.round(lo)}${u}</span><span class="ax1">${Math.round(hi)}${u}</span><span class="rng" style="left:${x(v.p10)}%;width:${(x(v.p90) - x(v.p10)).toFixed(1)}%"></span><span class="pro" style="left:${x(v.p50)}%"></span><span class="me" style="left:${x(mine)}%"></span></div>
+          <div class="val num">${Math.round(mine)}${u}</div></div>`; }).join('');
+      $('fhDs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ds === ds)); };
+    $('fhDs').innerHTML = DS.map(ds => `<button data-ds="${ds}" aria-pressed="false">${DSN[ds]} · ${B[ds].n_players}명 <small style="opacity:.7">${DSW[ds]}</small></button>`).join('');
+    $('fhDs').querySelectorAll('button').forEach(b => b.onclick = () => drawRows(b.dataset.ds));
+    drawRows(B[dsNow] ? dsNow : DS[0]);
+    const vote = k => voteOf(O, B, k);
+    const each = (k, w = ['덜', '더']) => vote(k).r.map(([ds, s_]) => `${DSN[ds]} ${s_ < 0 ? w[0] : s_ > 0 ? w[1] : '범위 안'}`).join(' · ');
+    const pooled = k => { const L = DS.map(ds => B[ds].dist[k]).filter(Boolean); return [Math.min(...L.map(v => v.p10)), Math.max(...L.map(v => v.p90))]; };
+    // 같은 사람의 다른 스윙에서도 같은 쪽으로 벗어났나 (스윙이 여럿일 때): 한 번만 그런 건 그 공 탓일 수 있다
+    const many = P.swings.length > 1, often = (k, dir) => P.swings.filter(sw => voteOf(sw.ours, sw.dist, k).dir === dir).length;
+    const oftenTxt = (k, dir) => many ? ` · 포핸드 ${P.swings.length}개 중 ${often(k, dir)}개에서 ${dir < 0 ? '덜' : '더'}` : '';
+    const f = C.f, turnOf = Q => { const v = [Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]], fc = [-v[1], v[0]], L = Math.hypot(...fc) || 1; return Math.atan2((fc[0] * f[1] - fc[1] * f[0]) / L, (fc[0] * f[0] + fc[1] * f[1]) / L); };
+    const signAt = (Q, more) => (turnOf(fixPose(Q, { kind: 'turn', sign: 1, dSh: 5, dHip: 0 }, 1)) > turnOf(Q)) === more ? 1 : -1;   // more = 네트 반대로 더 돌림
+    const items = [], specs = [];
+    const medOf = a => { const b = [...a].sort((x, y) => x - y), m = b.length; return m % 2 ? b[(m - 1) / 2] : (b[m / 2 - 1] + b[m / 2]) / 2; };
+    // 목표 = '덜 돌았다'고 한 데이터셋마다 그 범위 안쪽 값의 가운데 → 늘 지금보다 더 돈 쪽 (예전엔 세 곳 가운데 범위로 잡아 63° → 60° 처럼 거꾸로 나오기도 했다)
+    const moreTarget = (k, v) => { const L = v.r.filter(([, s_]) => s_ < 0).map(([ds]) => innerTarget(O[k], B[ds].dist[k].p10, B[ds].dist[k].p90)); return L.length ? Math.max(O[k], medOf(L)) : O[k]; };
+    const turnItem = (title, kS, kH, at, more, why, verb) => {
+      const vS = vote(kS), vH = vote(kH), dir = -1, fix = vS.dir === dir || vH.dir === dir, split = !fix && (vS.lo || vH.lo);
+      const tS = vS.dir === dir ? moreTarget(kS, vS) : O[kS], tH = vH.dir === dir ? moreTarget(kH, vH) : O[kH];
+      const dSh = Math.max(0, tS - O[kS]), dHip = Math.max(0, tH - O[kH]);
+      const showHip = fix && vS.dir !== dir, kShow = showHip ? kH : kS, [r0, r1] = midRange(B, kShow), part = showHip ? '골반' : '어깨';
+      items.push({ title: `${title} · ${part}`, mine: O[kShow], target: fix ? (showHip ? tH : tS) : undefined, fix, warn: split, at, key: kShow, lo: r0, hi: r1, dir: fix ? verb : '',
+        note: `어깨 ${Math.round(O[kS])}° (${each(kS)}${oftenTxt(kS, -1)}) · 골반 ${Math.round(O[kH])}° (${each(kH)}${oftenTxt(kH, -1)})` + (split ? ' · 데이터셋마다 판정이 갈려 고칠 것으로 정하지 않음' : fix ? ' · ' + why : '') });
+      // 백스윙: 그 순간 멈춰 고치고 앞으로 휘두르며 돌아옴. 끝까지 돌기: 고칠 순간이 영상 끝이라, 임팩트부터 서서히 더 돌아가게(ramp) 그리고 끝에서 멈춤
+      if (fix && (dSh > 0 || dHip > 0)) specs.push({ kind: 'turn', at, hw: more ? Math.max(1, Math.round((E.impact - at) * 0.6)) : 1, ramp: more ? undefined : E.impact,
+        sign: signAt(M(at), more), dSh, dHip, label: `${verb} · ${[dSh > 0 ? `어깨 +${Math.round(dSh)}°` : '', dHip > 0 ? `골반 +${Math.round(dHip)}°` : ''].filter(Boolean).join(' ')}` });
+    };
+    turnItem('백스윙 때 몸 돌리기', 'shoulder_back', 'hip_back', E.back, true, '공을 기다릴 때 어깨·골반을 네트 반대쪽으로 덜 돌려 몸통 힘을 덜 씀', '백스윙 때 더 돌기');
+    turnItem('끝까지 몸 돌리기', 'shoulder_finish', 'hip_finish', n - 1, false, '공 친 뒤 몸이 네트 쪽을 지나 더 돌아야 하는데 일찍 멈춤', '끝까지 더 돌기');
+    const okRow = (title, k, u, txt, bad = -1, w = ['덜', '더']) => { const v = vote(k), m = O[k], [p0, p1] = pooled(k), nb = bad < 0 ? v.lo : v.hi;   // bad = 손해 쪽 (무릎은 각이 클수록 덜 굽힘)
+      items.push({ title, mine: m, unit: u, fix: false, warn: v.dir === bad || (nb > 0 && nb < v.n), at: 0, key: k, lo: p0, hi: p1,
+        note: `숙련 선수 ${Math.round(p0)}~${Math.round(p1)}${u} (세 곳 합친 폭) · ${v.dir < 0 ? txt[0] : v.dir > 0 ? txt[1] : v.lo || v.hi ? '데이터셋마다 갈림' : '범위 안'}${v.n > 1 ? ' · ' + each(k, w) : ''}` }); };
+    okRow('래깅 (라켓이 뒤에서 끌려옴)', 'lag', '°', ['라켓이 덜 끌려옴 (1초 30장이라 흔들림이 큼)', '숙련 선수보다 많이 끌림']);
+    okRow('몸 앞으로 던지기', 'pelvis_forward', '%', ['몸이 덜 나감', '숙련 선수보다 많이 나감']);
+    okRow('무릎 굽힘', 'knee_min_load', '°', ['더 많이 굽힘', '덜 굽힘'], 1, ['더 굽힘', '덜 굽힘']);
+    // 손 속도 (pipelines/forehand/swing_speed.py): 1초 30장 원본에서 잰 손목 최고 속도 (키/초). 숙련 선수는 같은 카메라 각도로 보이게 바꿔 30장으로 다시 잼.
+    const SR = PJ.speed_ref, sp = SWc && SWc.speed;
+    if (SR && sp) {
+      const R3 = SR.skilled['3dtennisds'], pk = R3.peak, many_ = P.swings.filter(x => x.speed), hi_ = many_.filter(x => x.speed.peak > pk.p90).length, lo_ = many_.filter(x => x.speed.peak < pk.p10).length;
+      const ht = P.k === 'me' ? 1.64 : null;      // 키를 아는 사람만 km/h 로 (나 = 서브 분석에서 잰 1.64 m)
+      items.push({ title: '손 최고 속도', mine: sp.peak, digits: 2, unit: ' 키/초', fix: false, warn: sp.peak < pk.p10, at: 0,
+        svg: speedGlyph(sp.curve, R3.band, SR), mean: `손목이 가장 빠를 때 1초에 키의 몇 배를 움직였나${ht ? ` — ${sp.peak.toFixed(1)}배면 약 시속 ${Math.round(sp.peak * ht * 3.6)} km` : ''}. 그림: 노랑 = 이 스윙, 파란 띠 = 숙련 선수 (가장 빠른 때를 가운데 맞춤)`,
+        note: `숙련 선수 ${pk.p10.toFixed(2)}~${pk.p90.toFixed(2)} (3DTennisDS ${R3.n_players}명) · ${sp.peak < pk.p10 ? '느림' : sp.peak > pk.p90 ? '빠름' : '범위 안'}`
+          + (many_.length > 1 ? ` · 포핸드 ${many_.length}개: ${many_.map(x => x.speed.peak.toFixed(1)).join(' / ')}${lo_ ? ` (${lo_}개 느림)` : hi_ ? ` (${hi_}개 빠름)` : ''}` : '')
+          + ' · 카메라가 뒤에 있어 네트 쪽 움직임은 일부만 잡힘' });
+    }
+    items.sort((a, b) => b.fix - a.fix || b.warn - a.warn || a.at - b.at); specs.sort((a, b) => a.at - b.at);
+    const opt = { origin: d.origin, phases: phasesOf(d) };
+    if (!FHX) { FHX = makeFix('fhFixCv', 'fhFix', () => stages.forehand_o, { who: '숙련 선수', ...opt, tgt: [0, 0, 1.0], dist: 3.6, fps: 30 * 0.25 * 2.2, yaw: -0.4, racket: true, n });
+      stages.forehand_fix = FHX.stage; FHX.stage.show(!$('p-forehand').hidden); }
+    FHX.set(M, n, specs, opt);
+    fixList($('fhList'), items, q => FHX.show(q));
+  }
+  async function load(p, sw) {
+    P = p; SWc = sw; d = await fetch(`forehand/${sw.file}.json`).then(r => r.json());
+    $('fhWho').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === p.k));
+    $('fhSwing').innerHTML = p.swings.length > 1 ? p.swings.map((s_, i) => `<button data-i="${i}" aria-pressed="${s_ === sw}">포핸드 ${i + 1} <small style="opacity:.7">${fmt(s_.t)}</small></button>`).join('') : '';
+    $('fhSwing').hidden = p.swings.length < 2;
+    $('fhLead').textContent = LEAD[p.k](p.swings.length);
+    $('fKeyMe').textContent = `${p.mine ? '나' : p.label.split(' · ').pop()} · 포핸드 ${p.swings.indexOf(sw) + 1} (추정)`;
+    $('fhMsg').textContent = '';
+    GH = [{ ds: '3dtennisds', player: d.pro.player.replace('tp', '선수 '), fit_err: d.fit_err, racket: true, pro3: d.pro3, pro2: d.pro2 }, ...(d.ghosts || [])];
+    $('fhGhost').innerHTML = GH.map(g => `<button data-ds="${g.ds}" aria-pressed="false">${GN[g.ds]} · ${esc(g.player)} <small style="opacity:.7">${Math.round(g.fit_err * 100)}%${g.racket ? ' · 라켓' : ''}</small></button>`).join('');
+    pickGhost(GH[0]);
+    const src = `forehand/${sw.file}.mp4`, poster = `forehand/${sw.file}.jpg`;
+    if (!stages.forehand_o) {
+      V.poster = poster; V.src = src;
+      stages.forehand_o = makeStage({ cv: $('fhCv'), stage: $('fhStage'), slider: $('fhT'), ticks: $('fhTicks'), play: $('fhPlay'), video: V, n: d.n,
+        figs: [gfig, mfig], phases: phasesOf(d), origin: d.origin, tgt: [0, 0, 1.0], dist: 3.6, fps: 30 * 0.25 * 2.2, yaw: -0.4,
+        onFrame: draw2d, onView: (y, p_) => { if (FHX) FHX.stage.setView(y, p_); } });
+      stages.forehand_o.show(!$('p-forehand').hidden);
+    } else stages.forehand_o.reload({ n: d.n, phases: phasesOf(d), origin: d.origin, src, poster });
+    analyse();
+  }
+  $('fhWho').innerHTML = PJ.people.map(p => `<button data-k="${p.k}" aria-pressed="false">${esc(p.label)}</button>`).join('');
+  $('fhWho').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = PJ.people.find(x => x.k === b.dataset.k); load(p, p.swings[0]); });
+  $('fhSwing').addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(P, P.swings[+b.dataset.i]); });
+  for (const id of ['fhMe', 'fhPro']) $(id).addEventListener('change', () => stages.forehand_o && stages.forehand_o.redraw());
+  new ResizeObserver(() => draw2d(+$('fhT').value)).observe(ov);
+  V.addEventListener('error', () => { if (V.getAttribute('src')) $('fhMsg').textContent = '이 영상은 아직 내 컴퓨터에서만 재생됩니다. 가운데·오른쪽 3D는 볼 수 있어요.'; });
+  load(PJ.people[0], PJ.people[0].swings[0]);
+  window._ready = { ...(window._ready || {}), forehand: true };
+}).catch(e => { console.error(e); $('fhMsg').textContent = '포핸드 겹쳐 보기 데이터를 불러오지 못했습니다.'; });
+
+/* ---------- 경기 통계 ---------- */
+const HOW = [['opp_out', '상대 아웃', 'var(--err)'], ['opp_net', '상대 네트', 'var(--err2)'], ['opp_err', '상대 기타 범실', 'color-mix(in srgb,var(--err2) 50%,var(--bg))'], ['winner', '위너', 'var(--ball)'], ['ace', '에이스', '#ff7ab0']];
+fetch('game/singles-stats.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  const P = d.players, ids = Object.keys(P).sort((a, b) => P[b].points - P[a].points);
+  const errs = ids.reduce((s, k) => s + P[k].won_by.opp_out + P[k].won_by.opp_net + P[k].won_by.opp_err, 0);
+  const wins = ids.reduce((s, k) => s + P[k].won_by.winner + P[k].won_by.ace, 0);
+  const lens = d.points.map(p => p.n).sort((a, b) => a - b), med = lens[Math.floor(lens.length / 2)];
+  const short = lens.filter(v => v <= 3).length;
+  $('stTitle').textContent = `${d.n_points}포인트 중 ${errs}포인트가 범실로 끝났습니다`;
+  const g = d.games, gk = Object.keys(g).sort((a, b) => g[b] - g[a]);
+  $('stFigs').innerHTML = [[`${g[gk[0]]}:${g[gk[1]] ?? 0}`, `게임 (${gk[0]} 승)`], [`${P[ids[0]].points}:${P[ids[1]].points}`, '포인트'], [`${Math.round(errs / d.n_points * 100)}%`, '범실로 끝난 포인트'], [`${wins}`, '위너·에이스'], [`${med}구`, '랠리 길이 중앙값']]
+    .map(([a, b]) => `<div><span class="num">${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
+  const maxPts = Math.max(...ids.map(k => P[k].points));
+  $('stHow').innerHTML = ids.map(k => { const p = P[k];
+    const segs = HOW.map(([key, , col]) => { const v = p.won_by[key]; return v ? `<span style="width:${(v / maxPts * 100).toFixed(1)}%;background:${col}" title="${esc(key)} ${v}">${v}</span>` : ''; }).join('');
+    return `<div class="hb"><b>${esc(p.label)}</b><div class="seg">${segs}</div><span class="tot num">${p.points}</span></div>`; }).join('');
+  $('stHowKey').innerHTML = HOW.map(([, n, col]) => `<span><i style="width:14px;height:14px;border-radius:3px;background:${col}"></i>${esc(n)}</span>`).join('');
+  $('stRallyTitle').textContent = `랠리 ${d.n_points}개 중 ${short}개가 3구 안에 끝났습니다`;
+  const maxN = Math.max(...lens), cnt = Array.from({ length: maxN }, (_, i) => d.rally_len[i + 1] || 0), top = Math.max(...cnt);
+  $('stCols').innerHTML = cnt.map((c, i) => `<div class="${i < 3 ? 'short' : ''}" style="height:${(c / top * 85).toFixed(1)}%">${c ? `<b>${c}</b>` : ''}</div>`).join('');
+  $('stColx').innerHTML = cnt.map((_, i) => `<span>${(i + 1) % 2 || maxN < 12 ? i + 1 : ''}</span>`).join('');
+  const X0 = -6, X1 = 6, Y0 = -5, Y1 = 11.885, sx = v => ((v - X0) / (X1 - X0) * 240).toFixed(1), sy = v => ((Y1 - v) / (Y1 - Y0) * 340).toFixed(1);
+  const lines = [[-5.485, 0, 5.485, 0], [-4.115, 6.4, 4.115, 6.4], [0, 6.4, 0, 11.885], [-5.485, 11.885, 5.485, 11.885], ...[-5.485, -4.115, 4.115, 5.485].map(x => [x, 0, x, 11.885])];
+  const KC = { v: '#d7f238', t: '#ffffff', n: '#ff7ab0', o: '#ff7ab0' };
+  $('stMaps').innerHTML = ids.map(k => { const p = P[k];
+    const st = p.shots.filter(s => s[2] === 't').map(s => s[1]).filter(y => y < 6.4).sort((a, b) => a - b);
+    const dep = st.length ? st[Math.floor(st.length / 2)] : 0;
+    return `<div class="map"><h4>${esc(p.label)}</h4><svg viewBox="0 0 240 340" role="img" aria-label="${esc(p.label)} 타구 위치">
+      ${lines.map(([a, b, c, e]) => `<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(e)}" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>`).join('')}
+      <line x1="${sx(-6)}" y1="${sy(11.885)}" x2="${sx(6)}" y2="${sy(11.885)}" stroke="#fff" stroke-width="3"/>
+      ${p.shots.map(s => `<circle cx="${sx(Math.max(X0, Math.min(X1, s[0])))}" cy="${sy(Math.max(Y0, Math.min(Y1, s[1])))}" r="4" fill="${KC[s[2]] || '#fff'}" fill-opacity=".85"/>`).join('')}
+    </svg><p>스트로크 위치 중앙값: ${dep < 0 ? '뒤로 ' + (-dep).toFixed(1) : '안으로 ' + dep.toFixed(1)} m · 네트 플레이 ${(p.kinds.net || 0) + (p.kinds.overhead || 0)}번</p></div>`; }).join('');
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+  $('stServe').innerHTML = `<thead><tr><th></th>${ids.map(k => `<th>${esc(P[k].label)}</th>`).join('')}</tr></thead><tbody>
+    <tr><td>서브 포인트</td>${ids.map(k => `<td class="num">${P[k].serve_points}</td>`).join('')}</tr>
+    <tr><td>첫 서브 성공</td>${ids.map(k => `<td class="num">${pct(P[k].first_in, P[k].serve_points)}</td>`).join('')}</tr>
+    <tr><td>서브 포인트 따냄</td>${ids.map(k => `<td class="num">${pct(P[k].serve_won, P[k].serve_points)}</td>`).join('')}</tr>
+    <tr><td>에이스</td>${ids.map(k => `<td class="num">${P[k].won_by.ace}</td>`).join('')}</tr></tbody>`;
+  const b = d.basis;
+  $('stBasis').textContent = `포인트 결과 ${d.n_points}개 중 ${b.seen || 0}개는 영상으로 확인, ${b.user || 0}개는 직접 확인, ${b.inferred || 0}개는 점수 흐름으로 추정했습니다.`;
+}).catch(() => { $('stTitle').textContent = '경기 통계를 불러오지 못했습니다'; });
+
+/* ---------- 하이라이트 영상 + 장면 목록 (11/29 복식 패널 · 피드 '그날의 하이라이트'가 같이 씀) ---------- */
+function chapterList(v, ol, C) {
+  ol.innerHTML = C.map((c, i) => `<li><button data-i="${i}"><span class="num">${i + 1}</span><span>${esc(c.note)}</span><small>${Math.round(c.dur)}초</small></button></li>`).join('');
+  const btns = [...ol.querySelectorAll('button')];
+  btns.forEach(b => b.addEventListener('click', () => { v.currentTime = C[+b.dataset.i].at + 0.05; v.play().catch(() => {}); }));
+  const mark = () => { let k = 0; C.forEach((c, i) => { if (v.currentTime >= c.at) k = i; }); btns.forEach((b, i) => b.classList.toggle('on', i === k)); };
+  v.ontimeupdate = mark; v.onseeked = mark; mark();
+}
+fetch('game/doubles-1129-highlight.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  chapterList($('hlV'), $('hlC'), d.chapters);
+  $('hlV').addEventListener('error', () => { $('hlMsg').textContent = '하이라이트 영상은 용량 때문에 내 컴퓨터에서만 재생됩니다.'; });
+}).catch(() => {});
+let HL = {};                                         // feed/highlights.json — 날짜마다 짧은 영상 + 장면
+const hlReady = fetch('feed/highlights.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(H => (HL = H)).catch(() => ({}));
+async function openHL(sid) {
+  await hlReady; await feedReady; const h = HL[sid], ss = FEED && FEED.sessions.find(x => x.id === sid);
+  if (!h || !ss) { location.hash = ''; return; }
+  document.body.classList.add('detail'); $('dHead').hidden = false;
+  $('dKick').textContent = `${ss.title} · ${ss.kind}`; $('dH1').textContent = '그날의 하이라이트'; $('dTabs').innerHTML = '';
+  showPanel('p-hl', 'p-feed');
+  const v = $('hdV'); $('hdMsg').textContent = '';
+  if (v.dataset.sid !== sid) { v.dataset.sid = sid; v.poster = h.poster; v.src = h.video; chapterList(v, $('hdC'), h.chapters); }
+  v.onerror = () => { $('hdMsg').textContent = '이 하이라이트에는 제가 아닌 사람도 나와서 영상은 내 컴퓨터에서만 재생됩니다. 장면 목록만 볼 수 있어요.'; };
+  $('hdRule').textContent = `${h.chapters.length}장면 · ${Math.floor(h.dur / 60)}분 ${Math.round(h.dur % 60)}초 · 고른 방법: ${h.rule}`;
+  v.play().catch(() => {});
+}
+
+/* ---------- 피드 ---------- */
+{
+const md = d => { const [, m, dd] = d.split('-'); return `${+m}/${+dd}`; };
+const med = a => { const b = [...a].sort((x, y) => x - y), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : NaN; };
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+feedReady.then(async F => {
+  if (!F) throw new Error('feed.json 없음');
+  await hlReady;                                    // 하이라이트 카드도 같이 그린다
+  const T = F.titles;
+  const cards = F.sessions.flatMap(s => s.people.map(p => ({ s, p })));     // 날짜 내림차순 (export 순서)
+  const mine = cards.filter(c => c.p.mine);
+
+  // 머리: 오늘의 한 줄 = 내 영상 전부에서 '후보'가 가장 많이 나온 서브 항목
+  const tally = {};
+  for (const { p } of mine) for (const sv of p.serves) for (const [k, v] of Object.entries(sv.v)) { tally[k] ??= [0, 0, []]; tally[k][1]++; if (v.verdict === '후보') tally[k][0]++; tally[k][2].push(v.mine); }
+  const [topK, [tf, tn, tv]] = Object.entries(tally).sort((a, b) => b[1][0] - a[1][0])[0];
+  const today = new Date(F.made + 'T00:00');
+  $('fKick').textContent = `${today.getMonth() + 1}월 ${today.getDate()}일 · 사람 카드 ${cards.length}개${Object.keys(HL).length ? ` · 하이라이트 ${Object.keys(HL).length}개` : ''}`;
+  const sessMine = mine.filter(c => c.p.serve_head && c.p.serve_head.key === topK);
+  $('fToday').innerHTML = `<div class="big num">${Math.round(med(tv))}°</div>
+    <div><div class="t">오늘의 나: ${esc(T[topK])}</div>
+    <div class="s">제 서브 ${tn}개 중 ${tf}개가 프로 범위 밖이에요. ${sessMine.length > 1 ? `${sessMine.map(c => md(c.s.date)).reverse().join(' · ')} 영상 ${sessMine.length}개에서 똑같이 나온 후보입니다.` : ''}</div></div>`;
+
+  // 피드 카드
+  // 카드 표지: 포스터 사진(서브 = 트로피, 포핸드 = 임팩트) 위에 그 순간 관절. 사진이 없으면(제가 아닌 선수는 공개 사이트에 사진을 안 올림) 관절만.
+  const BONES0 = [[12,7],[12,6],[7,9],[9,11],[6,8],[8,10],[12,13],[13,1],[13,0],[1,3],[3,5],[0,2],[2,4],[6,7],[0,1]];
+  const drawCover = (cv, cvr, img) => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = cv.width = Math.round(r.width * dpr), H = cv.height = Math.round(r.height * dpr);
+    const ctx = cv.getContext('2d'), c = cvr.crop, ok = img && img.complete && img.naturalWidth;
+    const iw = ok ? img.naturalWidth : c.w, ih = ok ? img.naturalHeight : c.h;
+    // 사진이 있으면 꽉 채우고(잘림), 관절만이면 몸이 다 들어오게
+    const k = ok ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih) * 0.92, ox = (W - iw * k) / 2, oy = (H - ih * k) / 2;
+    ctx.fillStyle = '#17407a'; ctx.fillRect(0, 0, W, H);
+    if (ok) ctx.drawImage(img, ox, oy, iw * k, ih * k);
+    let M = (x, y) => [ox + (x - c.x) / c.w * iw * k, oy + (y - c.y) / c.h * ih * k];
+    const sc = W / 320, racket = cvr.kind !== 'serve';
+    if (!ok && cvr.me) {        // 관절만 그릴 땐 몸이 카드를 채우게: 관절 상자에 맞춘다
+      const P = [cvr.me, cvr.pro].filter(Boolean).flatMap(a => a.flatMap((v, j) => j % 2 ? [] : (a[j] || a[j + 1] ? [[a[j], a[j + 1]]] : []))), xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const kk = Math.min(W * 0.7 / (Math.max(...xs) - Math.min(...xs) || 1), H * 0.72 / (Math.max(...ys) - Math.min(...ys) || 1));
+      M = (x, y) => [W / 2 + (x - cx) * kk, H * 0.48 + (y - cy) * kk];
+    }
+    const one = (a, col, w, al) => { if (!a) return; const nj = racket ? 16 : 15, Q = [];
+      for (let j = 0; j < nj; j++) Q.push(a[j*2] || a[j*2+1] ? M(a[j*2], a[j*2+1]) : null);
+      ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = w * sc; ctx.beginPath();
+      for (const [p, q] of racket ? BONES0 : [...BONES0, [13, 14]]) if (Q[p] && Q[q] && (!racket || (p !== 14 && q !== 14))) { ctx.moveTo(...Q[p]); ctx.lineTo(...Q[q]); }
+      if (racket && Q[5] && Q[15]) { ctx.moveTo(...Q[5]); ctx.lineTo(...Q[15]); }
+      ctx.stroke(); ctx.globalAlpha = 1; };
+    one(cvr.pro, '#ffffff', 2.6, .7); one(cvr.me, '#d7f238', 3, 1);
+  };
+  const hlCard = (s, h) => `<a class="card hlc" href="#h/${s.id}">
+      <div class="cov"><img src="${esc(h.poster)}" alt="" loading="lazy" onerror="this.remove()"><span class="tag">${md(s.date)} 하이라이트</span><span class="play" aria-hidden="true">▶</span><span class="mom">${h.chapters.length}장면 · ${mmss(h.dur)}</span></div>
+      <div class="body"><div class="who">그날의 하이라이트<small>${esc(s.title)}</small></div>
+        <ol class="hls">${h.chapters.map(c => `<li>${esc(c.note)}</li>`).join('')}</ol><div class="sub">${esc(h.rule)}</div></div></a>`;
+  const drawFeed = f => {
+    const list = cards.filter(c => f === 'all' || (f === 'me') === c.p.mine);
+    $('fList').innerHTML = list.map(({ s, p }, n) => (f === 'all' && HL[s.id] && list.findIndex(c => c.s === s) === n ? hlCard(s, HL[s.id]) : '') + (() => {
+      // 서브·포핸드 '고칠 것'을 한 줄씩 (12-06 사용자 "10/30 나 카드에 포핸드가 없다" — 예전엔 서브 한 줄만 보였음)
+      const line = (h, word, ref) => h ? `<div class="hlv"><i class="kd">${word}</i>${esc(T[h.key])} <b class="num">${h.mine}°</b> <span>${ref} ${h.lo}~${h.hi}°</span></div><div class="sub">${word} ${h.n}개 중 ${h.n_flag}개가 범위 밖</div>` : '';
+      const heads = line(p.serve_head, '서브', '프로') + line(p.fh_head, '포핸드', '숙련 선수');
+      const chip = (w, k, sub) => k ? `<span role="link" tabindex="0" data-go="#c/${s.id}/${p.k}/${sub}">${w} ${k}</span>` : `<span class="off">${w} –</span>`;
+      return `<a class="card${p.mine ? ' mine' : ''}" href="#c/${s.id}/${p.k}">
+        <div class="cov"><canvas data-n="${n}" role="img" aria-label="${esc((p.mine ? '나' : p.label) + ' ' + (p.cover ? p.cover.moment : ''))}"></canvas>
+          <span class="tag">${md(s.date)} ${esc(s.kind.replace(' 영상', ''))}</span>${p.mine ? '<span class="me">나</span>' : ''}
+          ${p.cover ? `<span class="mom">${esc(p.cover.moment)} · 노랑 = 관절, 흰 선 = 프로</span>` : ''}</div>
+        <div class="body"><div class="who">${esc(p.mine ? '나' : p.label)}<small>${esc(s.title)}</small></div>
+          ${heads || '<div class="sub">범위를 벗어난 항목이 없어요</div>'}
+          <div class="chips">${chip('서브', p.serves.length, 'serve')}${chip('포핸드', p.forehands.length, 'fh')}${chip('백핸드', p.backhands.length, 'bh')}${chip('경기', p.match ? '기록' : 0, 'match')}</div></div></a>`;
+    })()).join('');
+    $('fList').querySelectorAll('[data-go]').forEach(b => { const go = e => { e.preventDefault(); e.stopPropagation(); location.hash = b.dataset.go; };
+      b.addEventListener('click', go); b.addEventListener('keydown', e => { if (e.key === 'Enter') go(e); }); });
+    covers = [...$('fList').querySelectorAll('canvas')].map(cv => { const p = list[+cv.dataset.n].p, c = { cv, cover: p.cover, img: null };
+      if (p.cover) { c.img = new Image(); c.img.onload = c.img.onerror = () => paint(c); c.img.src = p.cover.img; } else paint(c);
+      return c; });
+  };
+  let covers = [];
+  const paint = c => drawCover(c.cv, c.cover || { crop: { x: 0, y: 0, w: 3, h: 4 } }, c.img);
+  new ResizeObserver(() => { if (!$('p-feed').hidden && !$('vFeed').hidden) covers.forEach(paint); }).observe($('fList'));
+  $('fFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    $('fFilter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawFeed(b.dataset.f); });
+  drawFeed('all');
+
+  // 내 기록: 항목마다 날짜별 점 + 띠 (세로 = 각도, 가로 = 날짜)
+  const sessAsc = [...F.sessions].reverse();
+  const chart = (k, field) => {
+    const cols = sessAsc.map(s => { const p = s.people.find(x => x.mine); const it = p ? p[field].map(x => x.v[k]).filter(Boolean) : [];
+      return { s, it, lo: med(it.map(v => v.lo)), hi: med(it.map(v => v.hi)) }; }).filter(c => c.it.length);
+    if (!cols.length) return '';
+    const all = cols.flatMap(c => [c.lo, c.hi, ...c.it.map(v => v.mine)]);
+    const a = Math.floor((Math.min(...all) - 6) / 10) * 10, b = Math.ceil((Math.max(...all) + 6) / 10) * 10;
+    const W = 460, H = 200, L = 40, Rr = 12, Tp = 10, B = 28, cw = (W - L - Rr) / Math.max(cols.length, 2);
+    const Y = v => Tp + (b - v) / (b - a) * (H - Tp - B), CX = i => L + cw * (i + 0.5);
+    const ticks = []; for (let v = a; v <= b; v += (b - a > 60 ? 20 : 10)) ticks.push(v);
+    const medPts = cols.map((c, i) => [CX(i), Y(med(c.it.map(v => v.mine)))]);
+    const nFlag = c => c.it.filter(v => v.verdict === '후보').length;
+    const always = cols.length > 1 && cols.every(c => nFlag(c) * 2 >= c.it.length);
+    const sub = cols.map(c => `${md(c.s.date)} <b>${Math.round(med(c.it.map(v => v.mine)))}°</b>`).join(' → ');
+    return `<div class="chart"><h3>${esc(T[k])}${always ? '<span class="flag">계속 나오는 후보</span>' : ''}</h3>
+      <p class="sub">${sub}</p>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T[k])} 날짜별">
+        ${ticks.map(v => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--soft)">${v}°</text>`).join('')}
+        ${cols.map((c, i) => `<rect x="${CX(i) - cw * 0.32}" y="${Y(c.hi)}" width="${cw * 0.64}" height="${Y(c.lo) - Y(c.hi)}" rx="4" fill="var(--band)"/>
+          <text x="${CX(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--soft)">${md(c.s.date)} ${esc(c.s.kind.replace(' 영상', ''))}</text>`).join('')}
+        ${medPts.length > 1 ? `<polyline points="${medPts.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4"/>` : ''}
+        ${cols.map((c, i) => c.it.map((v, j) => { const x = CX(i) + (j - (c.it.length - 1) / 2) * Math.min(14, cw * 0.5 / c.it.length);
+          return `<circle cx="${x}" cy="${Y(v.mine)}" r="6" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>
+            <circle cx="${x}" cy="${Y(v.mine)}" r="13" fill="transparent" data-tip="${md(c.s.date)} ${field === 'serves' ? '서브' : '포핸드'} ${j + 1} · ${Math.round(v.mine)}° · 프로 ${Math.round(v.lo)}~${Math.round(v.hi)}° · ${esc(v.verdict)}"/>`; }).join('')).join('')}
+      </svg><div class="tip"></div>
+      <details><summary>숫자로 보기</summary><table><tr><th>날짜</th><th>내 값</th><th>프로 범위 (그날 카메라)</th><th>범위 밖</th></tr>
+        ${cols.map(c => `<tr><td>${md(c.s.date)}</td><td>${c.it.map(v => Math.round(v.mine) + '°').join(' · ')}</td><td>${Math.round(c.lo)}~${Math.round(c.hi)}°</td><td>${nFlag(c)} / ${c.it.length}</td></tr>`).join('')}</table></details></div>`;
+  };
+  const drawMe = m => {
+    $('mPick').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m));
+    if (m === 'backhand') { $('mCharts').innerHTML = '<div class="chart"><h3>백핸드</h3><p class="sub">아직 고른 백핸드가 없어요. 포핸드와 같은 방식으로 붙이면 여기에 쌓입니다.</p></div>'; return; }
+    const field = m === 'serve' ? 'serves' : 'forehands', keys = m === 'serve' ? F.serve_keys : F.fh_keys;
+    const score = k => -sessAsc.reduce((n, s) => n + ((s.people.find(x => x.mine) || { [field]: [] })[field].filter(x => x.v[k] && x.v[k].verdict === '후보').length), 0);
+    $('mCharts').innerHTML = [...keys].sort((x, y) => score(x) - score(y)).map(k => chart(k, field)).join('')
+      + (m === 'forehand' ? '<div class="chart"><h3>포핸드는 아직 하루뿐</h3><p class="sub">10/30 단식에서 고른 깨끗한 포핸드 4개만 있어요. 다음 영상이 들어오면 옆에 점이 생깁니다.</p></div>' : '');
+    $('mCharts').querySelectorAll('.chart').forEach(ch => { const tip = ch.querySelector('.tip'); if (!tip) return;
+      ch.addEventListener('pointermove', e => { const t = e.target.closest('[data-tip]');
+        if (!t) { tip.style.opacity = 0; return; } const r = ch.getBoundingClientRect(), c = t.getBoundingClientRect();
+        tip.textContent = t.dataset.tip; tip.style.left = (c.left + c.width / 2 - r.left) + 'px'; tip.style.top = (c.top - r.top + 4) + 'px'; tip.style.opacity = 1; });
+      ch.addEventListener('pointerleave', () => tip.style.opacity = 0); });
+  };
+  $('mPick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) drawMe(b.dataset.m); });
+  const both = Object.entries(tally).filter(([k]) => { const per = mine.map(c => c.p.serves.filter(x => x.v[k])); return per.every(l => l.length && l.filter(x => x.v[k].verdict === '후보').length * 2 >= l.length); }).map(([k]) => T[k]);
+  $('mToday').innerHTML = `<div class="big num">${both.length}</div><div><div class="t">영상마다 계속 나오는 서브 후보</div><div class="s">${both.length ? esc(both.join(' · ')) + ' — 연습과 경기, 카메라가 달라도 같은 결과예요.' : '아직 없어요.'}</div></div>`;
+
+  // 피드 | 내 기록 (route() 가 부른다)
+  window.feedView = v => { $('vFeed').hidden = v !== 'feed'; $('vMe').hidden = v !== 'me';
+    document.querySelectorAll('#p-feed .fseg a').forEach(a => a.setAttribute('aria-current', (a.getAttribute('href') === '#mine') === (v === 'me')));
+    if (v === 'me') drawMe($('mPick').querySelector('[aria-pressed=true]').dataset.m); else drawFeed($('fFilter').querySelector('[aria-pressed=true]').dataset.f); };
+  if (!$('p-feed').hidden) window.feedView(location.hash === '#mine' ? 'me' : 'feed');
+}).catch(e => { console.error(e); $('fList').innerHTML = '<p>피드 데이터를 불러오지 못했습니다.</p>'; });
+}
+// 화면: 머리 막대 = 피드 · 통계 · 게시판 + 오른쪽 로그인(stats.js). 카드를 열면 '카드 머리'(dHead) + 서브·포핸드·경기 패널 하나를 그 사람으로 맞춰 보여 준다.
+// 주소: #feed(기본) · #mine(내 기록) · #records · #board[/글 id] (옛 #requests 도 게시판) · #h/<날짜> (그날의 하이라이트) · #c/<날짜>/<사람>/<serve|fh|bh|match>
+//       옛 주소 #serve · #forehand · #stats (+ /사람/번호) 도 연다 — 머리 막대는 '피드'에 불이 들어온다.
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const PANELS = ['p-feed', 'p-records', 'p-serve', 'p-forehand', 'p-stats', 'p-board', 'p-hl', 'p-empty'];
+function showPanel(id, tabFor) {
+  for (const t of tabs) { const on = t.getAttribute('aria-controls') === tabFor; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }
+  for (const p of PANELS) $(p).hidden = p !== id;
+  document.body.dataset.panel = id;
+  for (const v of document.querySelectorAll('[role=tabpanel][hidden] video')) v.pause();      // 다른 화면으로 가면 소리 나는 영상이 계속 돌지 않게
+  for (const [k, s] of Object.entries(stages)) s.show('p-' + k.split('_')[0] === id);
+}
+const wait = async f => { for (let i = 0; i < 80; i++) { const v = f(); if (v) return v; await new Promise(r => setTimeout(r, 150)); } };
+async function pickIn(tab, who, n) {           // 서브·포핸드 패널의 사람(·번호) 버튼을 누른다 (데이터가 다 불러와진 뒤)
+  if (!who || !await wait(() => (window._ready || {})[tab])) return;
+  const [pick, sub, attr] = tab === 'serve' ? ['oPick', 'oSub', 'n'] : ['fhWho', 'fhSwing', 'i'];
+  const b = $(pick).querySelector(`[data-k="${who}"]`); if (!b) return;
+  if (b.getAttribute('aria-pressed') !== 'true') b.click();
+  if (n) { const want = tab === 'serve' ? String(n) : String(+n - 1);
+    const c = await wait(() => $(sub).querySelector(`[data-${attr}="${want}"]`)); if (c && c.getAttribute('aria-pressed') !== 'true') c.click(); }
+}
+const SUB = [['serve', '서브'], ['fh', '포핸드'], ['bh', '백핸드'], ['match', '경기']];
+async function openCard(sid, pk, sub) {
+  await feedReady; const ss = FEED && FEED.sessions.find(x => x.id === sid), p = ss && ss.people.find(x => x.k === pk);
+  if (!p) { location.hash = ''; return; }
+  const has = { serve: p.serves.length > 0, fh: p.forehands.length > 0, bh: false, match: !!p.match };
+  sub = sub || (has.serve ? 'serve' : has.fh ? 'fh' : 'match');
+  document.body.classList.add('detail'); document.body.classList.toggle('d-hero', !!p.hero);
+  $('dHead').hidden = false;
+  $('dKick').textContent = `${ss.title} · ${ss.kind}`;
+  $('dH1').textContent = p.mine ? '나' : p.label;
+  $('dTabs').innerHTML = SUB.map(([k, w]) => `<button data-s="${k}" aria-pressed="${k === sub}">${w}</button>`).join('');
+  $('dTabs').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = `c/${sid}/${pk}/${b.dataset.s}`; };
+  const empty = m => { $('eMsg').textContent = m; showPanel('p-empty', 'p-feed'); };
+  if (sub === 'serve' && has.serve) { showPanel('p-serve', 'p-feed'); pickIn('serve', p.serve_k, p.serves.length > 1 && $('oPick').querySelector(`[data-k="${p.serve_k}"][data-n]`) ? 1 : 0); }
+  else if (sub === 'fh' && has.fh) { showPanel('p-forehand', 'p-feed'); pickIn('forehand', p.fh_k, 1); }
+  else if (sub === 'match' && has.match) showPanel('p-stats', 'p-feed');
+  else if (sub === 'bh') empty('백핸드는 아직 고른 게 없어요. 포핸드와 같은 방식(제자리에서 깨끗하게 친 공 4개)으로 붙일 예정입니다.');
+  else if (sub === 'fh') empty('이 영상에서는 이 사람 포핸드를 아직 고르지 않았어요.');
+  else if (sub === 'match') empty(ss.kind === '연습 영상' ? '혼자 연습한 영상이라 점수 기록이 없어요.' : '이 경기는 포인트 기록을 아직 하지 않았어요.');
+  else empty('이 영상에서는 서브를 고르지 않았어요.');
+}
+function route() {
+  const [h0, h1, h2, h3] = location.hash.slice(1).split('/');
+  const leave = () => { document.body.classList.remove('detail', 'd-hero'); $('dHead').hidden = true; };
+  if (h0 === 'c') { openCard(h1, h2, h3); scrollTo(0, 0); return; }
+  if (h0 === 'h') { openHL(h1); scrollTo(0, 0); return; }
+  leave();
+  if (h0 === 'requests') { location.replace('#board'); return; }
+  if (h0 === 'records' || h0 === 'board') showPanel('p-' + h0, 'p-' + h0);
+  else if (h0 === 'serve' || h0 === 'forehand' || h0 === 'stats') { showPanel('p-' + h0, 'p-feed'); if (h1) pickIn(h0, h1, h2); }
+  else { showPanel('p-feed', 'p-feed'); if (window.feedView) window.feedView(h0 === 'mine' ? 'me' : 'feed'); }
+  scrollTo(0, 0);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => { const id = t.getAttribute('aria-controls'); const h = id === 'p-feed' ? '#feed' : '#' + id.slice(2); if (location.hash === h) route(); else location.hash = h; });
+  t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); });
+});
+$('dBack').addEventListener('click', () => { location.hash = 'feed'; });
+addEventListener('hashchange', route);
+// 왼쪽 위 '코트 노트' = 피드 첫 화면. 이미 #feed 면 주소가 안 바뀌어 hashchange 가 없으니 직접 다시 그리고 맨 위로
+$('brand').addEventListener('click', e => { if (location.hash === '#feed' || !location.hash) { e.preventDefault(); history.replaceState(null, '', '#feed'); route(); scrollTo(0, 0); } });
+route();
+window.courtNote = { open: id => { location.hash = id === 'serve' || id === 'forehand' ? 'feed' : id; } };
+}
+</script>
+<script type="module">import { start } from './stats/stats.js'; start();</script>
+</body>
+</html>

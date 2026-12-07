@@ -1,0 +1,182 @@
+/* 눈높이 복식 타구 리포트 (rally-near.html). 색·글꼴 토큰은 index.html 과 같은 값이다 — 바꿀 때는 둘 다 바꿀 것.
+   공용 부품(.rally-*)은 rally-report.css 를 그대로 쓰고, 여기에는 이 페이지에만 있는 것만 둔다. */
+:root {
+  color-scheme: light;
+  --ground:     #FFFFFF;
+  --surface:    #FFFFFF;
+  --surface-2:  #F3F6F6;
+  --line:       #D2DBDF;
+  --line-soft:  #E3E9EB;
+  --ink:        #0E2331;
+  --ink-2:      #44606E;
+  --ink-3:      #7A919D;
+  --court:      #1B4B73;
+  --court-2:    #3D7BA8;
+  --court-soft: #DBE6EE;
+  --dist:       #BCCAD2;
+  --dist-2:     #93A9B5;
+  --ok:         #2C7F5F;
+  --warn:       #A9720F;
+  --crit:       #B23C29;
+  --ok-bg:      #E1EFE9;
+  --warn-bg:    #F5EDDA;
+  --crit-bg:    #F6E2DE;
+  --shadow:     0 1px 2px rgba(14,35,49,.06), 0 8px 24px -16px rgba(14,35,49,.22);
+
+  --f-display: "Gowun Batang", Georgia, "Nanum Myeongjo", serif;
+  --f-ui: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground:     #081C2B;
+    --surface:    #0E293C;
+    --surface-2:  #133247;
+    --line:       #204259;
+    --line-soft:  #19374D;
+    --ink:        #E7EFF4;
+    --ink-2:      #A2BAC7;
+    --ink-3:      #6D8998;
+    --court:      #74B2DC;
+    --court-2:    #4C8FBE;
+    --court-soft: #16354B;
+    --dist:       #2A4F6B;
+    --dist-2:     #4E7B99;
+    --ok:         #57BE96;
+    --warn:       #DEB253;
+    --crit:       #E67E68;
+    --ok-bg:      #113729;
+    --warn-bg:    #372E17;
+    --crit-bg:    #3A221F;
+    --shadow:     0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground:     #081C2B;
+  --surface:    #0E293C;
+  --surface-2:  #133247;
+  --line:       #204259;
+  --line-soft:  #19374D;
+  --ink:        #E7EFF4;
+  --ink-2:      #A2BAC7;
+  --ink-3:      #6D8998;
+  --court:      #74B2DC;
+  --court-2:    #4C8FBE;
+  --court-soft: #16354B;
+  --dist:       #2A4F6B;
+  --dist-2:     #4E7B99;
+  --ok:         #57BE96;
+  --warn:       #DEB253;
+  --crit:       #E67E68;
+  --ok-bg:      #113729;
+  --warn-bg:    #372E17;
+  --crit-bg:    #3A221F;
+  --shadow:     0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+}
+
+/* 선수 색 (차트의 계열 색). 밝은 표면 / 어두운 표면에서 각각 색각 이상 구분·대비 검사를 통과한 값 */
+:root { --p-w: #eb6834; --p-b: #2a78d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --p-w: #d95926; --p-b: #3987e5; } }
+:root[data-theme="dark"] { --p-w: #d95926; --p-b: #3987e5; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--f-ui); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px 100px; }
+.topbar { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; padding: 20px 0 14px; border-bottom: 1px solid var(--line); }
+.mark { font-family: var(--f-display); font-weight: 700; font-size: 21px; letter-spacing: .01em; }
+.mark span { color: var(--ink-3); font-family: var(--f-ui); font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-left: 9px; }
+.topbar a { margin-left: auto; font: 500 13px/1 var(--f-ui); color: var(--ink-2); text-decoration: none; padding: 8px 12px; border-radius: var(--r); }
+.topbar a:hover { color: var(--ink); background: var(--surface-2); }
+.topbar a:focus-visible { outline: 2px solid var(--court-2); outline-offset: 2px; }
+#near { --accent: #267658; }
+#near h1 { font-family: var(--f-display); font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+
+/* 선수 점 / 범례 */
+.near-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.near-dot.W, .near-fill.W { background: var(--p-w); } .near-dot.B, .near-fill.B { background: var(--p-b); }
+.near-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+.near-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.near-score div { align-items: center; }
+.near-score b { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+
+/* 한 줄 필터: 아래 지도·타임라인·장면 목록 전부에 같이 걸린다 */
+.near-filters { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; margin: 34px 0 16px; }
+.near-filters h2 { font: 600 20px var(--f-ui); margin: 0 12px 0 0; }
+.near-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.near-group > span { font-size: 11px; color: var(--ink-3); margin-right: 4px; }
+
+/* 샷 구성 막대 */
+.near-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.near-pad { padding: 4px 22px 22px; }
+.near-bars { display: grid; gap: 16px; margin-top: 6px; }
+.near-bars .row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.near-bars .lab { font-size: 13px; color: var(--ink-2); }
+.near-bars .pair { display: grid; gap: 2px; }
+.near-bars .bar { display: flex; align-items: center; gap: 8px; height: 12px; }
+.near-bars .near-fill { height: 12px; min-width: 2px; border-radius: 0 4px 4px 0; }
+.near-bars .bar:hover .near-fill, .near-bars .bar:focus-visible .near-fill { filter: brightness(1.12); }
+.near-bars .bar:focus-visible { outline: 2px solid var(--court); outline-offset: 2px; }
+.near-bars .val { font: 500 12px var(--f-data); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.near-axis { border-left: 1px solid var(--line); padding-left: 0; }
+.rally-table td.num, .rally-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.near-sub { font-size: 12px; line-height: 1.8; color: var(--ink-3); margin: 12px 0 0; }
+
+/* 코트 지도 / 타임라인 (SVG) */
+.near-svg { display: block; width: 100%; height: auto; }
+.near-svg text { font-family: var(--f-ui); fill: var(--ink-3); font-size: 11px; }
+.near-svg .lane { fill: var(--ink-2); font-size: 12px; }
+.near-map text { font-size: 13px; }
+.near-svg .runoff { fill: var(--surface-2); } .near-svg .court { fill: var(--surface); stroke: var(--dist-2); stroke-width: 1; }
+.near-svg .cl { stroke: var(--dist-2); stroke-width: 1; fill: none; } .near-svg .net { stroke: var(--ink-2); stroke-width: 2.5; }
+.near-svg .grid { stroke: var(--line-soft); stroke-width: 1; } .near-svg .base { stroke: var(--line); stroke-width: 1; }
+.near-svg .W { fill: var(--p-w); } .near-svg .B { fill: var(--p-b); }
+.near-svg .mark { stroke: var(--surface); stroke-width: 2; }
+.near-svg .band.W { fill: var(--p-w); opacity: .14; } .near-svg .band.B { fill: var(--p-b); opacity: .14; }
+.near-svg .hit { fill: transparent; cursor: pointer; }
+.near-svg g.shot.off { display: none; }
+.near-svg g.shot.sel .mark { stroke: var(--ink); }
+.near-svg g.shot:hover .mark, .near-svg g.shot:focus-visible .mark { stroke: var(--ink); }
+.near-svg g.shot:focus-visible { outline: none; }
+.near-svg .head { stroke: var(--ink); stroke-width: 1.5; }
+.near-tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 6px; padding: 8px 11px; font-size: 12px; line-height: 1.5; max-width: 260px; box-shadow: var(--shadow); }
+.near-tip b { display: block; font-size: 13px; font-weight: 600; }
+.near-tip i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+.near-tip i.W { background: var(--p-w); } .near-tip i.B { background: var(--p-b); }
+.near-meter { display: flex; gap: 2px; height: 8px; flex: 1; min-width: 90px; border-radius: 4px; overflow: hidden; }
+.near-meter i { background: var(--ok); } .near-meter u { background: var(--line); flex: 1; }
+.near-event-list { max-height: 640px; overflow: auto; }
+.rally-table.near-tight th, .rally-table.near-tight td { padding: 15px 10px; }
+.rally-table.near-tight th:first-child, .rally-table.near-tight td:first-child { padding-left: 20px; }
+.rally-table.near-tight th:last-child, .rally-table.near-tight td:last-child { padding-right: 20px; }
+.near-svg line[hidden] { display: none; }
+/* 결과 표시 (상태 색: 범실 / 서브 폴트 / 득점타). 색만으로 구분하지 않도록 목록·표에 같은 내용이 글자로 있다 */
+.near-svg .o-error, .near-key .o-error { fill: var(--crit); background: var(--crit); }
+.near-svg .o-fault, .near-key .o-fault { fill: var(--warn); background: var(--warn); }
+.near-svg .o-in, .near-key .o-in { fill: var(--ok); background: var(--ok); }
+.near-key { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; white-space: nowrap; }
+.near-key i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+/* 포인트 기록: 게임마다 한 줄, 포인트마다 점 하나. 채운 점 = 화면으로 확인, 속이 빈 점 = 추정 */
+.near-games { display: grid; padding-top: 10px; }
+.near-game { display: grid; grid-template-columns: 132px 1fr auto; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.near-game .lab { font-size: 14px; font-weight: 600; color: var(--ink); } .near-game .lab small { display: block; font-weight: 400; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.near-game > b { font: 600 15px var(--f-data); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.near-game .pts { display: flex; flex-wrap: wrap; gap: 2px; }
+.near-pt { width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+.near-pt i, .near-key i.pt { width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: 2.5px solid var(--pc); background: var(--pc); display: inline-block; }
+.near-key i.pt { width: 10px; height: 10px; border-width: 2px; }
+.near-pt.won, .near-key .won { --pc: var(--ok); } .near-pt.err, .near-key .err { --pc: var(--crit); } .near-pt.lost, .near-key .lost { --pc: var(--ink-3); }
+.near-pt.inf i, .near-key i.pt.inf { background: transparent; }
+.near-pt:hover, .near-pt:focus-visible { background: var(--surface-2); outline: none; } .near-pt:focus-visible { box-shadow: 0 0 0 2px var(--court); }
+.rally-table.near-points td { padding: 11px 12px; font-size: 13px; vertical-align: top; } .rally-table.near-points th { padding: 11px 12px; }
+.rally-table.near-points td:last-child { color: var(--ink-2); min-width: 240px; line-height: 1.6; white-space: normal; word-break: keep-all; } .rally-table.near-points small { color: var(--ink-3); }
+.rally-table.near-points td:nth-child(-n+6) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rally-table.near-points tbody tr { cursor: pointer; } .rally-table.near-points tbody tr:hover, .rally-table.near-points tbody tr:focus-visible { background: var(--surface-2); outline: none; }
+@media (max-width: 850px) { .near-two { grid-template-columns: 1fr; } .near-filters { margin-top: 26px; } }
+@media (max-width: 500px) { .near-bars .row { grid-template-columns: 78px 1fr; } .near-pad { padding: 0 18px 18px; } .near-game { grid-template-columns: 84px 1fr auto; gap: 8px; } }

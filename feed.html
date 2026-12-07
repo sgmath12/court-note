@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>코트 노트</title>
+<!-- 12-06: 피드는 index.html 첫 화면으로 옮겼다. 예전 주소(#me, #s/<날짜>/<사람>)를 새 주소로 넘긴다. -->
+<script>
+const h = location.hash.slice(1).split('/');
+location.replace('index.html' + (h[0] === 'me' ? '#mine' : h[0] === 's' && h[2] ? `#c/${h[1]}/${h[2]}` : '#feed'));
+</script>
+<meta http-equiv="refresh" content="1;url=index.html"></head>
+<body><p><a href="index.html">코트 노트로 가기</a></p></body></html>

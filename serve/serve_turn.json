@@ -1,0 +1,321 @@
+{
+ "about": "트로피 때 몸 돌림 (뒤에서 본 어깨·골반 폭, 카메라 비켜난 각 보정) — pipelines/serve3d/serve_turn.py",
+ "n_players": 54,
+ "people": {
+  "me1030_1": {
+   "alpha": 12.4,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 86.3,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 95.0,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1030_2": {
+   "alpha": -6.4,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 94.5,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 100.9,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1030_3": {
+   "alpha": 1.0,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 102.3,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 105.4,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1030_4": {
+   "alpha": 12.0,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 92.6,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 100.5,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "logo1030_1": {
+   "alpha": 16.8,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 69.7,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 75.1,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   }
+  },
+  "logo1030_2": {
+   "alpha": -8.1,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 79.5,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 80.1,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   }
+  },
+  "logo1030_3": {
+   "alpha": 22.7,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 69.7,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 74.8,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   }
+  },
+  "logo1030_4": {
+   "alpha": -0.4,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 73.4,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 75.0,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   }
+  },
+  "me1124_1": {
+   "alpha": 6.6,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 95.2,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 99.1,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1124_2": {
+   "alpha": 9.0,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 114.2,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "참고",
+    "word": "더 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 115.1,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "참고",
+    "word": "더 돌림"
+   }
+  },
+  "me1124_3": {
+   "alpha": 12.5,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 101.9,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 105.6,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1124_4": {
+   "alpha": 15.3,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 88.4,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "경계",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 96.9,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "hood": {
+   "alpha": -10.7,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 87.2,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "경계",
+    "word": "덜 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 83.1,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "후보",
+    "word": "덜 돌림"
+   }
+  },
+  "dark": {
+   "alpha": -22.2,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 100.1,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 98.8,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "hero": {
+   "alpha": 9.0,
+   "trophy_turn_sh": {
+    "label": "몸 돌림 · 어깨",
+    "mine": 114.2,
+    "p10": 88.0,
+    "pro": 96.6,
+    "p90": 105.4,
+    "verdict": "참고",
+    "word": "더 돌림"
+   },
+   "trophy_turn_hip": {
+    "label": "몸 돌림 · 골반",
+    "mine": 115.1,
+    "p10": 89.5,
+    "pro": 96.9,
+    "p90": 105.4,
+    "verdict": "참고",
+    "word": "더 돌림"
+   }
+  }
+ }
+}

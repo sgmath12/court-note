@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코트 노트 · 경기 리포트</title>
+<link rel="stylesheet" href="game/rally-report.css?v=20261005-short">
+<script src="game/rally-data.js?v=20261005-short" defer></script>
+<script src="game/rally-report.js?v=20261005-short" defer></script>
+<style>
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; padding: 0; font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+         background: #faf9f5; color: #141413; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@450;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+
+<style>
+  :root {
+    color-scheme: light;
+    --ground:     #FFFFFF;
+    --surface:    #FFFFFF;
+    --surface-2:  #F3F6F6;
+    --line:       #D2DBDF;
+    --line-soft:  #E3E9EB;
+    --ink:        #0E2331;
+    --ink-2:      #44606E;
+    --ink-3:      #7A919D;
+    --court:      #1B4B73;
+    --court-2:    #3D7BA8;
+    --court-soft: #DBE6EE;
+    --dist:       #BCCAD2;
+    --dist-2:     #93A9B5;
+    --ok:         #2C7F5F;
+    --warn:       #A9720F;
+    --crit:       #B23C29;
+    --ok-bg:      #E1EFE9;
+    --warn-bg:    #F5EDDA;
+    --crit-bg:    #F6E2DE;
+    --shadow:     0 1px 2px rgba(14,35,49,.06), 0 8px 24px -16px rgba(14,35,49,.22);
+
+    --f-display: "Gowun Batang", Georgia, "Nanum Myeongjo", serif;
+    --f-ui: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --f-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --r: 4px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground:     #081C2B;
+      --surface:    #0E293C;
+      --surface-2:  #133247;
+      --line:       #204259;
+      --line-soft:  #19374D;
+      --ink:        #E7EFF4;
+      --ink-2:      #A2BAC7;
+      --ink-3:      #6D8998;
+      --court:      #74B2DC;
+      --court-2:    #4C8FBE;
+      --court-soft: #16354B;
+      --dist:       #2A4F6B;
+      --dist-2:     #4E7B99;
+      --ok:         #57BE96;
+      --warn:       #DEB253;
+      --crit:       #E67E68;
+      --ok-bg:      #113729;
+      --warn-bg:    #372E17;
+      --crit-bg:    #3A221F;
+      --shadow:     0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground:     #081C2B;
+    --surface:    #0E293C;
+    --surface-2:  #133247;
+    --line:       #204259;
+    --line-soft:  #19374D;
+    --ink:        #E7EFF4;
+    --ink-2:      #A2BAC7;
+    --ink-3:      #6D8998;
+    --court:      #74B2DC;
+    --court-2:    #4C8FBE;
+    --court-soft: #16354B;
+    --dist:       #2A4F6B;
+    --dist-2:     #4E7B99;
+    --ok:         #57BE96;
+    --warn:       #DEB253;
+    --crit:       #E67E68;
+    --ok-bg:      #113729;
+    --warn-bg:    #372E17;
+    --crit-bg:    #3A221F;
+    --shadow:     0 1px 2px rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-ui);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px 100px; }
+
+  /* ---------- chrome ---------- */
+  .topbar {
+    display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap;
+    padding: 20px 0 14px; border-bottom: 1px solid var(--line);
+  }
+  .mark { font-family: var(--f-display); font-weight: 700; font-size: 21px; letter-spacing: .01em; }
+  .mark span { color: var(--ink-3); font-family: var(--f-ui); font-weight: 500; font-size: 12px;
+               letter-spacing: .1em; text-transform: uppercase; margin-left: 9px; }
+  nav.tabs { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+  nav.tabs button {
+    font: 500 13px/1 var(--f-ui); color: var(--ink-2); background: none;
+    border: 1px solid transparent; border-radius: var(--r); padding: 8px 12px; cursor: pointer;
+  }
+  nav.tabs button:hover { color: var(--ink); background: var(--surface-2); }
+  nav.tabs button[aria-selected="true"] { color: var(--surface); background: var(--court); border-color: var(--court); }
+  nav.tabs button:focus-visible, .phase:focus-visible, .filebtn:focus-visible {
+    outline: 2px solid var(--court-2); outline-offset: 2px;
+  }
+
+  .screen { display: none; }
+  .screen.on { display: block; }
+
+  .analysis-tabs {
+    display: flex; gap: 24px; margin: 18px 0 0; border-bottom: 1px solid var(--line);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .analysis-tabs::-webkit-scrollbar { display: none; }
+  .analysis-tabs button {
+    position: relative; flex: 0 0 auto; padding: 11px 2px 12px; border: 0; background: none;
+    color: var(--ink-3); font: 600 14px/1 var(--f-ui); cursor: pointer;
+  }
+  .analysis-tabs button[aria-selected="true"] { color: var(--ink); }
+  .analysis-tabs button[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--court);
+  }
+  .analysis-tabs button:focus-visible { outline: 2px solid var(--court-2); outline-offset: 3px; }
+  .analysis-panel { display: none; }
+  .analysis-panel.on { display: block; }
+  .coming { max-width: 760px; padding: 78px 0 40px; }
+  .coming .status {
+    display: inline-block; padding: 6px 9px; color: var(--court); background: var(--court-soft);
+    border-radius: var(--r); font: 600 12px/1 var(--f-data);
+  }
+  .coming h1 { margin-top: 18px; }
+  .coming-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 30px;
+                 background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .coming-grid div { min-height: 120px; padding: 18px; background: var(--surface); }
+  .coming-grid b { display: block; margin-bottom: 7px; font-size: 14px; }
+  .coming-grid span { color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+  @media (max-width: 700px) { .coming-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- type ---------- */
+  h1 {
+    font-family: var(--f-display); font-weight: 700; font-size: 33px; line-height: 1.3;
+    margin: 10px 0 0; text-wrap: balance; letter-spacing: -.01em;
+  }
+  h2 { font-family: var(--f-display); font-weight: 700; font-size: 23px; margin: 0 0 6px; text-wrap: balance; }
+  h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .lead { color: var(--ink-2); font-size: 15.5px; max-width: 66ch; }
+  .num { font-family: var(--f-data); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  b.hl { font-weight: 600; }
+
+  section.block { margin-top: 46px; }
+  section.block > .eyebrow { display: block; margin-bottom: 8px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 30px 0 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    display: flex; align-items: baseline; gap: 7px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--r); padding: 6px 11px; font-size: 12.5px;
+  }
+  .chip i { font-style: normal; color: var(--ink-3); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .chip b { font-weight: 600; }
+
+  /* ---------- stat quad ---------- */
+  .quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+          border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+  .quad > div { background: var(--surface); padding: 18px 18px 16px; }
+  .quad .k { font-size: 11.5px; color: var(--ink-3); letter-spacing: .04em; }
+  .quad .v { font-family: var(--f-data); font-weight: 600; font-size: 30px; line-height: 1.15; margin-top: 6px;
+             font-variant-numeric: tabular-nums; }
+  .quad .v small { font-size: 15px; font-weight: 450; color: var(--ink-2); margin-left: 2px; }
+  .quad .s { font-size: 12px; color: var(--ink-2); margin-top: 5px; }
+  .quad .crit .v { color: var(--crit); }
+
+  /* ---------- cards ---------- */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+          padding: 20px 22px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 14px; }
+
+  /* ---------- player strip ---------- */
+  .figwrap { overflow-x: auto; }
+  .fignote { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; }
+  svg.chart { display: block; width: 100%; min-width: 520px; }
+  svg text { font-family: var(--f-ui); }
+  svg .tick { font-family: var(--f-data); font-size: 10.5px; fill: var(--ink-3); }
+  svg .plabel { font-size: 10.5px; fill: var(--ink-2); }
+  svg .whisk { stroke: var(--dist); stroke-width: 2; stroke-linecap: round; }
+  svg .dot { fill: var(--court); }
+  svg .row:hover .whisk { stroke: var(--dist-2); }
+  svg .row:hover .dot { fill: var(--ink); }
+  svg .me { stroke: var(--crit); stroke-width: 2; stroke-dasharray: 3 3; }
+  svg .grid { stroke: var(--line-soft); stroke-width: 1; }
+
+  /* ---------- metric rows ---------- */
+  .mrow { display: grid; grid-template-columns: 216px 1fr 132px; gap: 18px; align-items: center;
+          padding: 15px 0; border-top: 1px solid var(--line-soft); }
+  .mrow:first-child { border-top: none; }
+  .mname { font-weight: 600; font-size: 14.5px; }
+  .mdesc { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+  .mnum { text-align: right; }
+  .mnum .u { font-family: var(--f-data); font-weight: 600; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .mnum .p { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px;
+          letter-spacing: .02em; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.crit { background: var(--crit-bg); color: var(--crit); }
+  svg.dist { display: block; width: 100%; height: 62px; }
+  svg.dist .bar { fill: var(--dist); }
+  svg.dist .band { stroke: var(--dist-2); stroke-width: 1.5; }
+  svg.dist .mean { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 2; }
+  svg.dist .axis { fill: var(--ink-3); font-family: var(--f-data); font-size: 9.5px; }
+  svg.dist .mk { font-family: var(--f-data); font-size: 10.5px; font-weight: 600; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2);
+            margin: 2px 0 12px; align-items: center; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 13px; height: 9px; border-radius: 1px; background: var(--dist); display: inline-block; }
+  .swatch.me { width: 2px; height: 13px; border-radius: 0; background: var(--crit); }
+  .swatch.prev { width: 9px; height: 9px; border-radius: 99px; background: none; border: 1.5px solid var(--ink-3); }
+
+  /* ---------- pose ---------- */
+  .poserow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .posebox { background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 12px; }
+  .posebox h4 { margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+  .posebox .sub { font-size: 11.5px; color: var(--ink-3); }
+  svg.pose { display: block; width: 100%; height: 260px; }
+  .phases { display: flex; gap: 6px; margin-bottom: 12px; }
+  .phase { font: 500 12.5px/1 var(--f-ui); padding: 7px 13px; border-radius: 99px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+  .phase[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #fff; }
+  :root[data-theme="dark"] .phase[aria-selected="true"],
+  :root:not([data-theme="light"]) .phase[aria-selected="true"] { color: #07202F; }
+
+  /* ---------- notes / tables ---------- */
+  .note { border-left: 3px solid var(--court); padding: 2px 0 2px 16px; margin: 18px 0; }
+  .warnbox { background: var(--warn-bg); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+  .warnbox h3 { color: var(--warn); }
+  ul.tight { margin: 8px 0 0; padding-left: 18px; }
+  ul.tight li { margin-bottom: 5px; font-size: 13.5px; color: var(--ink-2); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-soft); }
+  th { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  td.n, th.n { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+  .foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); }
+  .foot p { max-width: 76ch; margin-bottom: 8px; }
+
+  /* ---------- delta rows ---------- */
+  .drow { display: grid; grid-template-columns: 180px 1fr 190px; gap: 16px; align-items: center;
+          padding: 13px 0; border-top: 1px solid var(--line-soft); }
+  .drow:first-child { border-top: none; }
+  svg.slope { display: block; width: 100%; height: 34px; }
+  svg.slope .track { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+  svg.slope .move { stroke: var(--court-2); stroke-width: 6; stroke-linecap: round; }
+  svg.slope .from { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+  svg.slope .to { fill: var(--court); }
+  .dnum { text-align: right; font-size: 12.5px; color: var(--ink-2); }
+  .dnum b { font-family: var(--f-data); font-weight: 600; color: var(--ink); font-size: 14px; }
+
+  /* ---------- intake mock ---------- */
+  .drop { border: 1.5px dashed var(--line); border-radius: var(--r); background: var(--surface);
+          padding: 34px 20px; text-align: center; }
+  .drop .big { font-family: var(--f-display); font-size: 19px; font-weight: 700; }
+  .drop .sm { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+  .filebtn { margin-top: 14px; font: 500 13px/1 var(--f-ui); padding: 9px 16px; border-radius: var(--r);
+             border: 1px solid var(--court); background: var(--court); color: #fff; cursor: pointer; }
+  :root[data-theme="dark"] .filebtn, :root:not([data-theme="light"]) .filebtn { color: #07202F; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px;
+           background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: 14px; }
+  .specs > div { background: var(--surface); padding: 14px 16px; }
+  .specs .k { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .specs .v { font-weight: 600; font-size: 14px; margin: 3px 0 3px; }
+  .specs .w { font-size: 12px; color: var(--ink-2); }
+  .checks { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+            border-radius: var(--r); overflow: hidden; margin-top: 14px; }
+  .checks > div { background: var(--surface); display: grid; grid-template-columns: 26px 1fr auto;
+                  gap: 12px; padding: 12px 16px; align-items: baseline; }
+  .checks .mk { font-family: var(--f-data); font-weight: 600; }
+  .checks .pass .mk { color: var(--ok); }
+  .checks .fail .mk { color: var(--warn); }
+  .checks .t { font-size: 13.5px; font-weight: 600; }
+  .checks .d { font-size: 12px; color: var(--ink-3); font-weight: 400; }
+  .checks .val { font-family: var(--f-data); font-size: 12.5px; color: var(--ink-2); }
+
+  .tip {
+    position: fixed; z-index: 9; pointer-events: none; opacity: 0; transition: opacity .1s;
+    background: var(--ink); color: var(--surface); font-size: 12px; line-height: 1.45;
+    padding: 7px 10px; border-radius: var(--r); max-width: 230px; box-shadow: var(--shadow);
+  }
+  .tip .num { color: var(--surface); }
+
+  @media (max-width: 860px) {
+    .quad { grid-template-columns: repeat(2, 1fr); }
+    .mrow { grid-template-columns: 1fr; gap: 8px; }
+    .mnum { text-align: left; display: flex; align-items: baseline; gap: 10px; }
+    .drow { grid-template-columns: 1fr; gap: 6px; }
+    .dnum { text-align: left; }
+    .poserow { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ---------- pose overlay ---------- */
+  .poserow.solo { grid-template-columns: 1fr; }
+  .overbox { background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: var(--r);
+             padding: 12px 12px 6px; }
+  svg.overlay { display: block; width: 100%; height: 360px; }
+  svg.overlay .probone { stroke: var(--dist-2); stroke-width: 3.2; stroke-linecap: round; }
+  svg.overlay .mybone  { stroke: var(--court); stroke-width: 3.6; stroke-linecap: round; }
+  svg.overlay .mybone.key { stroke: var(--crit); stroke-width: 5; }
+  svg.overlay .link { stroke: var(--ink-3); stroke-dasharray: 2.5 3; stroke-linecap: round; }
+  svg.overlay .link.big { stroke: var(--crit); stroke-dasharray: none; }
+  svg.overlay .ref { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 5 5; }
+  svg.overlay .arc { fill: var(--crit-bg); stroke: none; }
+  svg.overlay .glabel { font-family: var(--f-data); font-size: 11px; font-weight: 600; }
+  svg.overlay .gcap { font-size: 11.5px; fill: var(--ink-3); }
+  .devs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .devs .d { display: flex; align-items: baseline; gap: 7px; font-size: 12px;
+             background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; }
+  .devs .d b { font-family: var(--f-data); font-weight: 600; color: var(--crit); }
+  .swatch.pro { background: var(--dist-2); height: 3px; width: 16px; border-radius: 2px; }
+  .swatch.mine { background: var(--court); height: 3px; width: 16px; border-radius: 2px; }
+  .swatch.dev { background: var(--crit); height: 3px; width: 16px; border-radius: 2px; }
+
+  /* ---------- similarity ---------- */
+  svg.par { display: block; width: 100%; min-width: 560px; height: 330px; }
+  svg.par .pl { stroke: var(--dist); stroke-width: 1; fill: none; opacity: .55; }
+  svg.par .pl.near { stroke: var(--court-2); stroke-width: 2.4; opacity: 1; }
+  svg.par .pl.me { stroke: var(--crit); stroke-width: 2.8; opacity: 1; }
+  svg.par .zero { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+  svg.par .axl { stroke: var(--line); stroke-width: 1; }
+  svg.par .cap { font-size: 10.5px; fill: var(--ink-3); }
+  table.sim td.name { font-weight: 600; }
+  table.sim tr.hit td { background: var(--court-soft); }
+
+  /* ---------- 한눈에 (triage) ---------- */
+  .triage { display: grid; grid-template-columns: 1fr 300px; gap: 22px; align-items: start; }
+  svg.tor { display: block; width: 100%; }
+  svg.tor .zone { fill: var(--surface-2); }
+  svg.tor .zline { stroke: var(--line); stroke-width: 1; }
+  svg.tor .mid { stroke: var(--ink-3); stroke-width: 1.2; }
+  svg.tor .lab { font-size: 12.5px; fill: var(--ink-2); }
+  svg.tor .val { font-family: var(--f-data); font-size: 11.5px; font-weight: 600; }
+  svg.tor .cap { font-size: 10.5px; fill: var(--ink-3); font-family: var(--f-data); }
+  .tally { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+           border-radius: var(--r); overflow: hidden; }
+  .tally > div { background: var(--surface); padding: 13px 15px; display: grid;
+                 grid-template-columns: 30px 1fr auto; gap: 10px; align-items: baseline; }
+  .tally .cnt { font-family: var(--f-data); font-weight: 600; font-size: 21px; }
+  .tally .t { font-size: 13px; font-weight: 600; }
+  .tally .w { font-size: 11.5px; color: var(--ink-3); grid-column: 2 / -1; margin-top: -3px; }
+  .tally .crit .cnt { color: var(--crit); }
+  .tally .warn .cnt { color: var(--warn); }
+  .tally .ok .cnt { color: var(--ok); }
+  .verdict { margin-top: 14px; background: var(--crit-bg); border-radius: var(--r); padding: 14px 16px; }
+  .verdict .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--crit);
+                font-weight: 600; }
+  .verdict p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink); }
+  table.need td.k, table.need th.k { font-weight: 600; }
+  table.need tr.focus td { background: var(--court-soft); }
+  table.need td small { color: var(--ink-3); }
+  @media (max-width: 860px) { .triage { grid-template-columns: 1fr; } }
+
+  .swatch.arm  { background: var(--court);  height: 4px; width: 18px; border-radius: 2px; }
+  .swatch.limb { background: var(--ink-2);  height: 3px; width: 18px; border-radius: 2px; }
+  /* ---------- 전수 스캔 ---------- */
+  table.scan td.a { font-family: var(--f-data); font-size: 12.5px; }
+  table.scan tr.hit td { background: var(--crit-bg); }
+  table.scan td.v { font-family: var(--f-data); }
+
+  /* ---------- 고치는 법 ---------- */
+  .fix { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
+         box-shadow: var(--shadow); overflow: hidden; }
+  .fix + .fix { margin-top: 16px; }
+  .fix > header { display: grid; grid-template-columns: auto 1fr auto; gap: 14px;
+                  align-items: baseline; padding: 16px 20px; border-bottom: 1px solid var(--line-soft);
+                  background: var(--surface-2); }
+  .fix .rank { font-family: var(--f-data); font-size: 11px; font-weight: 600; letter-spacing: .1em;
+               text-transform: uppercase; color: var(--surface); background: var(--court);
+               padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+  :root[data-theme="dark"] .fix .rank,
+  :root:not([data-theme="light"]) .fix .rank { color: #07202F; }
+  .fix h3 { font-family: var(--f-display); font-size: 18px; font-weight: 700; margin: 0;
+            text-wrap: balance; }
+  .fix .now { font-family: var(--f-data); font-size: 12.5px; color: var(--ink-2); white-space: nowrap;
+              font-variant-numeric: tabular-nums; }
+  .fix .now b { color: var(--crit); }
+  .fix .body { display: grid; grid-template-columns: 1fr 1fr; }
+  .fix .body > div { padding: 18px 20px; }
+  .fix .body > div + div { border-left: 1px solid var(--line-soft); }
+  .fix .body > div.span { grid-column: 1 / -1; border-left: none;
+                          border-top: 1px solid var(--line-soft); }
+  .fix h4 { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--ink-3); margin: 0 0 9px; }
+  .fix p { font-size: 14px; margin: 0 0 10px; max-width: 60ch; }
+  .fix p:last-child { margin-bottom: 0; }
+  .fix ol.drills { margin: 0; padding: 0; list-style: none; counter-reset: dr; display: grid; gap: 12px; }
+  .fix ol.drills li { counter-increment: dr; display: grid; grid-template-columns: 22px 1fr; gap: 11px;
+                      font-size: 14px; }
+  .fix ol.drills li::before { content: counter(dr); font-family: var(--f-data); font-size: 11px;
+                              font-weight: 600; color: var(--court-2); border: 1px solid var(--line);
+                              border-radius: 99px; width: 22px; height: 22px; display: grid;
+                              place-items: center; margin-top: 1px; }
+  .fix ol.drills b { font-weight: 600; }
+  .fix .cue { display: block; margin-top: 3px; font-family: var(--f-display); font-size: 15px;
+              color: var(--court); }
+  :root[data-theme="dark"] .fix .cue,
+  :root:not([data-theme="light"]) .fix .cue { color: var(--court); }
+  .fix .check { background: var(--surface-2); }
+  .fix .check p { color: var(--ink-2); font-size: 13.5px; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px;
+          background: var(--line); border: 1px solid var(--line); border-radius: var(--r);
+          overflow: hidden; }
+  .keep > div { background: var(--surface); padding: 13px 15px; }
+  .keep .n2 { font-family: var(--f-data); font-weight: 600; font-size: 15px; color: var(--ok); }
+  .keep .l { font-size: 12.5px; margin-top: 2px; }
+  /* ---------- 용어 ---------- */
+  .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px;
+           background: var(--line); border: 1px solid var(--line); border-radius: var(--r);
+           overflow: hidden; }
+  .terms > div { background: var(--surface); padding: 14px 16px; }
+  .terms dt { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--court); }
+  .terms dd { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+  @media (max-width: 860px) {
+    .fix .body { grid-template-columns: 1fr; }
+    .fix .body > div + div { border-left: none; border-top: 1px solid var(--line-soft); }
+    .fix > header { grid-template-columns: 1fr; gap: 6px; }
+    .fix .rank { justify-self: start; }
+  }
+
+  /* ---------- 코치 노트 ---------- */
+  .coach { max-width: 60ch; }
+  .coach p { font-size: 16.5px; line-height: 1.78; margin: 0 0 18px; max-width: none; }
+  .coach p b { font-weight: 600; }
+  .coach .open { font-size: 17.5px; }
+  .coach .hit { font-family: var(--f-display); font-size: 19px; line-height: 1.65;
+                border-left: 3px solid var(--court); padding: 4px 0 4px 20px; margin: 26px 0; }
+  .coach .close { color: var(--ink-2); font-size: 15.5px; padding-top: 6px;
+                  border-top: 1px solid var(--line-soft); margin-top: 26px; }
+  details.numbers { margin-top: 26px; border: 1px solid var(--line); border-radius: var(--r);
+                    background: var(--surface); }
+  details.numbers summary { cursor: pointer; padding: 13px 18px; font-size: 13px; font-weight: 600;
+                            color: var(--ink-2); list-style: none; display: flex; gap: 9px;
+                            align-items: center; }
+  details.numbers summary::-webkit-details-marker { display: none; }
+  details.numbers summary::before { content: "+"; font-family: var(--f-data); color: var(--court-2);
+                                    font-size: 15px; line-height: 1; }
+  details.numbers[open] summary::before { content: "\2212"; }
+  details.numbers summary:focus-visible { outline: 2px solid var(--court-2); outline-offset: -2px; }
+  details.numbers > div { padding: 4px 18px 16px; border-top: 1px solid var(--line-soft); }
+  details.numbers p { font-size: 13.5px; color: var(--ink-2); margin: 12px 0 0; }
+  details.numbers p b { color: var(--ink); }
+</style>
+<style>
+  /* ── hoyoung 리포트에서 추가한 것 ── */
+  .poserow.tri { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 860px) { .poserow.tri { grid-template-columns: 1fr; } }
+  .swatch.pt { width: 9px; height: 9px; border-radius: 99px; background: none;
+               border: 1.5px solid var(--court-2); }
+  svg.par .pl.pt { stroke: var(--court-2); stroke-width: 2.2; opacity: .95; stroke-dasharray: 4 3; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .shots figure { margin: 0; }
+  .shots img, .shots video { width: 100%; display: block; border: 1px solid var(--line);
+                             border-radius: var(--r); background: #0a1620; }
+  .shots figcaption { font-size: 12px; color: var(--ink-3); margin-top: 7px; line-height: 1.5; }
+  .cut { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+         border-radius: var(--r); overflow: hidden; }
+  .cut > div { background: var(--surface); display: grid; grid-template-columns: 150px 1fr auto;
+               gap: 14px; padding: 12px 16px; align-items: baseline; }
+  .cut .s { font-family: var(--f-data); font-size: 12px; color: var(--court-2); font-weight: 600; }
+  .cut .t { font-size: 13.5px; }
+  .cut .t small { display: block; color: var(--ink-3); font-size: 12px; }
+  .cut .val { font-family: var(--f-data); font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 700px) { .cut > div { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* ---------- 가상 경기 리포트 ---------- */
+  .demo-flag {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px;
+    border: 1px solid var(--warn); border-radius: var(--r); color: var(--warn);
+    background: var(--warn-bg); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  }
+  .demo-flag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .match-lede { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr); gap: 22px; align-items: end; }
+  .scorecard { background: var(--ink); color: var(--surface); padding: 19px 20px 17px; border-radius: var(--r); box-shadow: var(--shadow); }
+  .scorecard .meta { color: var(--dist); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .scoreline { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 12px; }
+  .scoreline + .scoreline { border-top: 1px solid rgba(255,255,255,.14); padding-top: 10px; margin-top: 10px; }
+  .scoreline b { font-size: 15px; }
+  .scoreline strong { font: 600 29px/1 var(--f-data); }
+  .scoreline.mine b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #79B8E2; }
+  .sample-note { margin-top: 11px; color: var(--dist); font-size: 12px; line-height: 1.45; }
+
+  .match-kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); }
+  .match-kpi { padding: 17px 18px 15px; min-height: 120px; }
+  .match-kpi + .match-kpi { border-left: 1px solid var(--line); }
+  .match-kpi .k { color: var(--ink-3); font-size: 12px; }
+  .match-kpi .v { margin: 9px 0 4px; font: 600 30px/1 var(--f-data); letter-spacing: -.04em; }
+  .match-kpi .v small { margin-left: 3px; font-size: 13px; letter-spacing: 0; color: var(--ink-3); }
+  .match-kpi .s { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+  .match-kpi.bad { box-shadow: inset 0 3px 0 var(--crit); background: var(--crit-bg); }
+  .match-kpi.good { box-shadow: inset 0 3px 0 var(--ok); }
+
+  .finding { display: grid; grid-template-columns: 92px 1fr auto; gap: 18px; align-items: center; padding: 18px 20px; }
+  .finding + .finding { border-top: 1px solid var(--line-soft); }
+  .finding-rank { font: 600 12px/1 var(--f-data); color: var(--ink-3); }
+  .finding-rank b { display: block; margin-top: 7px; color: var(--crit); font-size: 25px; }
+  .finding h3 { font-size: 16px; margin-bottom: 5px; }
+  .finding p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+  .finding-stat { min-width: 124px; text-align: right; }
+  .finding-stat b { display: block; font: 600 17px/1.2 var(--f-data); }
+  .finding-stat span { font-size: 11px; color: var(--ink-3); }
+
+  .shot-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 14px; }
+  .shot-card { padding: 20px; }
+  .shot-card h3 { margin-bottom: 14px; }
+  .shot-row { display: grid; grid-template-columns: 92px 1fr 72px; gap: 12px; align-items: center; margin-top: 12px; font-size: 13px; }
+  .shot-row .track { height: 8px; background: var(--surface-2); border-radius: 8px; overflow: hidden; }
+  .shot-row .fill { height: 100%; background: var(--court-2); border-radius: inherit; }
+  .shot-row.bad .fill { background: var(--crit); }
+  .shot-row.good .fill { background: var(--ok); }
+  .shot-row .n { text-align: right; font-family: var(--f-data); font-size: 12px; }
+  .court-map { position: relative; min-height: 255px; border: 1px solid var(--line); background: var(--court-soft); overflow: hidden; }
+  .court-map svg { width: 100%; height: 255px; display: block; }
+  .court-map .court-line { stroke: var(--court-2); stroke-width: 1.3; fill: none; opacity: .75; }
+  .court-map .net { stroke-width: 3; stroke-dasharray: 3 3; }
+  .court-map .heat-in { fill: var(--ok); opacity: .34; stroke: var(--ok); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .court-map .heat-out { fill: var(--crit); opacity: .3; stroke: var(--crit); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .court-map .heat-net { fill: var(--warn); opacity: .34; stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .court-map .zone-label { fill: var(--ink); font: 600 11px var(--f-ui); text-anchor: middle; }
+  .court-map .zone-count { fill: var(--ink); font: 600 19px var(--f-data); text-anchor: middle; }
+  .court-map .zone-note { fill: var(--ink-3); font: 500 9px var(--f-ui); text-anchor: middle; }
+  .map-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .map-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; }
+
+  .games { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 17px; }
+  .game { position: relative; min-height: 112px; padding: 10px 7px 8px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+  .game.win { border-top: 3px solid var(--ok); }
+  .game.loss { border-top: 3px solid var(--crit); }
+  .game .g { color: var(--ink-3); font: 600 10px/1 var(--f-data); }
+  .game .score { margin-top: 8px; font: 600 14px/1 var(--f-data); }
+  .game .errs { position: absolute; left: 6px; right: 6px; bottom: 8px; color: var(--ink-3); font-size: 10px; line-height: 1.2; }
+  .game .errs b { display: block; margin-bottom: 3px; color: var(--crit); font: 600 18px/1 var(--f-data); }
+
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .plan-step { padding: 20px; background: var(--surface); }
+  .plan-step .day { color: var(--court-2); font: 600 11px/1 var(--f-data); letter-spacing: .06em; }
+  .plan-step h3 { margin: 9px 0 8px; font-size: 15px; }
+  .plan-step p { margin: 0; color: var(--ink-2); font-size: 13px; }
+  .plan-step .target { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft); color: var(--ink); font: 600 12px/1.4 var(--f-data); }
+  .confidence { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 17px 19px; background: var(--surface-2); border-left: 3px solid var(--warn); }
+  .confidence b { white-space: nowrap; font-size: 13px; }
+  .confidence p { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+  /* ---------- 클럽 통계 ---------- */
+  .league-head { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; }
+  .league-count { color: var(--ink-3); font: 500 12px/1.5 var(--f-data); text-align: right; }
+  .leaders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+  .leader { padding: 17px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); }
+  .leader .label { color: var(--ink-3); font-size: 12px; }
+  .leader b { display: block; margin-top: 7px; font-size: 16px; }
+  .leader .value { margin-left: 7px; color: var(--court); font: 600 15px var(--f-data); }
+  .league-wrap { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+  table.league-table { width: 100%; min-width: 850px; border-collapse: collapse; }
+  .league-table th { padding: 0; border-bottom: 1px solid var(--line); background: var(--surface-2); text-align: right; }
+  .league-table th:first-child, .league-table th:nth-child(2) { text-align: left; }
+  .sort-btn { width: 100%; padding: 12px 11px; border: 0; background: none; color: var(--ink-2);
+              font: 600 12px/1 var(--f-ui); text-align: inherit; cursor: pointer; white-space: nowrap; }
+  .sort-btn:hover, .sort-btn.active { color: var(--court); }
+  .sort-btn:focus-visible { outline: 2px solid var(--court-2); outline-offset: -3px; }
+  .league-table td { padding: 13px 11px; border-bottom: 1px solid var(--line-soft); text-align: right;
+                     color: var(--ink-2); font: 500 12.5px/1.2 var(--f-data); white-space: nowrap; }
+  .league-table tr:last-child td { border-bottom: 0; }
+  .league-table td:first-child { width: 44px; color: var(--ink-3); text-align: left; }
+  .league-table td:nth-child(2) { min-width: 132px; color: var(--ink); text-align: left; font-family: var(--f-ui); font-weight: 600; }
+  .league-table tr.me td { background: var(--court-soft); }
+  .league-table .up { color: var(--ok); font-weight: 600; }
+  .league-table .down { color: var(--crit); font-weight: 600; }
+  .league-note { margin-top: 12px; color: var(--ink-3); font-size: 12px; }
+
+  @media (max-width: 860px) {
+    .match-lede, .shot-grid { grid-template-columns: 1fr; }
+    .match-kpis { grid-template-columns: repeat(2, 1fr); }
+    .match-kpi:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+    .match-kpi:nth-child(4) { border-top: 1px solid var(--line); }
+    .games { grid-template-columns: repeat(5, 1fr); }
+    .plan-grid { grid-template-columns: 1fr; }
+    .leaders { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .match-kpis { grid-template-columns: 1fr; }
+    .match-kpi + .match-kpi { border-left: 0; border-top: 1px solid var(--line); }
+    .finding { grid-template-columns: 62px 1fr; align-items: start; }
+    .finding-stat { grid-column: 2; text-align: left; }
+    .shot-row { grid-template-columns: 78px 1fr 58px; gap: 8px; }
+    .games { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+<div class="wrap">
+  <header class="topbar">
+    <div class="mark">Trophy<span>Tennis Report</span></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-screen="match" aria-selected="true">경기 리포트</button>
+      <button role="tab" data-screen="stats" aria-selected="false">통계</button>
+      <button role="tab" data-screen="report" aria-selected="false">분석 리포트</button>
+      <button role="tab" data-screen="compare" aria-selected="false">두 사람 비교</button>
+      <button role="tab" data-screen="intake" aria-selected="false">영상 준비</button>
+    </nav>
+  </header>
+
+  <!-- ============ 리포트 ============ -->
+  <section class="screen" id="report" role="tabpanel">
+    <nav class="analysis-tabs" role="tablist" aria-label="샷별 분석">
+      <button role="tab" data-analysis="serve" aria-selected="true">서브</button>
+      <button role="tab" data-analysis="forehand" aria-selected="false">포핸드</button>
+      <button role="tab" data-analysis="backhand" aria-selected="false">백핸드</button>
+      <button role="tab" data-analysis="volley" aria-selected="false">발리</button>
+    </nav>
+    <div class="analysis-panel on" id="analysis-serve">
+    <div class="hero">
+      <div class="eyebrow">분석 리포트 · 2026-09-12 · hoyoung</div>
+      <h1>서브 분석</h1>
+      <p class="lead" style="margin-top:12px">프로 데이터와 서브 자세를 비교했습니다.</p>
+      <div class="chips">
+        <div class="chip"><i>영상</i><b>hoyoung_w</b></div>
+        <div class="chip"><i>길이</i><b class="num">66프레임 / 30fps</b></div>
+        <div class="chip"><i>타임베이스</i><b>실시간 (무편집)</b></div>
+        <div class="chip"><i>비교군</i><b class="num" id="chip-n"></b></div>
+        <div class="chip"><i>카메라</i><b class="num" id="chip-az"></b></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="quad">
+        <div class="crit">
+          <div class="k">내 임팩트 팔 들림</div>
+          <div class="v num">123.0<small>°</small></div>
+          <div class="s">몸통 축과 위팔이 이루는 각</div>
+        </div>
+        <div>
+          <div class="k">프로 평균</div>
+          <div class="v num">140.0<small>±22.3°</small></div>
+          <div class="s">남자 프로 3,149서브</div>
+        </div>
+        <div>
+          <div class="k">나보다 낮은 프로 서브</div>
+          <div class="v num">12.6<small>%</small></div>
+          <div class="s">3,149개 중 397개</div>
+        </div>
+        <div>
+          <div class="k">나보다 낮은 선수</div>
+          <div class="v num">3<small>명</small></div>
+          <div class="s">서브 20개 이상 44명 기준</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">한눈에</div>
+      <h2>항목별 측정 결과</h2>
+      <p class="lead">
+        막대는 프로 평균과의 차이(z), 회색 띠는 ±1 SD 구간입니다.
+      </p>
+      <div class="card">
+        <div class="triage">
+          <div class="figwrap"><svg class="tor" id="tor" aria-label="지표별 프로 평균 대비 편차"></svg></div>
+          <div>
+            <div class="tally" id="tally"></div>
+            <div class="verdict">
+              <div class="k">확인할 항목</div>
+              <p><b>임팩트 팔 들림</b>이 프로 평균보다 낮게 나왔습니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fignote">
+          막대에 마우스를 올리면 각도와 백분위를 확인할 수 있습니다.
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">읽는 법</div>
+      <div class="terms">
+        <div><dt>백분위 (%ile)</dt><dd>프로 3,149서브 중 측정값보다 낮은 값의 비율입니다.
+          50%는 중앙값을 뜻합니다.</dd></div>
+        <div><dt>z</dt><dd>프로 평균과의 차이를 표준편차 단위로 나타낸 값입니다.</dd></div>
+        <div><dt>±SD</dt><dd>측정값이 평균 주변에 얼마나 퍼져 있는지 나타내는 표준편차입니다.</dd></div>
+        <div><dt>각도 180°</dt><dd>관절이 완전히 펴진 상태. 무릎 180° = 다리가 일직선,
+          90° = 직각으로 굽음.</dd></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">연습 참고</div>
+      <h2>임팩트 자세 확인</h2>
+      <div class="fix">
+        <header>
+          <span class="rank">확인 항목</span>
+          <h3>임팩트 팔 들림</h3>
+        </header>
+        <div class="body">
+          <div class="span">
+            <ol class="drills">
+              <li><div>임팩트에서 몸통과 위팔의 위치를 확인하세요.</div></li>
+              <li><div>토스 위치가 일정한지 확인하세요.</div></li>
+              <li><div>같은 각도로 여러 서브를 찍어 비교하세요.</div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">나머지 항목</div>
+      <h2>프로 분포와 비교</h2>
+      <p class="lead">
+        나머지 아홉 항목은 현재 분류 기준에서 추가 확인 대상으로 표시되지 않았습니다.
+        트로피 무릎 각도는 프로 평균 111.5±22.2°로 개인차가 큽니다.
+      </p>
+      <div class="keep" id="keep"></div>
+    </section>
+    <section class="block">
+      <div class="eyebrow">근거 1 — 선수별 분포</div>
+      <h2>44명 중 나보다 낮은 선수는 셋입니다</h2>
+      <p class="lead">
+        2024 US Open 남자 서브 3,149개(품질 라벨 2 이상)를 같은 시점으로 투영해 비교했습니다.
+        아래 표는 서브 20개 이상인 44명의 평균과 5~95% 구간입니다.
+      </p>
+      <div class="card">
+        <div class="figwrap"><svg class="chart" id="players" aria-label="선수별 임팩트 팔 들림 분포"></svg></div>
+        <div class="fignote">
+          점 = 선수 평균, 가로선 = 그 선수 서브의 5~95% 범위. 점선 = 내 값 123.0°.
+          점에 마우스를 올리면 선수별 수치가 나옵니다.
+        </div>
+      </div>
+      <div class="note">
+        <p style="margin:0">
+          측정값보다 평균이 낮거나 비슷한 선수는 Tsitsipas(117.9°), Medvedev(121.3°),
+          Lehecka(123.0°)입니다. 프로 선수 사이에서도 이 항목에 차이가 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">근거 2 — 지표 10개</div>
+      <h2>항목별 프로 분포</h2>
+      <p class="lead">
+        회색 막대는 프로 분포, 세로선은 hoyoung, 빈 원은 상대의 측정값입니다.
+        프로 클립 3개로 점검한 10개 항목을 표시했습니다.
+      </p>
+      <div class="legend">
+        <span><i class="swatch"></i>프로 3,149서브 분포</span>
+        <span><i class="swatch me"></i>hoyoung</span>
+        <span><i class="swatch prev"></i>연습 상대</span>
+        <span>점선 = 프로 평균</span>
+      </div>
+      <div class="card" id="metrics"></div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">근거 3 — 자세</div>
+      <h2>단계별 자세 비교</h2>
+      <p class="lead">
+        골반 위치와 몸통 길이를 맞춰 자세를 비교했습니다.
+        ‘겹쳐보기’는 관절 위치 차이, ‘펴짐 선’은 발목–손목 기준선과의 거리를 표시합니다.
+        파란 선은 라켓을 든 오른팔입니다.
+      </p>
+      <div class="card">
+        <div class="phases" role="tablist" aria-label="서브 단계">
+          <button class="phase" role="tab" data-phase="trophy" aria-selected="false">트로피 (앉은 순간)</button>
+          <button class="phase" role="tab" data-phase="impact" aria-selected="true">임팩트 (때리는 순간)</button>
+        </div>
+        <div class="phases" role="tablist" aria-label="보기 방식" style="margin-top:-4px">
+          <button class="view" role="tab" data-view="side" aria-selected="true">나란히</button>
+          <button class="view" role="tab" data-view="over" aria-selected="false">겹쳐보기</button>
+          <button class="view" role="tab" data-view="chain" aria-selected="false">펴짐 선</button>
+        </div>
+        <div class="overbox" id="overwrap">
+          <svg class="overlay" id="overlay" aria-label="프로 중앙값과 내 자세를 겹친 그림"></svg>
+          <div class="legend" style="margin:6px 0 2px">
+            <span><i class="swatch pro"></i>프로 중앙값</span>
+            <span><i class="swatch mine"></i>hoyoung</span>
+            <span><i class="swatch dev"></i>많이 어긋난 관절</span>
+            <span id="over-cap"></span>
+          </div>
+          <div class="devs" id="devs"></div>
+        </div>
+        <div class="legend" id="poselegend">
+          <span><i class="swatch arm"></i>치는 팔 (어깨→팔꿈치→손목)</span>
+          <span><i class="swatch limb"></i>나머지 뼈대</span>
+          <span id="poselegend-note"></span>
+        </div>
+        <div class="poserow tri" id="poserow">
+          <div class="posebox">
+            <h4>프로 중앙값</h4>
+            <div class="sub">3,149서브의 관절별 중앙값 — 합성 자세입니다</div>
+            <svg class="pose" id="pose-pro" aria-label="프로 중앙값 자세"></svg>
+          </div>
+          <div class="posebox">
+            <h4>hoyoung</h4>
+            <div class="sub" id="pose-frame"></div>
+            <svg class="pose" id="pose-me" aria-label="hoyoung 자세"></svg>
+          </div>
+          <div class="posebox">
+            <h4>연습 상대</h4>
+            <div class="sub" id="pose-frame2"></div>
+            <svg class="pose" id="pose-pt" aria-label="연습 상대 자세"></svg>
+          </div>
+        </div>
+        <div class="fignote" id="posenote"></div>
+      </div>
+      <div class="card">
+        <div class="shots">
+          <figure>
+            <img src="serve/pose_hoyoung_w_impact.jpg" alt="hoyoung의 임팩트와 프로 골격">
+            <figcaption><b>hoyoung 임팩트</b> — 왼쪽은 같은 카메라 각도로 투영한 프로
+              (Diego Schwartzman, 141km/h) 골격, 오른쪽이 실제 영상.</figcaption>
+          </figure>
+          <figure>
+            <img src="serve/pose_hoyoung_w_trophy.jpg" alt="hoyoung의 트로피와 프로 골격">
+            <figcaption><b>hoyoung 트로피</b> — 무릎 115.3°, 토스 팔 들림 177.4°.</figcaption>
+          </figure>
+          <figure>
+            <video src="serve/dataset_hoyoung_w.mp4" controls muted playsinline preload="metadata"
+                   poster="serve/pose_hoyoung_w_trophy.jpg"></video>
+            <figcaption><b>이벤트를 맞춰 나란히 재생</b> — 데이터셋에는 원본 영상이 없어(저작권)
+              프로 쪽은 골격으로만 그립니다.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="note">
+        <p style="margin:0">
+          프로 자세는 관절별 중앙값을 합친 그림으로, 특정 선수의 실제 서브는 아닙니다.
+          수치 비교는 위의 항목별 분포를 기준으로 합니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">근거 4 — 지표 유사도</div>
+      <h2>선수별 측정값 비교</h2>
+      <p class="lead">
+        10개 항목을 z값으로 비교했습니다. 회색은 프로 44명, 파란색은 가장 유사한 선수,
+        빨간색은 hoyoung, 점선은 상대입니다.
+      </p>
+      <div class="card">
+        <div class="figwrap"><svg class="par" id="par" aria-label="선수별 z 프로필 꺾은선"></svg></div>
+        <div class="fignote">
+          점에 마우스를 올리면 선수별 각도가 나옵니다. 가로 0선이 프로 평균입니다.
+        </div>
+      </div>
+      <div class="card">
+        <table class="sim">
+          <thead><tr><th>가까운 순서</th><th class="n">나와의 거리</th><th class="n">팔 들림 뺀 거리</th>
+            <th class="n">상대와의 거리</th><th class="n">평균 구속</th><th class="n">서브</th></tr></thead>
+          <tbody id="simtb"></tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p style="margin:0 0 10px">
+          <b class="hl">Stefanos Tsitsipas</b>가 거리 <b class="hl">0.70</b>으로 가장 가깝습니다.
+          팔 들림 항목을 제외한 거리는 0.67입니다.
+          이 값은 자세 지표의 유사도이며 실력 비교는 아닙니다.
+        </p>
+        <p style="margin:0">
+          Tsitsipas의 평균 팔 들림은 117.9°입니다.
+          지표 차이가 가장 큰 선수는 Alexander Zverev(거리 3.03)입니다.
+        </p>
+      </div>
+      <div class="warnbox">
+        <h3>유사도는 실력 순위가 아닙니다</h3>
+        <p style="margin:8px 0 0; font-size:13.5px; color:var(--ink-2)">
+          10개 항목을 같은 비중으로 계산한 거리입니다. 프로 선수의 중앙값과 서브 한 개를 비교하므로
+          서브 간 편차는 반영되지 않습니다. 실력이나 구속을 나타내는 값은 아닙니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">근거 5 — 시간</div>
+      <h2>트로피 → 임팩트 소요 시간</h2>
+      <p class="lead">
+        실시간 촬영 영상에서 두 단계 사이의 시간을 측정합니다.
+        이번 영상은 30fps, 프로 데이터는 60fps입니다. 슬로모션 영상은 시간 비교에서 제외합니다.
+      </p>
+      <div class="card">
+        <div id="timing"></div>
+        <div class="fignote" id="timingnote"></div>
+      </div>
+      <div class="note">
+        <p style="margin:0">
+          프로 3,149서브의 중앙값이 0.40초이고
+          내 값도 0.40초(47.5%ile)입니다. 연습 상대도 같은 0.40초였습니다.
+          다만 30fps로 찍혀 <b class="hl">한 프레임이 0.033초</b>이므로, 이 값의 해상도는 ±0.03초입니다.
+          0.40초와 0.43초의 차이는 이번 영상에서 구분하기 어렵습니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">추가 촬영</div>
+      <h2>필요한 서브 수 추정</h2>
+      <p class="lead">
+        프로 44명의 개인 표준편차 중앙값으로 반복 측정에 필요한 수를 추정했습니다.
+        실제 필요한 수는 선수와 촬영 조건에 따라 다릅니다.
+      </p>
+      <div class="card">
+        <table class="need">
+          <thead><tr>
+            <th class="k">지표</th>
+            <th class="n">프로 개인 SD</th>
+            <th class="n">내 평균 ±3°</th>
+            <th class="n">차이를 절반 줄였는지 판정</th>
+          </tr></thead>
+          <tbody id="needtb"></tbody>
+        </table>
+        <div class="fignote">
+          파란 줄은 임팩트 팔 들림입니다. 추정식: n = (1.96·SD/목표폭)², 95% 신뢰구간 기준.
+        </div>
+      </div>
+      <div class="note">
+        <p style="margin:0 0 10px">
+          팔 들림 차이가 절반 줄었는지 확인하는 데 필요한 서브 수는 약 18개로 추정됩니다.
+          프로 선수의 개인 표준편차를 사용한 계산이므로 동호인에게 같은 수가 적용된다고 보장할 수는 없습니다.
+        </p>
+        <p style="margin:0">
+          우선 같은 조건에서 20개 정도를 촬영해 반복 측정할 수 있습니다.
+          필요한 수는 항목별 편차와 촬영 오차에 따라 달라집니다.
+        </p>
+      </div>
+      <div class="warnbox">
+        <h3>촬영 위치와 화각을 일정하게 유지하세요</h3>
+        <p style="margin:8px 0 0; font-size:13.5px; color:var(--ink-2)">
+          시점 추정의 ±10° 오차는 <b class="hl">계통 편향이라 평균을 내도 사라지지 않습니다.</b>
+          같은 위치와 화각을 유지하면 촬영 조건에 따른 차이를 줄일 수 있습니다.
+          전신이 잘리지 않으면서 인물이 충분히 크게 보이도록 촬영하세요.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <details class="numbers">
+        <summary>측정값 보기</summary>
+        <div>
+          <p><b>팔</b> — 칠 때 팔 들림 123.0° (프로 140.0±22.3, 하위 12.6%).
+            팔꿈치 펴짐은 150.5° (52.9%ile)입니다.</p>
+          <p><b>다리</b> — 임팩트 무릎 173.2° (프로 173.0±8.2, 36.9%ile).
+            트로피 무릎 115.3° (63.7%ile), 앉았다 펴는 양 63.3° (34.8%ile)입니다.</p>
+          <p><b>왼팔</b> — 트로피 토스 팔 들림 177.4° (프로 163.0±20.8, 89%ile),
+            토스 팔 펴짐 173.1° (60.8%ile)입니다.</p>
+          <p><b>시간</b> — 트로피 f35 → 임팩트 f47, 12프레임 = 0.40초.
+            프로 3,149서브 중앙값 0.40초 (47.5%ile). 실시간 촬영본이라 유효합니다.</p>
+          <p><b>연습 상대</b> — 팔 들림 117.1° (8.8%ile), 상체 젖힘 7.1° (33.9%ile),
+            트로피 팔꿈치 154.2° (90%ile). 자세한 것은 ‘두 사람 비교’ 탭에 있습니다.</p>
+          <p><b>지표 유사도</b> — Tsitsipas 0.70 · Virtanen 1.09 · Borges 1.20.
+            10차원 z 거리이고, 지표당 0.2 SD 수준입니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <div class="foot">
+      <p>
+        <b>기준 분포</b> · 2024 US Open 남자 서브 3,149개 / 55명 (quality_label ≥ 2) —
+        UVA <i>Tennis Serve Analysis Dataset</i>, CC BY 4.0. 선수별 표는 서브 20개 이상인 44명.
+      </p>
+      <p>
+        <b>측정 방식</b> · 프로의 3D 자세를 영상의 카메라 방위각에 맞춰 2D로 투영했습니다.
+        고객 영상의 3D 자세는 비교에 사용하지 않았습니다.
+      </p>
+      <p>
+        <b>한계</b> · 서브 한 개의 측정입니다. 인물 높이는 약 215px이며 2배 확대해 분석했습니다.
+        시점 추정 ±10°, 이벤트 ±1프레임의 오차가 있습니다. 5° 이하 차이는 해석하지 않습니다.
+        라켓 속도·프로네이션·공 속도·회전·코스·부상 위험은 평가하지 않았습니다.
+      </p>
+      <p>
+        <b>해석 범위</b> · 프로 평균과의 차이는 자세의 정답이나 실력 평가가 아닙니다.
+        범실 원인·교정 방법·성공률 변화는 이번 측정으로 판단하지 않습니다.
+      </p>
+    </div>
+    </div>
+
+    <div class="analysis-panel" id="analysis-forehand">
+      <div class="coming">
+        <span class="status">개발 중</span>
+        <h1>포핸드 분석</h1>
+        <p class="lead" style="margin-top:12px">프로 비교 데이터가 없어 현재는 제공하지 않습니다. 아래 항목을 개발 중입니다.</p>
+        <div class="coming-grid">
+          <div><b>착지 구역</b><span>깊이와 좌우 방향을 구역으로 표시</span></div>
+          <div><b>범실 위치</b><span>어느 코트 위치에서 범실이 나왔는지 집계</span></div>
+          <div><b>경기 내 변화</b><span>게임별 성공률과 반복 패턴 비교</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-panel" id="analysis-backhand">
+      <div class="coming">
+        <span class="status">개발 중</span>
+        <h1>백핸드 분석</h1>
+        <p class="lead" style="margin-top:12px">현재는 제공하지 않습니다. 리턴 결과, 착지 구역, 범실 위치를 개발 중입니다.</p>
+        <div class="coming-grid">
+          <div><b>리턴 성공률</b><span>서브 방향별 인·아웃·네트</span></div>
+          <div><b>착지 구역</b><span>크로스·중앙·직선과 깊이</span></div>
+          <div><b>범실 위치</b><span>타구 당시 코트 위치별 결과</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-panel" id="analysis-volley">
+      <div class="coming">
+        <span class="status">개발 중</span>
+        <h1>발리 분석</h1>
+        <p class="lead" style="margin-top:12px">현재는 제공하지 않습니다. 발리 위치와 포인트 결과를 개발 중입니다.</p>
+        <div class="coming-grid">
+          <div><b>네트 위치</b><span>발리 순간의 앞뒤·좌우 위치</span></div>
+          <div><b>첫 발리 결과</b><span>득점·랠리 지속·범실</span></div>
+          <div><b>포인트 승률</b><span>네트에 들어간 포인트의 결과</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 클럽 통계 ============ -->
+  <section class="screen" id="stats" role="tabpanel">
+    <div class="hero">
+      <div class="league-head">
+        <div>
+          <div class="demo-flag">가상 데이터</div>
+          <div class="eyebrow" style="margin-top:16px">클럽 통계 · 최근 90일</div>
+          <h1>클럽 통계</h1>
+          <p class="lead" style="margin-top:12px">선수별 승률과 범실률을 비교하는 예시입니다. 표의 항목을 누르면 정렬됩니다.</p>
+        </div>
+        <div class="league-count">18명 · 176경기<br>복식 · 가상 기록</div>
+      </div>
+      <div class="leaders">
+        <div class="leader"><span class="label">최고 승률</span><b>박서윤 <span class="value">78.6%</span></b></div>
+        <div class="leader"><span class="label">최저 범실률</span><b>정현우 <span class="value">14.8%</span></b></div>
+        <div class="leader"><span class="label">최고 네트 승률</span><b>최유진 <span class="value">79.4%</span></b></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="eyebrow">전체 순위</div>
+      <h2>선수별 기록</h2>
+      <div class="league-wrap">
+        <table class="league-table">
+          <thead><tr>
+            <th><button class="sort-btn" data-stat="rank">순위</button></th>
+            <th><button class="sort-btn" data-stat="name">선수</button></th>
+            <th><button class="sort-btn" data-stat="matches">경기</button></th>
+            <th><button class="sort-btn active" data-stat="win">승률 ↓</button></th>
+            <th><button class="sort-btn" data-stat="error">전체 범실률</button></th>
+            <th><button class="sort-btn" data-stat="fh">포핸드 범실률</button></th>
+            <th><button class="sort-btn" data-stat="ret">리턴 성공률</button></th>
+            <th><button class="sort-btn" data-stat="net">네트 승률</button></th>
+          </tr></thead>
+          <tbody id="league-body"></tbody>
+        </table>
+      </div>
+      <p class="league-note">이름과 기록은 모두 가상입니다. 실제 경기 분석 결과와는 별개입니다.</p>
+    </section>
+  </section>
+
+  <!-- ============ 실제 경기 리포트 ============ -->
+  <section class="screen on" id="match" role="tabpanel">
+    <div class="hero"><h1>경기 리포트</h1><p>검수 기록을 불러오는 중입니다.</p><noscript>경기 리포트를 보려면 JavaScript를 켜주세요.</noscript></div>
+  </section>
+
+  <!-- ============ 두 사람 비교 ============ -->
+  <section class="screen" id="compare" role="tabpanel">
+    <div class="hero">
+      <div class="eyebrow">두 사람 비교</div>
+      <h1>두 사람 서브 비교</h1>
+      <p class="lead" style="margin-top:14px">
+        <b class="hl">hoyoung</b>(밝은회색 반바지)과 <b class="hl">연습 상대</b>(검은 반바지)의 서브를
+        한 개씩 분석했습니다. 같은 영상에서 촬영된 자세 각도 10개를 프로 분포와 비교합니다.
+      </p>
+      <div class="chips">
+        <div class="chip"><i>촬영 조건</i><b>동일 (같은 영상)</b></div>
+        <div class="chip"><i>비교 가능</i><b class="num">자세 각도 10 / 10</b></div>
+        <div class="chip"><i>시간 지표</i><b>가능 (실시간)</b></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="card" id="deltas"></div>
+      <div class="fignote" style="margin-top:14px">
+        막대는 프로 분포의 5~95% 구간, 빈 동그라미가 연습 상대, 채운 점이 hoyoung입니다.
+        괄호 안은 프로 분포 기준 백분위입니다.
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="note">
+        <p style="margin:0 0 10px">
+          <b class="hl">임팩트 팔 들림</b>은 hoyoung 123.0°(12.6%ile), 상대 117.1°(8.8%ile)입니다.
+          두 사람 모두 이번 측정에서 프로 평균보다 낮게 나왔습니다.
+        </p>
+        <p style="margin:0">
+          <b class="hl">토스 팔 들림</b>은 hoyoung 177.4°(89%ile),
+          상대 154.0°(17.2%ile)로 약 23° 차이입니다.
+          상대의 트로피 팔꿈치 각도는 154.2°(90%ile)입니다. 이 항목은 프로 편차가 크고
+          프레임 선택의 영향을 받으므로 영상과 함께 확인하세요.
+        </p>
+      </div>
+      <div class="card">
+        <div class="shots">
+          <figure>
+            <img src="serve/pose_hoyoung_d_impact.jpg" alt="연습 상대의 임팩트와 프로 골격">
+            <figcaption><b>연습 상대 임팩트</b> — 팔 들림 117.1°, 상체 젖힘 7.1°.</figcaption>
+          </figure>
+          <figure>
+            <img src="serve/pose_hoyoung_d_trophy.jpg" alt="연습 상대의 트로피와 프로 골격">
+            <figcaption><b>연습 상대 트로피</b> — 치는 팔 팔꿈치가 154.2°로 거의 펴져 있습니다.</figcaption>
+          </figure>
+          <figure>
+            <video src="serve/dataset_hoyoung_d.mp4" controls muted playsinline preload="metadata"
+                   poster="serve/pose_hoyoung_d_trophy.jpg"></video>
+            <figcaption><b>연습 상대</b> — 같은 프로 서브, 같은 시점 투영으로 나란히 재생.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="warnbox">
+        <h3>각자 서브 한 개를 비교한 결과입니다</h3>
+        <p style="margin:8px 0 0; font-size:13.5px; color:var(--ink-2)">
+          한 사람의 서브 간 편차가 두 사람의 차이보다 클 수 있습니다.
+          이번 차이가 반복되는 개인차인지는 추가 촬영이 필요합니다.
+          같은 영상이어도 서 있는 위치가 달라 시점 오차는 남습니다.
+        </p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ 영상 준비 ============ -->
+  <section class="screen" id="intake" role="tabpanel">
+    <div class="hero">
+      <div class="eyebrow">영상 준비 · 실제 처리 기록</div>
+      <h1>영상 처리 기록</h1>
+      <p class="lead" style="margin-top:14px">
+        원본은 7분 25초, <b class="hl">1280×720 · 13,355프레임</b>입니다.
+        서브 후보 40여 개에서 두 사람의 서브를 한 개씩 선택해 분석했습니다.
+      </p>
+    </div>
+
+    <section class="block">
+      <div class="cut">
+        <div><div class="s">1 · 후보 검출</div>
+          <div class="t">원본 전체에서 서브 후보 찾기
+            <small>3프레임 간격으로 관절을 뽑아, 손목이 코 위로 올라간 구간을 서브로 봤습니다.</small></div>
+          <div class="val">4,452프레임 · 후보 40+</div></div>
+        <div><div class="s">2 · 인물 분리</div>
+          <div class="t">선수 구분
+            <small>코트에서 서는 자리와 반바지 밝기로 구분했습니다. 둘은 중간에 자리를 바꿉니다.</small></div>
+          <div class="val">밝은회색 11 · 검은 29</div></div>
+        <div><div class="s">3 · 잘라내기</div>
+          <div class="t">선수별 서브 한 개 선택
+            <small>전신이 프레임 안에 들어오고 라켓이 잘리지 않는 구간을 골랐습니다.</small></div>
+          <div class="val">66프레임씩</div></div>
+        <div><div class="s">4 · 확대</div>
+          <div class="t">인물 영역을 잘라 2배로
+            <small>원본에서 인물이 세로 215px뿐이라, 300×452 영역을 600×904로 키워 관절을 뽑았습니다.</small></div>
+          <div class="val">600×904</div></div>
+        <div><div class="s">5 · 장면 확인</div>
+          <div class="t">이벤트 프레임 스냅샷 검사
+            <small>트로피·라켓 드롭·임팩트 프레임이 해당 장면과 일치하는지 확인했습니다.</small></div>
+          <div class="val">f35 / f37 / f47</div></div>
+      </div>
+
+      <div class="specs" style="margin-top:16px">
+        <div><div class="k">잘라낸 구간 · hoyoung</div><div class="v num">f5120 – 5185</div>
+          <div class="w">crop 300×452+633+118 → 600×904. 임팩트는 원본 f5166.</div></div>
+        <div><div class="k">잘라낸 구간 · 상대</div><div class="v num">f9800 – 9865</div>
+          <div class="w">crop 300×452+686+118 → 600×904. 임팩트는 원본 f9843.</div></div>
+        <div><div class="k">타임베이스</div><div class="v">realtime</div>
+          <div class="w">실시간 촬영본으로 시간 지표를 비교합니다. 슬로모션은 제외합니다.</div></div>
+        <div><div class="k">손잡이</div><div class="v">둘 다 오른손</div>
+          <div class="w">이벤트 정의가 오른손잡이 기준입니다. 왼손잡이는 아직 지원하지 않습니다.</div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">규격 검사 결과</div>
+      <div class="checks">
+        <div class="pass"><div class="mk">✓</div><div><div class="t">실시간 촬영</div>
+          <div class="d">중복 프레임이 검출되지 않았습니다. 시간·속도 지표를 계산합니다.</div></div>
+          <div class="val">30fps</div></div>
+        <div class="pass"><div class="mk">✓</div><div><div class="t">카메라 각도</div>
+          <div class="d">방위각 10° 추정. 서버 뒤/앞 30° 안이라 2D 각도가 실제와 5~10°에서 일치합니다.</div></div>
+          <div class="val">10°</div></div>
+        <div class="pass"><div class="mk">✓</div><div><div class="t">서브 동작 검출</div>
+          <div class="d">트로피 · 라켓 드롭 · 임팩트 세 지점을 모두 찾아 스냅샷으로 확인했습니다.</div></div>
+          <div class="val">f35 / f37 / f47</div></div>
+        <div class="pass"><div class="mk">✓</div><div><div class="t">오른손잡이</div>
+          <div class="d">현재 왼손잡이 서브는 접수하지 않습니다.</div></div><div class="val">R</div></div>
+        <div class="fail"><div class="mk">!</div><div><div class="t">인물 2명</div>
+          <div class="d">원본에 두 사람이 있어 자동 추적을 쓸 수 없습니다. 각자 잘라 따로 분석했습니다.</div></div>
+          <div class="val">2 / 1</div></div>
+        <div class="fail"><div class="mk">!</div><div><div class="t">인물이 작음</div>
+          <div class="d">원본에서 세로 215px. 잘라 2배로 키웠지만 각도에 잡음이 남습니다.</div></div>
+          <div class="val">215px</div></div>
+      </div>
+      <div class="note" style="margin-top:18px">
+        <p style="margin:0">
+          인물 분리와 낮은 인물 해상도로 인한 오차가 있습니다.
+          <b class="hl">5° 이하 차이는 해석하지 않습니다.</b> 추가 촬영 시 전신이 잘리지 않는 범위에서
+          인물이 더 크게 보이도록 촬영하세요.
+        </p>
+      </div>
+    </section>
+  </section>
+</div>
+
+<div class="tip" id="tip" role="status"></div>
+<script id="data" type="application/json">{"n_serves":3149,"n_players":55,"azim":190.0,"key":"impact_arm_up","me":{"id":"hoyoung_w","label":"hoyoung","n_frames":66,"trophy":35,"drop":37,"impact":47},"partner":{"id":"hoyoung_d","label":"상대","n_frames":66,"trophy":31,"drop":38,"impact":43},"metrics":[{"key":"impact_knee","name":"칠 때 무릎 펴짐","desc":"180도 = 완전히 편 상태","dir":"low","user":173.2,"prev":172.4,"mean":173.0,"sd":8.2,"p5":159.1,"p50":175.0,"p95":179.5,"lo":142.3,"hi":179.9,"pct":36.9,"pct_prev":31.7,"z":0.03,"z_prev":-0.07,"band":"ok","band_prev":"ok","hist":[4,4,1,7,6,3,8,6,7,4,7,9,20,13,15,9,16,24,17,24,27,38,50,52,56,88,122,171,195,201,247,279,312,347,340,356]},{"key":"impact_arm_up","name":"칠 때 팔 들림","desc":"몸통과 위팔이 이루는 각","dir":"low","user":123.0,"prev":117.1,"mean":140.0,"sd":22.3,"p5":106.7,"p50":143.8,"p95":165.4,"lo":24.7,"hi":175.0,"pct":12.6,"pct_prev":8.8,"z":-0.76,"z_prev":-1.03,"band":"warn","band_prev":"warn","hist":[5,1,4,1,3,1,0,2,1,1,1,2,2,4,7,11,10,18,27,38,46,54,71,121,145,198,246,296,442,415,334,249,132,96,57,44]},{"key":"impact_elbow","name":"칠 때 팔꿈치 펴짐","desc":"180도 = 곧게 편 상태","dir":"low","user":150.5,"prev":147.9,"mean":139.8,"sd":31.0,"p5":75.1,"p50":148.8,"p95":173.3,"lo":26.9,"hi":178.5,"pct":52.9,"pct_prev":48.6,"z":0.35,"z_prev":0.26,"band":"ok","band_prev":"ok","hist":[2,3,3,4,3,12,12,16,14,24,22,26,18,38,36,40,42,42,50,62,53,68,79,97,97,155,165,154,217,255,265,290,270,201,152,98]},{"key":"trophy_knee","name":"앉았을 때 무릎 굽힘","desc":"작을수록 깊게 앉음","dir":"high","user":115.3,"prev":116.1,"mean":111.5,"sd":22.2,"p5":84.5,"p50":107.0,"p95":153.7,"lo":74.9,"hi":171.8,"pct":63.7,"pct_prev":65.3,"z":0.17,"z_prev":0.21,"band":"ok","band_prev":"ok","hist":[10,31,51,71,97,131,186,196,176,216,199,193,177,131,111,110,95,99,78,94,79,79,81,72,61,49,27,26,26,24,25,20,18,12,18,16]},{"key":"leg_drive","name":"앉았다 펴는 양","desc":"앉은 각도에서 편 각도까지","dir":"low","user":63.3,"prev":60.4,"mean":67.9,"sd":22.2,"p5":25.7,"p50":72.2,"p95":94.9,"lo":6.7,"hi":104.8,"pct":34.8,"pct_prev":31.5,"z":-0.21,"z_prev":-0.34,"band":"ok","band_prev":"ok","hist":[12,16,13,18,20,27,23,26,24,28,39,63,69,85,78,79,98,80,93,104,106,121,128,186,188,209,197,186,193,187,125,106,68,51,29,10]},{"key":"trophy_toss_up","name":"토스 팔 들림","desc":"몸통 대비 왼팔이 올라간 각","dir":"low","user":177.4,"prev":154.0,"mean":163.0,"sd":20.8,"p5":143.4,"p50":167.4,"p95":178.9,"lo":32.8,"hi":179.7,"pct":89.0,"pct_prev":17.2,"z":0.69,"z_prev":-0.43,"band":"ok","band_prev":"ok","hist":[3,2,2,2,2,2,4,0,1,1,2,1,2,3,2,0,1,1,1,0,2,1,4,6,7,17,50,101,150,205,273,338,364,476,523,536]},{"key":"trophy_toss_arm","name":"토스 팔 펴짐","desc":"왼 팔꿈치가 곧게 펴졌는가","dir":"low","user":173.1,"prev":171.1,"mean":165.2,"sd":21.2,"p5":142.2,"p50":170.7,"p95":179.3,"lo":43.6,"hi":179.8,"pct":60.8,"pct_prev":51.7,"z":0.37,"z_prev":0.28,"band":"ok","band_prev":"ok","hist":[3,3,3,2,3,4,3,2,2,0,1,1,2,1,4,5,3,4,2,3,9,8,12,11,10,23,52,88,98,125,156,297,351,463,622,709]},{"key":"impact_toss_elbow","name":"칠 때 토스 팔 접힘","desc":"프로는 몸쪽으로 접어 당긴다","dir":"high","user":118.2,"prev":91.8,"mean":97.5,"sd":39.7,"p5":28.4,"p50":98.7,"p95":162.6,"lo":6.1,"hi":175.2,"pct":69.9,"pct_prev":44.0,"z":0.52,"z_prev":-0.14,"band":"ok","band_prev":"ok","hist":[23,28,26,24,37,50,48,49,53,74,68,93,101,109,125,108,141,156,140,143,134,145,143,164,96,109,100,95,83,81,56,71,68,59,35,50]},{"key":"trophy_lean","name":"상체 젖힘","desc":"수직에서 벗어난 각","dir":"low","user":14.0,"prev":7.1,"mean":11.0,"sd":7.4,"p5":1.0,"p50":10.2,"p95":23.7,"lo":0.2,"hi":30.4,"pct":68.4,"pct_prev":33.9,"z":0.41,"z_prev":-0.52,"band":"ok","band_prev":"ok","hist":[126,124,112,137,142,116,108,138,129,145,143,129,140,122,125,131,131,114,88,99,90,65,52,57,69,42,45,42,27,12,24,15,13,17,8,8]},{"key":"trophy_elbow","name":"앉았을 때 팔꿈치","desc":"치는 팔의 굽힘","dir":"both","user":69.8,"prev":154.2,"mean":83.5,"sd":48.5,"p5":12.6,"p50":78.0,"p95":164.8,"lo":2.6,"hi":177.1,"pct":46.4,"pct_prev":90.0,"z":-0.28,"z_prev":1.46,"band":"ok","band_prev":"warn","hist":[50,67,84,81,100,98,130,107,120,138,145,106,120,95,63,72,80,63,79,71,86,96,79,101,96,83,97,79,78,59,63,67,80,49,53,50]}],"players":[{"name":"Stefanos Tsitsipas","n":30,"mean":117.9,"sd":21.8,"p5":88.0,"p95":159.6,"below":66.7},{"name":"Daniil Medvedev","n":64,"mean":121.3,"sd":43.0,"p5":7.8,"p95":156.1,"below":31.2},{"name":"Jiri Lehecka","n":53,"mean":123.0,"sd":19.8,"p5":91.5,"p95":149.3,"below":45.3},{"name":"Gael Monfils","n":70,"mean":128.1,"sd":21.7,"p5":101.1,"p95":154.8,"below":30.0},{"name":"Christopher O'Connell","n":39,"mean":128.7,"sd":24.5,"p5":95.2,"p95":157.4,"below":28.2},{"name":"Alexei Popyrin","n":94,"mean":129.8,"sd":42.5,"p5":6.3,"p95":161.5,"below":18.1},{"name":"Zhizhen Zhang","n":24,"mean":132.1,"sd":40.0,"p5":22.8,"p95":157.4,"below":12.5},{"name":"Radu Albot","n":23,"mean":132.3,"sd":23.5,"p5":102.4,"p95":151.3,"below":17.4},{"name":"Alex Michelsen","n":32,"mean":133.0,"sd":26.5,"p5":114.2,"p95":155.1,"below":15.6},{"name":"Andrey Rublev","n":93,"mean":134.1,"sd":12.9,"p5":107.5,"p95":149.9,"below":12.9},{"name":"Otto Virtanen","n":50,"mean":135.2,"sd":14.4,"p5":108.4,"p95":153.9,"below":24.0},{"name":"Nuno Borges","n":76,"mean":136.3,"sd":20.0,"p5":110.2,"p95":156.3,"below":11.8},{"name":"Mariano Navone","n":57,"mean":137.6,"sd":11.4,"p5":122.3,"p95":154.6,"below":7.0},{"name":"Thanasi Kokkinakis","n":94,"mean":138.2,"sd":23.9,"p5":110.4,"p95":167.0,"below":14.9},{"name":"Grigor Dimitrov","n":133,"mean":138.4,"sd":13.9,"p5":112.9,"p95":155.1,"below":14.3},{"name":"Casper Ruud","n":110,"mean":138.7,"sd":12.4,"p5":116.8,"p95":154.9,"below":10.9},{"name":"Alex de Minaur","n":101,"mean":140.0,"sd":19.3,"p5":105.5,"p95":161.7,"below":16.8},{"name":"Novak Djokovic","n":87,"mean":140.1,"sd":19.4,"p5":101.0,"p95":163.4,"below":16.1},{"name":"Frances Tiafoe","n":217,"mean":140.2,"sd":21.4,"p5":118.6,"p95":156.4,"below":6.9},{"name":"Botic van De Zandschulp","n":115,"mean":140.3,"sd":17.2,"p5":112.9,"p95":161.0,"below":9.6},{"name":"Yunchaokete Bu","n":24,"mean":140.9,"sd":11.9,"p5":126.4,"p95":155.9,"below":4.2},{"name":"Taylor Fritz","n":185,"mean":141.1,"sd":21.8,"p5":104.7,"p95":171.8,"below":15.7},{"name":"Lorenzo Sonego","n":71,"mean":141.2,"sd":14.0,"p5":117.4,"p95":162.8,"below":14.1},{"name":"Diego Schwartzman","n":62,"mean":141.3,"sd":16.3,"p5":119.8,"p95":165.3,"below":8.1},{"name":"Carlos Alcaraz","n":89,"mean":141.9,"sd":11.5,"p5":124.9,"p95":163.1,"below":3.4},{"name":"Arthur Rinderknech","n":20,"mean":141.9,"sd":15.0,"p5":115.1,"p95":158.4,"below":10.0},{"name":"Lorenzo Musetti","n":34,"mean":142.2,"sd":15.4,"p5":112.3,"p95":155.9,"below":14.7},{"name":"Tommy Paul","n":90,"mean":142.4,"sd":17.1,"p5":121.0,"p95":161.8,"below":6.7},{"name":"Daniel Evans","n":75,"mean":143.1,"sd":21.2,"p5":111.6,"p95":166.4,"below":8.0},{"name":"Jakub Mensik","n":34,"mean":144.3,"sd":11.9,"p5":120.5,"p95":159.4,"below":8.8},{"name":"Matteo Berrettini","n":34,"mean":144.4,"sd":12.3,"p5":127.3,"p95":159.6,"below":5.9},{"name":"Jannik Sinner","n":214,"mean":144.7,"sd":20.7,"p5":125.6,"p95":158.4,"below":4.7},{"name":"Alexander Zverev","n":91,"mean":145.1,"sd":33.9,"p5":67.1,"p95":171.1,"below":9.9},{"name":"Dominic Thiem","n":24,"mean":146.3,"sd":12.0,"p5":132.9,"p95":157.5,"below":4.2},{"name":"Laslo Djere","n":34,"mean":147.0,"sd":21.2,"p5":112.6,"p95":173.8,"below":17.6},{"name":"Li Tu","n":51,"mean":147.3,"sd":22.2,"p5":123.0,"p95":175.9,"below":5.9},{"name":"Brandon Nakashima","n":71,"mean":148.1,"sd":16.0,"p5":119.8,"p95":166.8,"below":8.5},{"name":"Sebastian Korda","n":26,"mean":148.2,"sd":15.2,"p5":126.5,"p95":166.2,"below":3.8},{"name":"Aleksandar Kovacevic","n":31,"mean":148.6,"sd":24.4,"p5":113.6,"p95":175.6,"below":9.7},{"name":"David Goffin","n":66,"mean":149.7,"sd":11.7,"p5":133.8,"p95":166.0,"below":0.0},{"name":"Gabriel Diallo","n":46,"mean":149.9,"sd":22.4,"p5":122.7,"p95":172.7,"below":6.5},{"name":"Flavio Cobolli","n":27,"mean":150.8,"sd":15.3,"p5":131.8,"p95":176.7,"below":0.0},{"name":"Mackenzie McDonald","n":26,"mean":151.5,"sd":14.5,"p5":124.4,"p95":172.9,"below":7.7},{"name":"Tomas Machac","n":46,"mean":158.1,"sd":12.1,"p5":138.5,"p95":174.2,"below":0.0}],"poses":{"pro_trophy":[[0.0,0.50017],[0.02546,0.48387],[0.13955,0.20928],[-0.11275,0.0],[-0.02294,0.51484],[0.08332,0.25422],[-0.10053,0.01419],[-0.03829,0.67645],[-0.05977,0.85655],[-0.04737,0.98032],[-0.07791,0.99874],[-0.06177,0.92954],[-0.06989,1.1194],[-0.06342,1.28703],[-0.06658,0.77737],[-0.07561,0.63199],[-0.00271,0.69199]],"pro_impact":[[0.0,0.68502],[0.10302,0.69857],[0.11368,0.35028],[0.14856,0.0],[-0.09978,0.67316],[-0.08492,0.34563],[-0.09228,0.00648],[-0.04418,0.87317],[-0.10895,1.05981],[-0.1536,1.16181],[-0.1651,1.18173],[-0.20661,0.96803],[-0.18066,0.80932],[-0.05832,0.84015],[-0.00747,1.12647],[0.0652,1.29424],[0.03995,1.40329]],"user_trophy":[[299.15198,-450.17697],[293.7995,-449.51288],[295.7876,-449.83014],[272.33398,-467.04437],[290.45267,-472.31296],[275.28824,-491.47974],[301.41736,-535.13586],[269.92075,-467.58966],[311.651,-595.14825],[261.47696,-443.81726],[360.8616,-566.901],[307.56323,-609.66187],[324.65375,-628.33014],[334.02734,-675.48773],[362.68784,-707.53998],[304.47241,-760.56799],[303.23166,-780.70862]],"user_impact":[[247.71559,-350.89169],[246.09642,-352.3414],[249.22188,-345.99228],[231.56166,-369.11646],[257.07602,-352.89453],[252.88066,-402.93594],[291.1348,-365.48523],[278.55615,-400.92529],[331.28513,-307.19867],[313.14957,-322.09579],[336.08344,-252.88411],[324.79004,-502.28265],[342.40155,-489.77655],[312.44675,-598.24347],[327.04239,-591.73517],[308.51215,-675.2605],[324.08414,-686.73175]],"partner_trophy":[[297.11502,-420.75772],[293.27679,-420.56537],[292.90811,-422.25613],[279.63501,-436.67963],[291.51181,-443.34134],[295.58536,-453.45795],[294.40512,-486.46667],[321.47968,-391.4382],[298.50882,-529.90662],[352.18442,-341.40262],[324.7009,-573.09357],[302.61993,-575.71753],[306.88138,-586.10529],[331.97943,-668.06274],[361.66885,-664.02039],[298.21158,-751.04181],[318.12714,-743.19867]],"partner_impact":[[223.22981,-364.40668],[220.17206,-367.49493],[222.38074,-360.37015],[204.4677,-388.32074],[226.7941,-370.33344],[223.9133,-426.66925],[272.02023,-373.47931],[259.04926,-451.13766],[303.33716,-320.85513],[292.36795,-406.29477],[301.90402,-260.42728],[315.9194,-517.82141],[349.44315,-496.9075],[289.25003,-604.60382],[366.28787,-574.77808],[277.84415,-662.53424],[374.23077,-674.30194]],"h36m_bones":[[0,1,"R"],[1,2,"R"],[2,3,"R"],[0,4,"L"],[4,5,"L"],[5,6,"L"],[0,7,"C"],[7,8,"C"],[8,9,"C"],[9,10,"C"],[8,11,"L"],[11,12,"L"],[12,13,"L"],[8,14,"R"],[14,15,"R"],[15,16,"R"]],"coco_bones":[[11,13],[13,15],[12,14],[14,16],[11,12],[5,6],[5,7],[7,9],[6,8],[8,10],[0,5],[0,6]]},"timing":{"n":3149,"mean":0.39,"sd":0.133,"p10":0.217,"p50":0.4,"p90":0.533,"lo":0.15,"hi":0.75,"hist":[23,23,19,29,23,37,22,52,55,80,117,174,420,0,220,231,216,172,166,143,120,108,112,87,65,58,57,31,18,10,12,7,16,0,6,2],"me":0.4,"partner":0.4,"me_pct":47.5},"overall_below":12.6,"players_below":3}</script>
+<script id="sim" type="application/json">{"keys":["impact_knee","impact_arm_up","impact_elbow","trophy_knee","leg_drive","trophy_toss_up","trophy_toss_arm","impact_toss_elbow","trophy_lean","trophy_elbow"],"me_z":[0.03,-0.76,0.35,0.17,-0.21,0.69,0.37,0.52,0.41,-0.28],"partner_z":[-0.07,-1.03,0.26,0.21,-0.34,-0.43,0.28,-0.14,-0.52,1.46],"me":[173.2,123.0,150.5,115.3,63.3,177.4,173.1,118.2,14.0,69.8],"partner":[172.4,117.1,147.9,116.1,60.4,154.0,171.1,91.8,7.1,154.2],"players":[{"name":"Stefanos Tsitsipas","n":30,"speed":169.0,"d":0.7,"dnk":0.67,"d2":2.13,"z":[-0.13,-0.97,0.26,0.16,-0.16,0.27,0.22,0.23,0.08,-0.41],"v":[171.9,118.4,147.7,114.9,64.4,168.7,169.8,106.7,11.6,63.4]},{"name":"Otto Virtanen","n":50,"speed":185.9,"d":1.09,"dnk":0.88,"d2":2.19,"z":[-0.16,-0.12,0.74,0.02,-0.03,0.17,0.21,0.17,0.52,0.03],"v":[171.6,137.2,162.7,111.9,67.3,166.5,169.7,104.3,14.8,84.8]},{"name":"Nuno Borges","n":76,"speed":167.5,"d":1.2,"dnk":0.97,"d2":2.23,"z":[-0.16,-0.05,0.33,-0.19,0.18,0.03,0.28,0.13,0.38,-0.11],"v":[171.6,138.9,150.1,107.3,71.9,163.7,171.2,102.5,13.8,77.9]},{"name":"Christopher O'Connell","n":39,"speed":173.1,"d":1.2,"dnk":1.15,"d2":2.79,"z":[-0.03,-0.42,-0.06,0.32,-0.31,0.48,0.51,0.12,-0.17,-1.03],"v":[172.8,130.6,138.0,118.5,61.1,173.1,176.1,102.3,9.8,33.7]},{"name":"Lorenzo Musetti","n":34,"speed":165.4,"d":1.27,"dnk":0.58,"d2":2.95,"z":[-0.13,0.37,0.25,0.2,-0.21,0.58,0.37,0.3,0.87,-0.43],"v":[171.9,148.1,147.6,115.9,63.1,175.0,173.0,109.6,17.4,62.7]},{"name":"Tommy Paul","n":90,"speed":169.4,"d":1.38,"dnk":1.03,"d2":2.79,"z":[0.17,0.15,0.01,0.01,0.01,0.19,0.05,0.02,0.88,-0.46],"v":[174.4,143.3,140.0,111.6,68.2,167.1,166.2,98.3,17.5,61.0]},{"name":"Diego Schwartzman","n":62,"speed":154.3,"d":1.44,"dnk":1.17,"d2":3.18,"z":[-0.28,0.07,0.55,-0.3,0.28,0.45,0.13,0.14,0.74,-0.92],"v":[170.7,141.6,156.7,104.9,74.2,172.4,168.0,102.9,16.5,38.7]},{"name":"Flavio Cobolli","n":27,"speed":156.2,"d":1.54,"dnk":1.21,"d2":2.77,"z":[0.02,0.18,0.54,0.29,-0.33,0.55,0.41,-0.27,-0.3,-0.79],"v":[173.2,144.0,156.5,117.9,60.7,174.4,173.9,86.6,8.8,45.2]},{"name":"Dominic Thiem","n":24,"speed":185.2,"d":1.61,"dnk":1.13,"d2":2.96,"z":[0.49,0.39,0.67,-0.33,0.29,0.49,0.28,-0.09,0.51,-0.45],"v":[176.9,148.7,160.4,104.2,74.3,173.3,171.2,94.1,14.7,61.7]},{"name":"Alex de Minaur","n":101,"speed":174.0,"d":1.61,"dnk":1.3,"d2":2.62,"z":[-0.34,0.19,0.7,0.55,-0.54,0.46,0.32,-0.27,-0.23,-0.56],"v":[170.2,144.2,161.3,123.7,55.9,172.6,171.9,86.9,9.3,56.2]},{"name":"Daniel Evans","n":75,"speed":159.1,"d":1.64,"dnk":1.26,"d2":3.26,"z":[0.61,0.29,0.23,0.86,-0.84,0.65,0.18,0.89,0.8,-0.48],"v":[178.0,146.5,146.9,130.5,49.2,176.6,169.1,132.8,16.9,60.2]},{"name":"Daniil Medvedev","n":64,"speed":175.5,"d":1.67,"dnk":1.55,"d2":2.9,"z":[0.44,-0.13,0.15,-0.02,-0.05,0.01,0.32,-0.46,0.16,-1.08],"v":[176.6,137.2,144.5,111.1,66.9,163.1,172.0,79.1,12.2,31.0]},{"name":"Brandon Nakashima","n":71,"speed":175.4,"d":1.67,"dnk":1.0,"d2":3.2,"z":[0.04,0.58,0.52,0.2,-0.19,0.33,-0.15,0.12,0.56,-0.9],"v":[173.3,152.9,156.0,115.9,63.7,170.0,162.1,102.4,15.1,39.7]},{"name":"Matteo Berrettini","n":34,"speed":176.1,"d":1.67,"dnk":1.32,"d2":2.49,"z":[-0.2,0.27,0.27,0.35,-0.35,0.27,0.03,-0.18,-0.48,-0.52],"v":[171.4,145.9,148.0,119.3,60.2,168.7,165.9,90.3,7.5,58.3]},{"name":"Carlos Alcaraz","n":89,"speed":177.5,"d":1.69,"dnk":1.49,"d2":2.38,"z":[0.36,0.03,0.46,-0.56,0.57,-0.02,0.21,0.18,-0.12,-0.11],"v":[175.9,140.6,154.0,99.1,80.5,162.6,169.6,104.6,10.1,78.1]},{"name":"Andrey Rublev","n":93,"speed":174.1,"d":1.76,"dnk":1.64,"d2":2.33,"z":[0.1,-0.13,0.38,-0.23,0.22,-0.37,0.34,0.08,-0.57,-0.54],"v":[173.8,137.0,151.5,106.5,72.9,155.4,172.5,100.9,6.8,57.4]},{"name":"Li Tu","n":51,"speed":171.7,"d":1.77,"dnk":1.38,"d2":2.54,"z":[-0.4,0.34,0.46,-0.21,0.22,-0.07,0.19,1.2,0.17,0.23],"v":[169.7,147.5,154.1,106.9,72.8,161.6,169.3,144.9,12.3,94.7]},{"name":"Sebastian Korda","n":26,"speed":171.6,"d":1.77,"dnk":1.36,"d2":3.04,"z":[0.08,0.38,-0.14,-0.35,0.24,0.26,0.03,0.04,-0.03,-0.91],"v":[173.6,148.4,135.6,103.7,73.4,168.5,166.0,99.0,10.8,39.3]},{"name":"Thanasi Kokkinakis","n":94,"speed":167.1,"d":1.82,"dnk":1.66,"d2":2.56,"z":[0.13,-0.02,-0.04,-0.51,0.52,0.52,0.12,-0.44,-0.36,-0.3],"v":[174.0,139.6,138.4,100.2,79.4,173.8,167.7,80.1,8.3,69.2]},{"name":"Lorenzo Sonego","n":71,"speed":172.0,"d":1.84,"dnk":1.6,"d2":2.88,"z":[0.39,0.16,0.43,-0.3,0.31,-0.25,0.02,0.03,1.23,-0.2],"v":[176.1,143.6,153.2,104.8,74.8,157.8,165.8,98.8,20.1,74.0]},{"name":"Zhizhen Zhang","n":24,"speed":177.7,"d":1.93,"dnk":1.63,"d2":2.77,"z":[0.53,0.27,0.11,0.05,-0.04,-0.54,0.29,-0.23,0.86,-0.43],"v":[177.3,145.9,143.1,112.5,67.1,151.8,171.5,88.4,17.4,62.5]},{"name":"David Goffin","n":66,"speed":152.1,"d":1.94,"dnk":1.49,"d2":3.54,"z":[0.43,0.48,-0.3,-0.06,0.08,0.56,0.1,0.06,0.2,-1.35],"v":[176.5,150.7,130.6,110.2,69.6,174.8,167.4,99.8,12.5,17.8]},{"name":"Taylor Fritz","n":185,"speed":182.1,"d":1.94,"dnk":1.67,"d2":1.98,"z":[-0.37,0.23,0.12,-0.32,0.3,-0.23,0.34,0.4,-0.48,0.36],"v":[170.0,145.0,143.6,104.3,74.6,158.3,172.5,113.2,7.5,101.0]},{"name":"Laslo Djere","n":34,"speed":167.5,"d":1.96,"dnk":1.44,"d2":3.05,"z":[0.02,0.57,0.02,0.15,-0.14,0.27,0.34,0.94,-0.77,-0.75],"v":[173.1,152.7,140.5,114.8,64.7,168.7,172.5,134.6,5.3,47.3]},{"name":"Yunchaokete Bu","n":24,"speed":176.3,"d":1.97,"dnk":1.76,"d2":1.77,"z":[0.11,0.11,0.04,0.43,-0.43,-0.09,0.12,0.2,-0.91,0.33],"v":[173.8,142.5,140.9,121.1,58.4,161.1,167.8,105.4,4.3,99.7]},{"name":"Novak Djokovic","n":87,"speed":178.7,"d":1.97,"dnk":1.68,"d2":3.18,"z":[0.4,0.27,0.01,0.99,-0.98,0.45,0.16,-0.17,-0.02,-1.01],"v":[176.3,145.9,140.1,133.4,46.0,172.5,168.6,90.8,10.9,34.7]},{"name":"Gabriel Diallo","n":46,"speed":183.9,"d":1.99,"dnk":1.43,"d2":3.25,"z":[0.42,0.63,0.14,-0.41,0.42,0.35,-0.1,0.04,-0.0,-0.89],"v":[176.4,154.1,144.1,102.5,77.2,170.2,163.2,99.1,11.0,40.2]},{"name":"Alexei Popyrin","n":94,"speed":183.3,"d":1.99,"dnk":1.77,"d2":3.29,"z":[0.23,0.15,0.28,-0.79,0.78,0.28,0.3,-0.23,1.01,-0.59],"v":[174.8,143.2,148.4,94.0,85.4,168.9,171.5,88.5,18.4,55.1]},{"name":"Alex Michelsen","n":32,"speed":174.7,"d":2.02,"dnk":1.91,"d2":2.22,"z":[0.37,-0.12,0.5,-0.09,0.11,-0.15,0.01,-0.39,-0.89,-0.33],"v":[176.0,137.3,155.3,109.5,70.3,159.9,165.5,82.0,4.4,67.5]},{"name":"Arthur Rinderknech","n":20,"speed":175.1,"d":2.05,"dnk":1.84,"d2":3.33,"z":[0.45,0.15,0.29,-0.5,0.51,0.63,0.44,-0.52,-0.21,-1.15],"v":[176.6,143.4,148.7,100.4,79.3,176.0,174.5,77.0,9.4,27.6]},{"name":"Mariano Navone","n":57,"speed":160.4,"d":2.08,"dnk":2.0,"d2":2.36,"z":[-0.05,-0.19,-0.11,-0.83,0.82,0.24,0.32,0.95,-0.22,0.69],"v":[172.5,135.7,136.4,93.2,86.2,168.1,172.1,135.3,9.4,117.1]},{"name":"Grigor Dimitrov","n":133,"speed":179.5,"d":2.09,"dnk":1.92,"d2":1.9,"z":[0.3,0.07,0.31,-0.27,0.25,0.08,0.45,-0.36,-0.87,0.35],"v":[175.4,141.5,149.4,105.5,73.6,164.7,174.8,83.2,4.6,100.4]},{"name":"Gael Monfils","n":70,"speed":175.7,"d":2.11,"dnk":2.09,"d2":2.52,"z":[0.25,-0.53,0.45,-0.2,0.17,-0.77,0.06,-0.54,-0.24,-0.8],"v":[175.0,128.2,153.6,107.1,71.7,147.0,166.6,76.1,9.2,44.5]},{"name":"Jiri Lehecka","n":53,"speed":181.8,"d":2.15,"dnk":2.14,"d2":2.78,"z":[-0.0,-0.57,-0.04,-0.38,0.39,0.43,0.34,-1.37,0.14,-0.5],"v":[172.9,127.3,138.5,103.1,76.5,171.9,172.4,43.3,12.1,59.2]},{"name":"Casper Ruud","n":110,"speed":173.5,"d":2.21,"dnk":2.08,"d2":2.73,"z":[0.24,-0.02,0.41,-0.86,0.85,-0.47,0.41,-0.24,0.02,-0.4],"v":[175.0,139.5,152.3,92.3,86.8,153.3,173.9,88.2,11.1,63.9]},{"name":"Jakub Mensik","n":34,"speed":172.5,"d":2.31,"dnk":2.08,"d2":2.02,"z":[0.6,0.23,0.28,-0.25,0.25,0.66,0.48,-0.07,-0.82,1.04],"v":[177.9,145.0,148.5,106.0,73.4,176.7,175.5,94.7,4.9,133.9]},{"name":"Aleksandar Kovacevic","n":31,"speed":173.6,"d":2.38,"dnk":1.95,"d2":3.81,"z":[0.22,0.61,-0.13,-0.81,0.8,0.11,0.3,0.7,1.43,-0.65],"v":[174.8,153.6,135.7,93.5,85.7,165.4,171.6,125.2,21.6,51.8]},{"name":"Botic van De Zandschulp","n":115,"speed":173.0,"d":2.39,"dnk":2.21,"d2":3.5,"z":[0.3,0.14,0.22,-1.24,1.26,0.53,0.33,0.06,-0.03,-0.75],"v":[175.4,143.2,146.4,84.0,96.0,174.1,172.3,99.9,10.8,47.2]},{"name":"Mackenzie McDonald","n":26,"speed":175.0,"d":2.44,"dnk":1.99,"d2":3.69,"z":[0.27,0.64,0.49,-0.32,0.34,0.06,0.28,-0.71,1.45,-0.88],"v":[175.1,154.2,154.9,104.3,75.5,164.2,171.2,69.1,21.8,40.7]},{"name":"Jannik Sinner","n":214,"speed":175.9,"d":2.45,"dnk":2.17,"d2":2.14,"z":[0.45,0.38,0.44,-0.58,0.58,0.06,0.46,-0.06,-0.79,0.79],"v":[176.6,148.5,153.3,98.5,80.8,164.3,175.0,95.3,5.1,121.9]},{"name":"Tomas Machac","n":46,"speed":169.9,"d":2.51,"dnk":1.9,"d2":2.29,"z":[0.27,0.87,0.54,-0.13,0.15,0.43,0.37,0.35,-0.63,1.18],"v":[175.2,159.4,156.5,108.5,71.2,171.9,173.2,111.3,6.3,140.8]},{"name":"Frances Tiafoe","n":217,"speed":173.5,"d":2.67,"dnk":2.49,"d2":2.24,"z":[0.58,0.21,0.58,1.13,-1.12,-0.39,-0.61,0.26,-0.54,0.72],"v":[177.7,144.6,157.6,136.6,43.0,155.0,152.4,107.7,7.0,118.5]},{"name":"Radu Albot","n":23,"speed":170.0,"d":2.7,"dnk":2.64,"d2":2.3,"z":[0.3,-0.16,0.79,-0.96,0.99,-0.24,0.43,-0.28,-0.9,0.58],"v":[175.4,136.4,164.2,90.1,89.8,158.1,174.5,86.2,4.3,111.6]},{"name":"Alexander Zverev","n":91,"speed":194.8,"d":3.03,"dnk":2.69,"d2":2.6,"z":[0.58,0.64,-0.15,-0.83,0.83,0.34,0.41,-0.63,-0.59,1.18],"v":[177.7,154.2,135.1,93.2,86.3,170.1,173.9,72.5,6.7,140.9]}]}</script>
+<script id="need" type="application/json">[{"key":"impact_knee","sd":6.3,"n3":17,"n5":7,"gap":0.3,"nhalf":9425},{"key":"impact_arm_up","sd":18.2,"n3":143,"n5":52,"gap":-17.0,"nhalf":18},{"key":"impact_elbow","sd":28.3,"n3":341,"n5":123,"gap":10.7,"nhalf":107},{"key":"trophy_knee","sd":16.8,"n3":121,"n5":44,"gap":3.8,"nhalf":305},{"key":"leg_drive","sd":17.0,"n3":123,"n5":45,"gap":-4.6,"nhalf":205},{"key":"trophy_toss_up","sd":11.5,"n3":57,"n5":21,"gap":14.4,"nhalf":10},{"key":"trophy_toss_arm","sd":12.2,"n3":64,"n5":23,"gap":7.9,"nhalf":37},{"key":"impact_toss_elbow","sd":35.8,"n3":549,"n5":198,"gap":20.7,"nhalf":47},{"key":"trophy_lean","sd":5.8,"n3":15,"n5":6,"gap":3.0,"nhalf":59},{"key":"trophy_elbow","sd":40.5,"n3":700,"n5":252,"gap":-13.7,"nhalf":135}]</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var S = JSON.parse(document.getElementById("sim").textContent);
+  var NEED = JSON.parse(document.getElementById("need").textContent);
+  var SVG = "http://www.w3.org/2000/svg";
+  var FOCUS = D.metrics.filter(function (m) { return m.key === D.key; })[0];
+  var ME = D.me.label, PT = D.partner.label;
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(SVG, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fmt(v, d) { return Number(v).toFixed(d == null ? 1 : d); }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function widthOf(node, fallback) {
+    var w = Math.round(node.getBoundingClientRect().width);
+    return w > 40 ? w : fallback;
+  }
+
+  /* ---------- tooltip ---------- */
+  var tip = document.getElementById("tip");
+  function showTip(e, html) {
+    tip.innerHTML = html;
+    tip.style.opacity = "1";
+    var r = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(e.clientX + 14, window.innerWidth - r.width - 8)) + "px";
+    tip.style.top = Math.max(8, e.clientY - r.height - 12) + "px";
+  }
+  function hideTip() { tip.style.opacity = "0"; }
+  function hoverable(node, html) {
+    node.addEventListener("mousemove", function (e) { showTip(e, html); });
+    node.addEventListener("mouseleave", hideTip);
+  }
+
+  /* ---------- header chips ---------- */
+  document.getElementById("chip-n").textContent =
+    "남자 프로 " + D.n_serves.toLocaleString() + "서브 · " + D.n_players + "명";
+  document.getElementById("chip-az").textContent = "방위각 " + (D.azim % 180) + "° (서버 뒤/앞)";
+
+  /* ---------- 한눈에 — z 편차 막대 ----------
+     감점 방향을 지킨다. 유리한 쪽으로 벗어난 것은 문제가 아니므로 중립색으로 둔다. */
+  function drawTornado() {
+    var svg = document.getElementById("tor");
+    var W = Math.max(300, widthOf(svg, 620));
+    var padL = 132, padR = 40, padT = 26, padB = 26, rowH = 30;
+    var ms = D.metrics.slice().sort(function (a, b) {
+      var o = { crit: 0, warn: 1, ok: 2 };
+      return (o[a.band] - o[b.band]) || (Math.abs(b.z) - Math.abs(a.z));
+    });
+    var H = padT + ms.length * rowH + padB;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.style.height = H + "px";
+
+    var lim = 3;
+    function x(z) { return padL + (Math.max(-lim, Math.min(lim, z)) + lim) / (2 * lim) * (W - padL - padR); }
+
+    svg.appendChild(el("rect", { class: "zone", x: x(-1), y: padT - 8,
+      width: x(1) - x(-1), height: H - padT - padB + 12, rx: 2 }));
+    [-2, 2].forEach(function (v) {
+      svg.appendChild(el("line", { class: "zline", x1: x(v), x2: x(v), y1: padT - 8, y2: H - padB + 4 }));
+    });
+    svg.appendChild(el("line", { class: "mid", x1: x(0), x2: x(0), y1: padT - 8, y2: H - padB + 4 }));
+    svg.appendChild(el("text", { class: "cap", x: x(0), y: padT - 14, "text-anchor": "middle" }, "프로 평균"));
+    svg.appendChild(el("text", { class: "cap", x: x(1), y: H - 6, "text-anchor": "middle" }, "+1 SD"));
+    svg.appendChild(el("text", { class: "cap", x: x(-1), y: H - 6, "text-anchor": "middle" }, "−1 SD"));
+
+    ms.forEach(function (m, i) {
+      var y = padT + i * rowH + rowH / 2;
+      var g = el("g", {});
+      var x0 = x(0), x1 = x(m.z), lo = Math.min(x0, x1), w = Math.abs(x1 - x0);
+      g.appendChild(el("rect", { x: lo, y: y - 7, width: Math.max(1.5, w), height: 14, rx: 2,
+        fill: "var(--" + m.band + ")", opacity: m.band === "ok" ? .38 : .92 }));
+      g.appendChild(el("text", { class: "lab", x: padL - 12, y: y + 4, "text-anchor": "end" }, m.name));
+      g.appendChild(el("text", { class: "val", x: x1 + (m.z < 0 ? -7 : 7), y: y + 4,
+        "text-anchor": m.z < 0 ? "end" : "start",
+        fill: m.band === "ok" ? "var(--ink-3)" : "var(--" + m.band + ")" },
+        (m.z > 0 ? "+" : "−") + fmt(Math.abs(m.z), 1)));
+      g.appendChild(el("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent" }));
+      hoverable(g, "<b>" + m.name + "</b><br><span class='num'>" + ME + " " + fmt(m.user) + "° · 프로 " +
+        fmt(m.mean) + "±" + fmt(m.sd) + "°<br>" + fmt(m.pct) + "%ile · z " +
+        (m.z > 0 ? "+" : "") + fmt(m.z, 2) + "</span><br>" + m.desc);
+      svg.appendChild(g);
+    });
+  }
+
+  function buildTally() {
+    var c = { crit: 0, warn: 0, ok: 0 };
+    D.metrics.forEach(function (m) { c[m.band]++; });
+    var rows = [
+      ["crit", c.crit, "프로 범위 밖", "추가 확인"],
+      ["warn", c.warn, "경계", "영상 확인"],
+      ["ok", c.ok, "프로 범위 안", "현재 분류 기준"]
+    ];
+    var wrap = document.getElementById("tally");
+    wrap.innerHTML = "";
+    rows.forEach(function (r) {
+      var d = document.createElement("div");
+      d.className = r[0];
+      d.innerHTML = '<div class="cnt"></div><div class="t"></div><div></div><div class="w"></div>';
+      d.querySelector(".cnt").textContent = r[1];
+      d.querySelector(".t").textContent = r[2];
+      d.querySelector(".w").textContent = r[3];
+      wrap.appendChild(d);
+    });
+  }
+
+  /* ---------- 건드리지 말 것 ---------- */
+  function buildKeep() {
+    var wrap = document.getElementById("keep");
+    D.metrics.filter(function (m) { return m.band === "ok"; })
+      .sort(function (a, b) { return Math.abs(a.z) - Math.abs(b.z); })
+      .forEach(function (m) {
+        var d = document.createElement("div");
+        d.innerHTML = '<div class="n2"></div><div class="l"></div>';
+        d.querySelector(".n2").textContent = fmt(m.pct, 0) + "%ile";
+        d.querySelector(".l").textContent = m.name;
+        wrap.appendChild(d);
+      });
+  }
+
+  /* ---------- 다음에 할 것 ---------- */
+  function buildNeed() {
+    var tb = document.getElementById("needtb");
+    NEED.slice().sort(function (a, b) {
+      return (b.key === D.key ? 1 : 0) - (a.key === D.key ? 1 : 0) ||
+        (a.nhalf == null ? 1e9 : a.nhalf) - (b.nhalf == null ? 1e9 : b.nhalf);
+    }).forEach(function (r) {
+      var m = D.metrics.filter(function (x) { return x.key === r.key; })[0];
+      var tr = document.createElement("tr");
+      if (r.key === D.key) tr.className = "focus";
+      tr.innerHTML = '<td class="k"></td><td class="n"></td><td class="n"></td><td class="n"></td>';
+      var td = tr.querySelectorAll("td");
+      td[0].textContent = m.name;
+      td[1].textContent = fmt(r.sd) + "°";
+      td[2].textContent = r.n3 + "개";
+      if (r.nhalf == null) td[3].textContent = "—";
+      else if (r.nhalf > 100) td[3].innerHTML = "<small>" + r.nhalf.toLocaleString() + "개</small>";
+      else td[3].textContent = r.nhalf + "개";
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ---------- 근거 1 — 선수별 스트립 ---------- */
+  function drawPlayers() {
+    var svg = document.getElementById("players");
+    var P = D.players, uv = FOCUS.user;
+    var W = Math.max(520, widthOf(svg, 900));
+    var rowH = 9, padT = 34, padB = 34, padL = 132, padR = 24;
+    var H = padT + P.length * rowH + padB;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.style.height = H + "px";
+
+    var lo = Math.floor((Math.min(uv, Math.min.apply(null, P.map(function (p) { return p.p5; }))) - 6) / 10) * 10;
+    var hi = Math.ceil((Math.max(uv, Math.max.apply(null, P.map(function (p) { return p.p95; }))) + 6) / 10) * 10;
+    function x(v) { return padL + (v - lo) / (hi - lo) * (W - padL - padR); }
+
+    for (var g = lo + 10; g < hi; g += 10) {
+      svg.appendChild(el("line", { class: "grid", x1: x(g), x2: x(g), y1: padT - 12, y2: H - padB + 4 }));
+      svg.appendChild(el("text", { class: "tick", x: x(g), y: H - padB + 18, "text-anchor": "middle" }, g + "°"));
+    }
+
+    P.forEach(function (p, i) {
+      var y = padT + i * rowH + rowH / 2;
+      var gg = el("g", { class: "row" });
+      gg.appendChild(el("line", { class: "whisk", x1: x(p.p5), x2: x(p.p95), y1: y, y2: y }));
+      gg.appendChild(el("circle", { class: "dot", cx: x(p.mean), cy: y, r: 3.1 }));
+      gg.appendChild(el("rect", { x: padL - 4, y: y - rowH / 2, width: W - padL - padR + 8, height: rowH, fill: "transparent" }));
+      hoverable(gg, "<b>" + p.name + "</b><br><span class='num'>평균 " + fmt(p.mean) + "° ± " + fmt(p.sd) +
+        "<br>5~95% " + fmt(p.p5, 0) + "~" + fmt(p.p95, 0) + "° · 서브 " + p.n + "개" +
+        "<br>" + fmt(uv) + "° 미만 " + fmt(p.below) + "%</span>");
+      svg.appendChild(gg);
+    });
+
+    var pick = {};
+    pick[P[0].name] = 1;
+    pick[P[P.length - 1].name] = 1;
+    ["Novak Djokovic", "Jannik Sinner", "Carlos Alcaraz", "Daniil Medvedev", "Stefanos Tsitsipas",
+     "Andrey Rublev"].forEach(function (n) { pick[n] = 1; });
+    P.forEach(function (p, i) {
+      if (!pick[p.name]) return;
+      svg.appendChild(el("text", { class: "plabel", x: padL - 10, y: padT + i * rowH + rowH / 2 + 3.5,
+        "text-anchor": "end" }, p.name));
+    });
+
+    svg.appendChild(el("line", { class: "me", x1: x(uv), x2: x(uv), y1: padT - 14, y2: H - padB + 4 }));
+    svg.appendChild(el("text", { class: "tick", x: x(uv), y: padT - 20, "text-anchor": "middle",
+      fill: "var(--crit)", "font-weight": "600" }, ME + " " + fmt(uv) + "°"));
+    svg.appendChild(el("text", { class: "plabel", x: padL - 10, y: padT - 20, "text-anchor": "end" },
+      "선수 " + P.length + "명 (서브 20개 이상)"));
+  }
+
+  /* ---------- 근거 2 — 지표별 분포 ---------- */
+  var LBL = { ok: "프로 범위", warn: "경계", crit: "분포 밖" };
+
+  function drawDist(svg, m) {
+    var W = widthOf(svg, 560), H = 62, top = 18, base = 44;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    function x(v) { return (v - m.lo) / (m.hi - m.lo) * W; }
+    var mx = Math.max.apply(null, m.hist), bw = W / m.hist.length;
+
+    m.hist.forEach(function (c, i) {
+      var h = c === 0 ? 0 : Math.max(1.5, c / mx * (base - top));
+      var g = el("g", {});
+      g.appendChild(el("rect", { class: "bar", x: i * bw + 0.6, y: base - h,
+        width: Math.max(0.8, bw - 1.2), height: h, rx: 1 }));
+      g.appendChild(el("rect", { x: i * bw, y: 0, width: bw, height: base, fill: "transparent" }));
+      var a = m.lo + (m.hi - m.lo) * i / m.hist.length, b = a + (m.hi - m.lo) / m.hist.length;
+      hoverable(g, "<span class='num'>" + fmt(a, 0) + "–" + fmt(b, 0) + m.unit + "</span><br>프로 <span class='num'>" +
+        c + "</span>서브");
+      svg.appendChild(g);
+    });
+
+    svg.appendChild(el("line", { class: "band", x1: x(m.p5), x2: x(m.p95), y1: base + 5, y2: base + 5 }));
+    svg.appendChild(el("line", { class: "mean", x1: x(m.mean), x2: x(m.mean), y1: top - 8, y2: base }));
+
+    var pg = el("g", {});
+    pg.appendChild(el("circle", { cx: Math.max(6, Math.min(W - 6, x(m.prev))), cy: base + 5, r: 4,
+      fill: "none", stroke: "var(--ink-3)", "stroke-width": 1.5 }));
+    hoverable(pg, "<b>" + PT + "</b><br><span class='num'>" + fmt(m.prev) + m.unit + " · " +
+      fmt(m.pct_prev) + "%ile</span>");
+    svg.appendChild(pg);
+
+    var ux = Math.max(1, Math.min(W - 1, x(m.user)));
+    svg.appendChild(el("line", { x1: ux, x2: ux, y1: top - 12, y2: base + 10,
+      stroke: "var(--" + m.band + ")", "stroke-width": 2 }));
+    svg.appendChild(el("text", { class: "mk", x: ux, y: top - 16,
+      "text-anchor": ux > W - 46 ? "end" : (ux < 46 ? "start" : "middle"),
+      fill: "var(--" + m.band + ")" }, fmt(m.user) + m.unit));
+
+    svg.appendChild(el("text", { class: "axis", x: 0, y: H - 2 }, fmt(m.lo, m.dec) + m.unit));
+    svg.appendChild(el("text", { class: "axis", x: W, y: H - 2, "text-anchor": "end" }, fmt(m.hi, m.dec) + m.unit));
+    svg.appendChild(el("text", { class: "axis", x: x(m.p5), y: H - 2, "text-anchor": "middle" }, m.lab5 || "5%"));
+    svg.appendChild(el("text", { class: "axis", x: x(m.p95), y: H - 2, "text-anchor": "middle" }, m.lab95 || "95%"));
+  }
+
+  D.metrics.forEach(function (m) { m.unit = "°"; m.dec = 0; });
+
+  function buildMetrics() {
+    var wrap = document.getElementById("metrics");
+    var order = { crit: 0, warn: 1, ok: 2 };
+    var ms = D.metrics.slice().sort(function (a, b) {
+      return (order[a.band] - order[b.band]) || (Math.abs(b.z) - Math.abs(a.z));
+    });
+    ms.forEach(function (m) {
+      var row = document.createElement("div");
+      row.className = "mrow";
+      row.innerHTML =
+        '<div><div class="mname"></div><div class="mdesc"></div></div>' +
+        '<div class="chartcell"></div>' +
+        '<div class="mnum"><div class="u"></div>' +
+        '<div class="p">프로 <span class="num mean"></span></div>' +
+        '<div class="p"><span class="pill"></span></div></div>';
+      row.querySelector(".mname").textContent = m.name;
+      row.querySelector(".mdesc").textContent = m.desc;
+      row.querySelector(".u").textContent = fmt(m.user) + "°";
+      row.querySelector(".mean").textContent = fmt(m.mean) + "±" + fmt(m.sd);
+      var pill = row.querySelector(".pill");
+      pill.className = "pill " + m.band;
+      pill.textContent = LBL[m.band] + " " + fmt(m.pct) + "%";
+      var svg = el("svg", { class: "dist" });
+      row.querySelector(".chartcell").appendChild(svg);
+      m._svg = svg;
+      wrap.appendChild(row);
+    });
+  }
+
+  /* ---------- 근거 5 — 시간 ---------- */
+  var T = D.timing;
+  var TM = { lo: T.lo, hi: T.hi, hist: T.hist, p5: T.p10, p95: T.p90, mean: T.mean,
+             user: T.me, prev: T.partner, band: "ok", unit: "초", dec: 2,
+             pct: T.me_pct, pct_prev: T.me_pct, lab5: "10%", lab95: "90%" };
+  function buildTiming() {
+    var wrap = document.getElementById("timing");
+    var row = document.createElement("div");
+    row.className = "mrow";
+    row.innerHTML =
+      '<div><div class="mname">트로피 → 임팩트</div>' +
+      '<div class="mdesc">가장 깊게 앉은 순간부터 공을 때리는 순간까지</div></div>' +
+      '<div class="chartcell"></div>' +
+      '<div class="mnum"><div class="u">0.40초</div>' +
+      '<div class="p">프로 중앙값 <span class="num">0.40</span></div>' +
+      '<div class="p"><span class="pill ok">프로 범위 ' + fmt(T.me_pct) + '%</span></div></div>';
+    var svg = el("svg", { class: "dist" });
+    row.querySelector(".chartcell").appendChild(svg);
+    wrap.appendChild(row);
+    TM._svg = svg;
+    document.getElementById("timingnote").textContent =
+      "회색 막대가 프로 " + T.n.toLocaleString() + "서브의 분포(60fps 실시간), 세로선이 hoyoung, " +
+      "빈 동그라미가 연습 상대입니다(두 값이 0.40초로 같아 겹쳐 있습니다). " +
+      "양끝 눈금은 0.15초와 0.75초, 가로 막대는 프로 10~90% 구간(0.20~0.52초)입니다.";
+  }
+
+  /* ---------- 근거 3 — 자세 ---------- */
+  var phase = "impact";
+  var view = "side";
+
+  function drawPose(id, pts, bones, thick) {
+    var svg = document.getElementById(id);
+    clear(svg);
+    var W = 220, H = 260, pad = 20;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var s = Math.min((W - 2 * pad) / Math.max(0.6, x1 - x0), (H - 2 * pad) / Math.max(0.6, y1 - y0));
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    function X(v) { return W / 2 + (v - cx) * s; }
+    function Y(v) { return H / 2 - (v - cy) * s; }
+
+    svg.appendChild(el("line", { x1: 12, x2: W - 12, y1: Y(y0), y2: Y(y0),
+      stroke: "var(--line)", "stroke-width": 1, "stroke-dasharray": "3 4" }));
+
+    bones.forEach(function (b) {
+      var i = b[0], j = b[1];
+      var key = thick.indexOf(i) >= 0 && thick.indexOf(j) >= 0;
+      svg.appendChild(el("line", {
+        x1: X(pts[i][0]), y1: Y(pts[i][1]), x2: X(pts[j][0]), y2: Y(pts[j][1]),
+        stroke: key ? "var(--court)" : (b[2] === "L" ? "var(--dist-2)" : "var(--ink-2)"),
+        "stroke-width": key ? 4 : 2.4, "stroke-linecap": "round"
+      }));
+    });
+    pts.forEach(function (p) {
+      svg.appendChild(el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 2.5,
+        fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 1.2 }));
+    });
+  }
+
+  /* --- 두 규약(H36M / COCO)의 대응 관절. 겹쳐보기의 연결선은 이 짝을 잇는다. --- */
+  var PAIRS = [
+    [6, 14, "오른 어깨"], [8, 15, "오른 팔꿈치"], [10, 16, "오른 손목"],
+    [5, 11, "왼 어깨"], [7, 12, "왼 팔꿈치"], [9, 13, "왼 손목"],
+    [12, 1, "오른 고관절"], [14, 2, "오른 무릎"], [16, 3, "오른 발목"],
+    [11, 4, "왼 고관절"], [13, 5, "왼 무릎"], [15, 6, "왼 발목"]
+  ];
+  /* 머리는 뺐다 — 우리 쪽은 코(COCO 0), 프로 쪽은 정수리(H36M 10)라 서로 다른 지점이다. */
+
+  /* 운동사슬 — 오른 발목에서 오른 손목까지. 서브는 이 선이 곧게 펴지면서 때리는 동작이다. */
+  var CHAIN_PRO = [3, 2, 1, 14, 15, 16];
+  var CHAIN_ME = [16, 14, 12, 6, 8, 10];
+  var CHAIN_LBL = ["발목", "무릎", "고관절", "어깨", "팔꿈치", "손목"];
+
+  function mid(p, a, b) { return [(p[a][0] + p[b][0]) / 2, (p[a][1] + p[b][1]) / 2]; }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function len(v) { return Math.sqrt(v[0] * v[0] + v[1] * v[1]); }
+
+  /* 골반을 원점에, 몸통 길이를 1로. 두 규약을 같은 자 위에 올린다. */
+  function norm(pts, hip, sh) {
+    var t = Math.max(1e-6, len(sub(sh, hip)));
+    return pts.map(function (q) { return [(q[0] - hip[0]) / t, (q[1] - hip[1]) / t]; });
+  }
+  function normPro(p) { return norm(p, p[0], p[8]); }
+  function normMe(p) { return norm(p, mid(p, 11, 12), mid(p, 5, 6)); }
+
+  function poseData() {
+    return {
+      pro: normPro(D.poses[phase === "trophy" ? "pro_trophy" : "pro_impact"]),
+      me: normMe(D.poses[phase === "trophy" ? "user_trophy" : "user_impact"])
+    };
+  }
+  function chainPts(pts, idx) { return idx.map(function (i) { return pts[i]; }); }
+
+  function fitter(all, W, H, pad) {
+    var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var s = Math.min((W - 2 * pad) / Math.max(0.6, x1 - x0), (H - 2 * pad) / Math.max(0.6, y1 - y0));
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    return { s: s, y0: y0,
+      X: function (v) { return W / 2 + (v - cx) * s; },
+      Y: function (v) { return H / 2 - (v - cy) * s; } };
+  }
+
+  function drawOverlay() {
+    var svg = document.getElementById("overlay");
+    var W = Math.max(360, widthOf(svg, 760)), H = 360;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var P = poseData(), pro = P.pro, me = P.me;
+    var f = fitter(pro.concat(me), W, H, 40);
+
+    svg.appendChild(el("line", { x1: 14, x2: W - 14, y1: f.Y(f.y0), y2: f.Y(f.y0),
+      stroke: "var(--line)", "stroke-width": 1, "stroke-dasharray": "3 4" }));
+
+    D.poses.h36m_bones.forEach(function (b) {
+      svg.appendChild(el("line", { class: "probone", x1: f.X(pro[b[0]][0]), y1: f.Y(pro[b[0]][1]),
+        x2: f.X(pro[b[1]][0]), y2: f.Y(pro[b[1]][1]) }));
+    });
+
+    var devs = PAIRS.map(function (pr) {
+      return { name: pr[2], a: me[pr[0]], b: pro[pr[1]], d: len(sub(me[pr[0]], pro[pr[1]])) };
+    }).sort(function (x, y) { return y.d - x.d; });
+    var top = devs.slice(0, 3);
+
+    devs.forEach(function (v) {
+      var big = top.indexOf(v) >= 0 && v.d > 0.12;
+      var g = el("g", {});
+      g.appendChild(el("line", { class: "link" + (big ? " big" : ""), x1: f.X(v.a[0]), y1: f.Y(v.a[1]),
+        x2: f.X(v.b[0]), y2: f.Y(v.b[1]), "stroke-width": Math.min(3.2, 0.9 + v.d * 5) }));
+      g.appendChild(el("circle", { cx: f.X(v.b[0]), cy: f.Y(v.b[1]), r: 3,
+        fill: "var(--surface)", stroke: "var(--dist-2)", "stroke-width": 1.4 }));
+      hoverable(g, "<b>" + v.name + "</b><br><span class='num'>어긋난 거리 " +
+        fmt(v.d * 100, 0) + "% (몸통 길이 대비)</span>");
+      svg.appendChild(g);
+    });
+
+    var keyBones = phase === "impact" ? [[6, 8], [8, 10]] : [[6, 8], [8, 10]];
+    D.poses.coco_bones.forEach(function (b) {
+      var key = keyBones.some(function (k) { return k[0] === b[0] && k[1] === b[1]; });
+      svg.appendChild(el("line", { class: "mybone" + (key ? " key" : ""),
+        x1: f.X(me[b[0]][0]), y1: f.Y(me[b[0]][1]), x2: f.X(me[b[1]][0]), y2: f.Y(me[b[1]][1]) }));
+    });
+    PAIRS.forEach(function (pr) {
+      svg.appendChild(el("circle", { cx: f.X(me[pr[0]][0]), cy: f.Y(me[pr[0]][1]), r: 3.2,
+        fill: "var(--surface)", stroke: "var(--court)", "stroke-width": 1.6 }));
+    });
+
+    var wrap = document.getElementById("devs");
+    wrap.innerHTML = "";
+    top.forEach(function (v) {
+      var d = document.createElement("div");
+      d.className = "d";
+      d.innerHTML = "<span></span><b></b>";
+      d.querySelector("span").textContent = v.name;
+      d.querySelector("b").textContent = "몸통의 " + fmt(v.d * 100, 0) + "%";
+      wrap.appendChild(d);
+    });
+    document.getElementById("over-cap").textContent =
+      "점선 = 대응 관절을 이은 선, 길수록 많이 어긋난 것";
+  }
+
+  function drawChain() {
+    var svg = document.getElementById("overlay");
+    var W = Math.max(360, widthOf(svg, 760)), H = 360;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var P = poseData();
+    var cp = chainPts(P.pro, CHAIN_PRO), cm = chainPts(P.me, CHAIN_ME);
+    var gap = 1.15;
+    var L = cp.map(function (q) { return [q[0] - gap, q[1]]; });
+    var R = cm.map(function (q) { return [q[0] + gap, q[1]]; });
+    var f = fitter(L.concat(R), W, H, 44);
+
+    function bow(c) {
+      var a = c[0], b = c[c.length - 1], v = sub(b, a), n = Math.max(1e-6, len(v));
+      return c.map(function (q) {
+        var w = sub(q, a);
+        var t = (w[0] * v[0] + w[1] * v[1]) / (n * n);
+        var foot = [a[0] + v[0] * t, a[1] + v[1] * t];
+        return { p: q, foot: foot, d: len(sub(q, foot)) };
+      });
+    }
+
+    [[L, "var(--dist-2)", "프로 중앙값", 3.2], [R, "var(--court)", ME, 3.6]].forEach(function (side) {
+      var c = side[0], col = side[1], name = side[2], wdt = side[3];
+      var bw = bow(c);
+      var worst = bw.reduce(function (a, b) { return b.d > a.d ? b : a; });
+
+      svg.appendChild(el("line", { class: "ref", x1: f.X(c[0][0]), y1: f.Y(c[0][1]),
+        x2: f.X(c[c.length - 1][0]), y2: f.Y(c[c.length - 1][1]) }));
+      bw.forEach(function (v) {
+        if (v.d < 0.02) return;
+        svg.appendChild(el("line", { x1: f.X(v.p[0]), y1: f.Y(v.p[1]),
+          x2: f.X(v.foot[0]), y2: f.Y(v.foot[1]),
+          stroke: v === worst ? "var(--crit)" : "var(--ink-3)", "stroke-width": v === worst ? 1.8 : 1,
+          "stroke-dasharray": v === worst ? "none" : "2 3" }));
+      });
+      for (var i = 0; i < c.length - 1; i++) {
+        svg.appendChild(el("line", { x1: f.X(c[i][0]), y1: f.Y(c[i][1]),
+          x2: f.X(c[i + 1][0]), y2: f.Y(c[i + 1][1]),
+          stroke: col, "stroke-width": wdt, "stroke-linecap": "round" }));
+      }
+      c.forEach(function (q, i) {
+        var g = el("g", {});
+        g.appendChild(el("circle", { cx: f.X(q[0]), cy: f.Y(q[1]), r: 3.4,
+          fill: "var(--surface)", stroke: col, "stroke-width": 1.6 }));
+        hoverable(g, "<b>" + name + " · " + CHAIN_LBL[i] + "</b><br><span class='num'>직선에서 " +
+          fmt(bw[i].d * 100, 0) + "% 벗어남</span>");
+        svg.appendChild(g);
+      });
+      var mx = (c[0][0] + c[c.length - 1][0]) / 2;
+      svg.appendChild(el("text", { class: "gcap", x: f.X(mx), y: 20, "text-anchor": "middle" }, name));
+      svg.appendChild(el("text", { class: "glabel", x: f.X(mx), y: H - 10, "text-anchor": "middle",
+        fill: worst.d > 0.16 ? "var(--crit)" : "var(--ink-2)" },
+        "최대 " + fmt(worst.d * 100, 0) + "% @ " + CHAIN_LBL[bw.indexOf(worst)]));
+    });
+
+    document.getElementById("devs").innerHTML = "";
+    document.getElementById("over-cap").textContent =
+      "점선 = 발목과 손목을 곧게 이은 기준선, 세로선 = 각 관절이 그 선에서 벗어난 양";
+  }
+
+  var NOTES = {
+    side: "프로는 관절별 중앙값을 합친 자세입니다. 특정 선수의 실제 서브는 아닙니다.",
+    over: "골반 위치와 몸통 길이를 맞췄습니다. 관절 정의(H36M/COCO)가 달라 " +
+      "몸통 길이의 5% 이하 차이는 해석에 주의가 필요합니다.",
+    chain: "세로선은 발목–손목 기준선과 각 관절의 거리입니다. 좌우 간격은 화면 배치용입니다."
+  };
+
+  function renderPose() {
+    var over = view !== "side";
+    document.getElementById("overwrap").style.display = over ? "" : "none";
+    document.getElementById("poserow").style.display = over ? "none" : "";
+    if (view === "over") drawOverlay();
+    else if (view === "chain") drawChain();
+    else {
+      var t = phase === "trophy";
+      var coco = D.poses.coco_bones.map(function (b) {
+        var left = [5, 7, 9, 11, 13, 15].indexOf(b[0]) >= 0 && [5, 7, 9, 11, 13, 15].indexOf(b[1]) >= 0;
+        return [b[0], b[1], left ? "L" : "C"];
+      });
+      drawPose("pose-pro", D.poses[t ? "pro_trophy" : "pro_impact"], D.poses.h36m_bones, [8, 14, 15, 16]);
+      drawPose("pose-me", D.poses[t ? "user_trophy" : "user_impact"], coco, [6, 8, 10]);
+      drawPose("pose-pt", D.poses[t ? "partner_trophy" : "partner_impact"], coco, [6, 8, 10]);
+    }
+    var key = phase === "trophy" ? "trophy_knee" : D.key;
+    var m = D.metrics.filter(function (x) { return x.key === key; })[0];
+    document.getElementById("pose-frame").textContent =
+      (phase === "trophy" ? "트로피 f" + D.me.trophy : "임팩트 f" + D.me.impact) + " · " +
+      m.name + " " + fmt(m.user) + "° (" + fmt(m.pct) + "%ile)";
+    document.getElementById("pose-frame2").textContent =
+      (phase === "trophy" ? "트로피 f" + D.partner.trophy : "임팩트 f" + D.partner.impact) + " · " +
+      m.name + " " + fmt(m.prev) + "° (" + fmt(m.pct_prev) + "%ile)";
+    document.getElementById("posenote").textContent = NOTES[view];
+    document.getElementById("poselegend").style.display = view === "side" ? "" : "none";
+    document.getElementById("poselegend-note").textContent = phase === "impact"
+      ? "굵은 파란 선 = 「칠 때 팔 들림」과 「칠 때 팔꿈치 펴짐」을 재는 구간"
+      : "굵은 파란 선 = 「앉았을 때 팔꿈치」를 재는 구간";
+  }
+
+  /* ---------- 근거 4 — z 프로필 꺾은선 ---------- */
+  function drawPar() {
+    var svg = document.getElementById("par");
+    var W = Math.max(560, widthOf(svg, 900)), H = 330;
+    var padL = 42, padR = 16, padT = 22, padB = 86;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var K = S.keys;
+    var nk = S.players.slice().sort(function (a, b) { return a.d - b.d; })[0];
+    var zs = [S.me_z, S.partner_z].concat(S.players.map(function (p) { return p.z; }));
+    var flat = [].concat.apply([], zs);
+    var lo = Math.min(-2.6, Math.min.apply(null, flat)), hi = Math.max(2.6, Math.max.apply(null, flat));
+    function x(i) { return padL + i * (W - padL - padR) / (K.length - 1); }
+    function y(v) { return padT + (hi - v) / (hi - lo) * (H - padT - padB); }
+
+    K.forEach(function (k, i) {
+      svg.appendChild(el("line", { class: "axl", x1: x(i), x2: x(i), y1: padT - 6, y2: H - padB + 4 }));
+      var name = (D.metrics.filter(function (m) { return m.key === k; })[0] || {}).name || k;
+      svg.appendChild(el("text", { class: "cap", x: x(i), y: H - padB + 18, "text-anchor": "end",
+        transform: "rotate(-38 " + x(i) + " " + (H - padB + 18) + ")" }, name));
+    });
+    svg.appendChild(el("line", { class: "zero", x1: padL, x2: W - padR, y1: y(0), y2: y(0) }));
+    [-2, -1, 1, 2].forEach(function (v) {
+      svg.appendChild(el("text", { class: "cap", x: padL - 8, y: y(v) + 3.5, "text-anchor": "end" },
+        "z " + (v > 0 ? "+" : "−") + Math.abs(v)));
+    });
+    svg.appendChild(el("text", { class: "cap", x: padL - 8, y: y(0) + 3.5, "text-anchor": "end" }, "평균"));
+
+    function path(z) { return z.map(function (v, i) { return (i ? "L" : "M") + x(i) + " " + y(v); }).join(" "); }
+    S.players.forEach(function (p) {
+      if (p === nk) return;
+      var g = el("g", {});
+      g.appendChild(el("path", { class: "pl", d: path(p.z) }));
+      hoverable(g, "<b>" + p.name + "</b><br><span class='num'>서브 " + p.n + "개 · 평균 " +
+        fmt(p.speed, 0) + "km/h<br>" + ME + "와의 거리 " + fmt(p.d, 2) + "</span>");
+      svg.appendChild(g);
+    });
+    var gn = el("g", {});
+    gn.appendChild(el("path", { class: "pl near", d: path(nk.z) }));
+    hoverable(gn, "<b>" + nk.name + "</b> — 가장 가까운 선수<br><span class='num'>거리 " +
+      fmt(nk.d, 2) + " · 평균 " + fmt(nk.speed, 0) + "km/h</span>");
+    svg.appendChild(gn);
+
+    var gp = el("g", {});
+    gp.appendChild(el("path", { class: "pl pt", d: path(S.partner_z) }));
+    hoverable(gp, "<b>" + PT + "</b><br><span class='num'>동일 영상의 서브 측정값</span>");
+    svg.appendChild(gp);
+
+    var gm = el("g", {});
+    gm.appendChild(el("path", { class: "pl me", d: path(S.me_z) }));
+    S.me_z.forEach(function (v, i) {
+      gm.appendChild(el("circle", { cx: x(i), cy: y(v), r: 3, fill: "var(--crit)" }));
+    });
+    hoverable(gm, "<b>" + ME + "</b><br><span class='num'>프로 평균 대비 z값</span>");
+    svg.appendChild(gm);
+
+    svg.appendChild(el("text", { class: "cap", x: W - padR, y: padT - 8, "text-anchor": "end",
+      fill: "var(--crit)", "font-weight": "600" }, ME));
+    svg.appendChild(el("text", { class: "cap", x: W - padR - 62, y: padT - 8, "text-anchor": "end",
+      fill: "var(--court-2)", "font-weight": "600" }, nk.name));
+  }
+
+  function buildSim() {
+    var tb = document.getElementById("simtb");
+    var rows = S.players.slice(0, 5).concat([S.players[S.players.length - 1]]);
+    rows.forEach(function (p, i) {
+      var last = i === rows.length - 1;
+      var tr = document.createElement("tr");
+      if (i === 0) tr.className = "hit";
+      tr.innerHTML = '<td class="name"></td><td class="n"></td><td class="n"></td>' +
+        '<td class="n"></td><td class="n"></td><td class="n"></td>';
+      var td = tr.querySelectorAll("td");
+      td[0].textContent = (last ? "가장 먼 선수 — " : (i + 1) + ". ") + p.name;
+      td[1].textContent = fmt(p.d, 2);
+      td[2].textContent = fmt(p.dnk, 2);
+      td[3].textContent = fmt(p.d2, 2);
+      td[4].textContent = fmt(p.speed, 0) + " km/h";
+      td[5].textContent = p.n;
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ---------- 두 사람 비교 ---------- */
+  function drawSlope(svg, m) {
+    var W = widthOf(svg, 440), H = 34, y = 17;
+    clear(svg);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var lo = Math.min(m.p5, m.user, m.prev) - 6, hi = Math.max(m.p95, m.user, m.prev) + 6;
+    function x(v) { return 8 + (v - lo) / (hi - lo) * (W - 16); }
+    svg.appendChild(el("line", { class: "track", x1: x(m.p5), x2: x(m.p95), y1: y, y2: y }));
+    svg.appendChild(el("line", { class: "move", x1: x(m.prev), x2: x(m.user), y1: y, y2: y }));
+    svg.appendChild(el("circle", { class: "from", cx: x(m.prev), cy: y, r: 4.5 }));
+    svg.appendChild(el("circle", { class: "to", cx: x(m.user), cy: y, r: 4.5 }));
+  }
+
+  function buildDeltas() {
+    var wrap = document.getElementById("deltas");
+    D.metrics.forEach(function (m) {
+      var dv = m.user - m.prev;
+      var row = document.createElement("div");
+      row.className = "drow";
+      row.innerHTML =
+        '<div><div class="mname"></div><div class="mdesc"></div></div>' +
+        '<div class="chartcell"></div>' +
+        '<div class="dnum"><b></b><br><span class="num pcts"></span> <span class="dd"></span></div>';
+      row.querySelector(".mname").textContent = m.name;
+      row.querySelector(".mdesc").textContent = "프로 " + fmt(m.mean) + "±" + fmt(m.sd) + "°";
+      row.querySelector("b").textContent = "상대 " + fmt(m.prev) + "° → " + ME + " " + fmt(m.user) + "°";
+      row.querySelector(".pcts").textContent = fmt(m.pct_prev) + "% → " + fmt(m.pct) + "%ile";
+      row.querySelector(".dd").textContent =
+        Math.abs(dv) < 0.05 ? "· 같음" : "· " + (dv > 0 ? "+" : "") + fmt(dv) + "°";
+      var svg = el("svg", { class: "slope" });
+      row.querySelector(".chartcell").appendChild(svg);
+      hoverable(svg, "<b>" + m.name + "</b><br><span class='num'>" + PT + " " + fmt(m.prev) + "° (" +
+        fmt(m.pct_prev) + "%ile)<br>" + ME + " " + fmt(m.user) + "° (" + fmt(m.pct) + "%ile)<br>프로 5~95%: " +
+        fmt(m.p5, 0) + "~" + fmt(m.p95, 0) + "°</span>");
+      m._slope = svg;
+      wrap.appendChild(row);
+    });
+  }
+
+  /* ---------- 클럽 통계 ---------- */
+  var LEAGUE = [
+    {name:"박서윤",matches:14,wins:11,error:17.2,fh:18.9,ret:88.2,net:73.5},
+    {name:"최유진",matches:13,wins:9,error:18.4,fh:20.1,ret:84.1,net:79.4},
+    {name:"정현우",matches:10,wins:7,error:14.8,fh:16.2,ret:86.5,net:71.0},
+    {name:"김민준",matches:12,wins:8,error:19.5,fh:21.7,ret:82.4,net:67.8},
+    {name:"이호영 (나)",matches:8,wins:5,error:22.1,fh:27.6,ret:81.3,net:68.2,me:true},
+    {name:"한지민",matches:11,wins:7,error:20.3,fh:23.4,ret:79.8,net:72.1},
+    {name:"윤태호",matches:9,wins:5,error:24.8,fh:29.2,ret:76.4,net:61.9},
+    {name:"강예린",matches:10,wins:6,error:18.9,fh:19.8,ret:85.7,net:65.4},
+    {name:"오세진",matches:7,wins:4,error:25.1,fh:28.6,ret:78.1,net:58.7},
+    {name:"송하준",matches:12,wins:7,error:21.4,fh:24.3,ret:80.6,net:69.8},
+    {name:"임수아",matches:9,wins:5,error:19.7,fh:21.2,ret:83.9,net:66.1},
+    {name:"배준혁",matches:11,wins:6,error:23.6,fh:26.9,ret:75.8,net:64.2},
+    {name:"문채원",matches:8,wins:4,error:16.9,fh:18.1,ret:87.3,net:70.5},
+    {name:"조우진",matches:10,wins:5,error:26.7,fh:31.4,ret:73.2,net:55.6},
+    {name:"홍서아",matches:9,wins:4,error:20.8,fh:22.5,ret:82.7,net:63.3},
+    {name:"권민석",matches:8,wins:3,error:29.4,fh:34.8,ret:69.5,net:52.1},
+    {name:"남지후",matches:7,wins:3,error:27.2,fh:30.6,ret:72.8,net:57.4},
+    {name:"서예준",matches:8,wins:3,error:30.1,fh:35.2,ret:68.4,net:49.7}
+  ].map(function (p) { p.win = p.wins / p.matches * 100; return p; });
+  var leagueSort = { key: "win", dir: -1 };
+
+  function leaguePct(v) { return fmt(v, 1) + "%"; }
+  function renderLeague() {
+    var rows = LEAGUE.slice().sort(function (a, b) {
+      if (leagueSort.key === "name") return a.name.localeCompare(b.name, "ko") * leagueSort.dir;
+      return ((a[leagueSort.key] || 0) - (b[leagueSort.key] || 0)) * leagueSort.dir;
+    });
+    var body = document.getElementById("league-body");
+    body.innerHTML = "";
+    rows.forEach(function (p, i) {
+      var tr = document.createElement("tr");
+      if (p.me) tr.className = "me";
+      tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + p.name + "</td>" +
+        "<td>" + p.matches + "</td><td class='" + (p.win >= 65 ? "up" : "") + "'>" + leaguePct(p.win) + "</td>" +
+        "<td class='" + (p.error >= 27 ? "down" : "") + "'>" + leaguePct(p.error) + "</td>" +
+        "<td class='" + (p.fh >= 30 ? "down" : "") + "'>" + leaguePct(p.fh) + "</td>" +
+        "<td class='" + (p.ret >= 85 ? "up" : "") + "'>" + leaguePct(p.ret) + "</td>" +
+        "<td class='" + (p.net >= 70 ? "up" : "") + "'>" + leaguePct(p.net) + "</td>";
+      body.appendChild(tr);
+    });
+  }
+
+  document.querySelectorAll(".sort-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var key = b.dataset.stat;
+      if (key === "rank") key = "win";
+      if (leagueSort.key === key) leagueSort.dir *= -1;
+      else {
+        leagueSort.key = key;
+        leagueSort.dir = (key === "error" || key === "fh" || key === "name") ? 1 : -1;
+      }
+      document.querySelectorAll(".sort-btn").forEach(function (o) {
+        o.classList.toggle("active", o === b);
+        o.textContent = o.textContent.replace(/ [↑↓]$/, "");
+      });
+      b.textContent += leagueSort.dir > 0 ? " ↑" : " ↓";
+      renderLeague();
+    });
+  });
+
+  /* ---------- render / resize ---------- */
+  function renderAll() {
+    drawTornado();
+    drawPlayers();
+    D.metrics.forEach(function (m) {
+      if (m._svg) drawDist(m._svg, m);
+      if (m._slope) drawSlope(m._slope, m);
+    });
+    if (TM._svg) drawDist(TM._svg, TM);
+    renderPose();
+    drawPar();
+  }
+
+  buildMetrics();
+  buildTiming();
+  buildDeltas();
+  buildTally();
+  buildKeep();
+  buildNeed();
+  buildSim();
+  renderLeague();
+  renderAll();
+
+  var t = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(t);
+    t = setTimeout(renderAll, 120);
+  });
+
+  /* ---------- controls ---------- */
+  var phaseBtns = document.querySelectorAll(".phase");
+  phaseBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      phase = b.dataset.phase;
+      phaseBtns.forEach(function (o) { o.setAttribute("aria-selected", String(o === b)); });
+      renderPose();
+    });
+  });
+
+  var viewBtns = document.querySelectorAll(".view");
+  viewBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      view = b.dataset.view;
+      viewBtns.forEach(function (o) { o.setAttribute("aria-selected", String(o === b)); });
+      renderPose();
+    });
+  });
+
+  var analysisTabs = document.querySelectorAll(".analysis-tabs button");
+  analysisTabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      analysisTabs.forEach(function (o) { o.setAttribute("aria-selected", String(o === b)); });
+      document.querySelectorAll(".analysis-panel").forEach(function (p) {
+        p.classList.toggle("on", p.id === "analysis-" + b.dataset.analysis);
+      });
+      if (b.dataset.analysis === "serve") renderAll();
+    });
+  });
+
+  var tabs = document.querySelectorAll("nav.tabs button");
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tabs.forEach(function (o) { o.setAttribute("aria-selected", String(o === b)); });
+      document.querySelectorAll(".screen").forEach(function (s) {
+        s.classList.toggle("on", s.id === b.dataset.screen);
+      });
+      hideTip();
+      renderAll();
+      window.scrollTo(0, 0);
+    });
+  });
+})();
+</script>

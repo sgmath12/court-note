@@ -1,0 +1,211 @@
+/* 매치 센터 — 중계 그래픽 스타일 (진한 남색 + 파란 칸 + 공 노랑). 영상 속 점수판(render_singles.py clean)과 같은 색. */
+:root {
+  --bg: #070d1a; --panel: #0b1426; --panel2: #111d35; --line: #1f2c47; --line2: #2a3a5c;
+  --txt: #f3f6fb; --txt2: #b6c0d3; --muted: #7d8aa3;
+  --blue: #2434ec; --ball: #e6ff3d; --win: #2ec866; --err: #f0484a;
+  --LOGO: #ffb454; --PLAIN: #46c8ee;
+  --num: "Barlow Semi Condensed", "Noto Sans KR", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.55 "Noto Sans KR", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; }
+.loading { color: var(--muted); padding: 40px 0; }
+
+.top { display: flex; justify-content: space-between; align-items: center; height: 64px; border-bottom: 1px solid var(--line); }
+.brand { font: 700 15px/1 var(--num); letter-spacing: .14em; display: flex; align-items: center; gap: 10px; }
+.brand i { width: 5px; height: 20px; background: var(--ball); }
+.top a { color: var(--txt2); text-decoration: none; font-size: 14px; }
+.top a:hover { color: var(--txt); }
+
+/* ---------- 머리: 점수판 + 영상 ---------- */
+.hero { display: grid; grid-template-columns: 380px 1fr; gap: 28px; padding: 32px 0 8px; align-items: start; }
+.eyebrow { font: 600 13px/1 var(--num); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+h1 { font-size: 28px; font-weight: 900; margin: 0 0 18px; letter-spacing: -.01em; }
+.bug { background: var(--panel); border: 1px solid var(--line); }
+.bug .tab { display: inline-flex; align-items: center; gap: 10px; background: var(--panel2); border-left: 5px solid var(--ball); padding: 7px 14px; font-weight: 700; font-size: 14px; }
+.bug .tab small { color: var(--muted); font-weight: 500; }
+.bug .row { display: grid; grid-template-columns: 22px 1fr 64px; align-items: center; height: 64px; padding-left: 14px; }
+.bug .row + .row { border-top: 1px solid var(--line); }
+.bug .row b { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.bug .row .g { height: 100%; display: grid; place-items: center; font: 700 34px/1 var(--num); background: var(--blue); }
+.bug .row.lose b, .bug .row.lose .g { color: var(--txt2); }
+.bug .row.lose .g { background: #1a2550; }
+i { font-style: normal; }
+.chip { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.chip.LOGO { background: var(--LOGO); } .chip.PLAIN { background: var(--PLAIN); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; border: 1px solid var(--line); }
+.facts div { padding: 12px 14px; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts b { display: block; font: 700 26px/1.1 var(--num); }
+.facts span { color: var(--muted); font-size: 12px; }
+.hero .note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+
+.player { background: #000; border: 1px solid var(--line); }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.vbar { display: flex; align-items: center; gap: 4px; padding: 8px; background: var(--panel); border-top: 1px solid var(--line); flex-wrap: wrap; }
+.vbar button { background: none; border: 0; padding: 7px 12px; cursor: pointer; color: var(--txt2); font-size: 13px; font-weight: 500; }
+.vbar button[aria-pressed="true"] { background: var(--panel2); color: var(--txt); box-shadow: inset 0 -2px 0 var(--ball); }
+.vbar .now { margin-left: auto; color: var(--txt2); font-size: 13px; padding-right: 6px; }
+.vbar .now b { color: var(--txt); font-weight: 700; }
+
+/* ---------- 섹션 ---------- */
+section { margin-top: 48px; }
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 18px; }
+.sh h2 { margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.sh h2::before { content: ""; width: 4px; height: 18px; background: var(--ball); }
+.sh p { margin: 0; color: var(--muted); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.toggle { display: inline-flex; border: 1px solid var(--line2); }
+.toggle button { background: none; border: 0; padding: 6px 12px; font-size: 13px; color: var(--txt2); cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--blue); color: var(--txt); }
+
+/* 매치 스탯: 왼쪽 값 | 가운데 이름 | 오른쪽 값, 아래 마주 보는 막대 */
+.stats-head { display: grid; grid-template-columns: 1fr auto 1fr; padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.stats-head span:last-child { text-align: right; }
+.stats-head span { display: flex; align-items: center; gap: 8px; }
+.stats-head span:last-child { justify-content: flex-end; }
+.stat { padding: 12px 20px; }
+.stat + .stat { border-top: 1px solid var(--line); }
+.stat .l { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 12px; }
+.stat .v { font: 700 24px/1 var(--num); }
+.stat .v small { font: 500 14px var(--num); color: var(--muted); margin-left: 6px; }
+.stat .v:last-child { text-align: right; }
+.stat .v.lead { color: var(--ball); }
+.stat .k { color: var(--txt2); font-size: 14px; text-align: center; }
+.stat .k small { display: block; color: var(--muted); font-size: 12px; }
+.bars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 9px; }
+.bars i { height: 4px; background: var(--line); display: block; position: relative; }
+.bars i b { position: absolute; top: 0; bottom: 0; transition: width .35s ease; }
+.bars i:first-child b { right: 0; background: var(--LOGO); }
+.bars i:last-child b { left: 0; background: var(--PLAIN); }
+.foot { color: var(--muted); font-size: 13px; padding: 12px 20px; border-top: 1px solid var(--line); margin: 0; }
+
+/* 선수 리뷰 */
+.review { display: flex; flex-direction: column; }
+.review header { display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.review .who { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 900; }
+.review header p { margin: 6px 0 0; color: var(--txt2); font-size: 14px; }
+.ntrp { text-align: right; flex: none; }
+.ntrp b { display: block; font: 700 34px/1.05 var(--num); color: var(--ball); }
+.ntrp small { display: block; color: var(--muted); font-size: 12px; }
+.review figure { margin: 0; padding: 14px 20px 6px; }
+.review figure .toggle { margin-bottom: 10px; }
+.review figure img { display: block; width: 100%; height: auto; background: #000; }
+.review figcaption { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.review .lists { padding: 6px 20px 18px; display: grid; gap: 4px; }
+.review h3 { font-size: 13px; letter-spacing: .04em; margin: 12px 0 8px; display: flex; align-items: center; gap: 8px; }
+.review .good h3::before, .review .work h3::before { content: ""; width: 8px; height: 8px; }
+.review .good h3::before { background: var(--win); } .review .work h3::before { background: var(--LOGO); }
+.review ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.review li { background: var(--panel2); padding: 11px 14px; }
+.review li b { font-size: 15px; }
+.review li p { margin: 4px 0 0; color: var(--txt2); font-size: 14px; }
+.ts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tchip { background: none; border: 1px solid var(--line2); padding: 3px 9px; font: 600 13px var(--num); color: var(--txt); cursor: pointer; }
+.tchip::before { content: "▶ "; font-size: 9px; color: var(--ball); vertical-align: 1px; }
+.tchip:hover { border-color: var(--ball); }
+.summary, .limits { margin-top: 20px; padding: 16px 20px; }
+.summary { border-left: 5px solid var(--ball); }
+.summary h3, .limits h3 { margin: 0 0 6px; font-size: 15px; }
+.summary p { margin: 0; font-size: 16px; line-height: 1.7; }
+.limits .basis { margin: 0 0 8px; color: var(--txt2); font-size: 14px; }
+.limits ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+
+/* 포인트 흐름 */
+.flow { padding: 18px 18px 10px; overflow-x: auto; }
+@media (max-width: 700px) { .flow svg { min-width: 680px; } }
+.flow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.flow text { fill: var(--muted); font: 600 12px var(--num); }
+.flow .axis { stroke: var(--line2); }
+.flow .gsep { stroke: var(--line); stroke-dasharray: 2 4; }
+.flow .pt { cursor: pointer; }
+.flow .pt rect.bar { transition: opacity .15s; }
+.flow .pt.inf rect.bar { fill-opacity: .35; stroke-width: 1.2; stroke-dasharray: 3 2; }
+.flow .pt:hover rect.bar, .flow .pt:focus rect.bar { fill-opacity: 1; }
+.flow .pt.on rect.hit { fill: rgba(230, 255, 61, .12); }
+.flow .pt rect.hit { fill: transparent; }
+.flow .pt:focus { outline: none; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; color: var(--txt2); font-size: 13px; padding: 0 18px 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend .sw { width: 12px; height: 12px; display: inline-block; }
+.legend .sw.inf { border: 1.2px dashed var(--txt2); }
+
+/* 랠리 길이 */
+.buckets { padding: 18px 20px; display: grid; gap: 14px; }
+.bucket .l { display: flex; justify-content: space-between; font-size: 14px; color: var(--txt2); margin-bottom: 6px; }
+.bucket .l b { color: var(--txt); font-weight: 700; }
+.stack { display: flex; height: 30px; background: var(--panel2); }
+.stack i { display: grid; place-items: center; font: 700 15px var(--num); color: #0b1426; transition: flex-grow .35s; min-width: 0; overflow: hidden; }
+.stack i.LOGO { background: var(--LOGO); } .stack i.PLAIN { background: var(--PLAIN); }
+.insight { margin: 0; padding: 14px 20px; border-top: 1px solid var(--line); color: var(--txt2); font-size: 14px; }
+.insight b { color: var(--ball); font-weight: 700; }
+
+/* 포인트를 얻은 방법 */
+.how { padding: 18px 20px; display: grid; gap: 18px; }
+.how .who { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; }
+.how .who small { color: var(--muted); font-weight: 500; margin-left: auto; font: 600 14px var(--num); }
+.how .seg { display: flex; height: 34px; gap: 2px; }
+.how .seg i { display: flex; align-items: center; padding: 0 10px; font-size: 13px; font-weight: 700; color: #0b1426; white-space: nowrap; overflow: hidden; }
+.how .seg i.w { background: var(--win); } .how .seg i.e { background: #5b6b8c; color: var(--txt); }
+
+/* 코트 */
+.courts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.courts > div { padding: 16px 18px; }
+.courts > div + div { border-left: 1px solid var(--line); }
+.courts h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.courts h3 small { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 12px; }
+.courts svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.courts .surf { fill: #12284a; } .courts .run { fill: #0d1c36; }
+.courts .ln { stroke: rgba(240, 245, 255, .75); stroke-width: 1.4; }
+.courts .net { stroke: #fff; stroke-width: 3; }
+.courts text { fill: var(--muted); font: 500 12px "Noto Sans KR"; }
+.courts circle { cursor: pointer; }
+.courts circle.all { fill-opacity: .55; }
+.courts circle.w { fill: var(--win); stroke: #0b1426; stroke-width: 1.5; }
+.courts circle.e { fill: var(--err); stroke: #0b1426; stroke-width: 1.5; }
+.courts circle.inf { fill-opacity: .45; stroke: var(--txt2); stroke-dasharray: 2 2; }
+
+/* 포인트 기록 */
+.games { display: grid; }
+.game { display: grid; grid-template-columns: 150px 1fr 120px; align-items: center; gap: 14px; padding: 12px 18px; }
+.game + .game { border-top: 1px solid var(--line); }
+.game .gl { font-size: 14px; }
+.game .gl b { font: 700 18px var(--num); margin-right: 8px; }
+.game .gl small { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.game .pts { display: flex; flex-wrap: wrap; gap: 6px; }
+.game .res { text-align: right; font-size: 13px; color: var(--txt2); }
+.game .res b { font: 700 20px var(--num); color: var(--txt); margin-left: 6px; }
+.pchip { border: 1px solid transparent; background: var(--panel2); padding: 5px 9px 5px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font: 600 14px var(--num); color: var(--txt); }
+.pchip:hover { border-color: var(--line2); }
+.pchip.on { border-color: var(--ball); }
+.pchip.inf { border-style: dashed; border-color: var(--line2); color: var(--txt2); }
+.pchip .chip { width: 8px; height: 8px; }
+.pchip em { font-style: normal; color: var(--muted); font-weight: 500; font-size: 12px; }
+
+.set2 { padding: 14px 18px; color: var(--txt2); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.set2 .pchip em { color: var(--muted); }
+
+.tip { position: fixed; z-index: 10; pointer-events: none; background: var(--panel2); border: 1px solid var(--line2); padding: 9px 12px; max-width: 300px; font-size: 13px; color: var(--txt2); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+.tip b { display: block; color: var(--txt); font-size: 14px; margin-bottom: 2px; }
+.tip[hidden] { display: none; }
+
+.caveat { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 13px; }
+.caveat p { margin: 0 0 6px; }
+
+@media (max-width: 900px) {
+  .hero, .two { grid-template-columns: 1fr; }
+  .courts { grid-template-columns: 1fr; }
+  .courts > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .game { grid-template-columns: 1fr; gap: 8px; }
+  .game .res { text-align: left; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px 48px; }
+  h1 { font-size: 23px; }
+  .stat, .stats-head { padding-left: 14px; padding-right: 14px; }
+  .stat .v { font-size: 21px; }
+  .vbar .now { margin-left: 0; width: 100%; padding: 4px 6px 0; }
+}
