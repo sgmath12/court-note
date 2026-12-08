@@ -1,0 +1,1567 @@
+{
+ "about": "서브 착지·발·리듬 — pipelines/serve3d/serve_extra.py",
+ "ref": {
+  "bath": {
+   "n_players": 15,
+   "n_serves": 88,
+   "dist": {
+    "width_trophy": {
+     "p10": 12.172,
+     "p50": 19.796,
+     "p90": 28.573,
+     "n_players": 15
+    },
+    "land_time": {
+     "p10": 0.133,
+     "p50": 0.158,
+     "p90": 0.188,
+     "n_players": 15
+    },
+    "land_fwd": {
+     "p10": 1.124,
+     "p50": 13.354,
+     "p90": 23.219,
+     "n_players": 15
+    },
+    "land_side": {
+     "p10": -2.073,
+     "p50": 5.001,
+     "p90": 16.847,
+     "n_players": 15
+    },
+    "left_first": {
+     "p10": 0.76,
+     "p50": 1.0,
+     "p90": 1.0,
+     "n_players": 15
+    }
+   }
+  },
+  "tennis_mocap": {
+   "n_players": 15,
+   "n_serves": 69,
+   "dist": {
+    "width_trophy": {
+     "p10": 9.8,
+     "p50": 18.856,
+     "p90": 27.346,
+     "n_players": 15
+    },
+    "land_time": {
+     "p10": 0.01,
+     "p50": 0.082,
+     "p90": 0.189,
+     "n_players": 15
+    },
+    "land_fwd": {
+     "p10": -1.818,
+     "p50": 0.967,
+     "p90": 22.108,
+     "n_players": 15
+    },
+    "land_side": {
+     "p10": -9.325,
+     "p50": 0.168,
+     "p90": 11.38,
+     "n_players": 15
+    },
+    "left_first": {
+     "p10": 0.925,
+     "p50": 1.0,
+     "p90": 1.0,
+     "n_players": 15
+    }
+   }
+  },
+  "uva": {
+   "n_players": 54,
+   "n_serves": 3149,
+   "dist": {
+    "tempo": {
+     "p10": 0.327,
+     "p50": 0.38,
+     "p90": 0.463,
+     "n_players": 54
+    }
+   }
+  }
+ },
+ "people": {
+  "me1030_1": {
+   "raw": {
+    "tempo": 0.366,
+    "width_trophy": 16.812,
+    "land_time": 0.267,
+    "land_fwd": 20.17,
+    "land_side": 2.247,
+    "left_first": 1.0,
+    "land_in": 0.357,
+    "land_frame": 29613,
+    "impact_frame": 29605,
+    "trophy_frame": 29594,
+    "land_xy": [
+     0.848,
+     0.357
+    ],
+    "front0_xy": [
+     0.811,
+     0.026
+    ],
+    "fps": 30.017,
+    "video": "data/game/singles_20261030/20261030_090544.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 20.2,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 2.2,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.37,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 16.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1030_2": {
+   "raw": {
+    "tempo": 0.5,
+    "width_trophy": 26.94,
+    "land_time": 0.267,
+    "land_fwd": 20.368,
+    "land_side": 0.176,
+    "left_first": 1.0,
+    "land_in": 0.394,
+    "land_frame": 31392,
+    "impact_frame": 31384,
+    "trophy_frame": 31369,
+    "land_xy": [
+     -1.32,
+     0.394
+    ],
+    "front0_xy": [
+     -1.322,
+     0.066
+    ],
+    "fps": 30.017,
+    "video": "data/game/singles_20261030/20261030_090544.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 20.4,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 0.2,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.5,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 26.9,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1030_3": {
+   "raw": {
+    "tempo": 0.466,
+    "width_trophy": 26.593,
+    "land_time": 0.267,
+    "land_fwd": 12.778,
+    "land_side": 10.615,
+    "left_first": 1.0,
+    "land_in": 0.341,
+    "land_frame": 32167,
+    "impact_frame": 32159,
+    "trophy_frame": 32145,
+    "land_xy": [
+     -0.375,
+     0.341
+    ],
+    "front0_xy": [
+     -0.546,
+     0.136
+    ],
+    "fps": 30.017,
+    "video": "data/game/singles_20261030/20261030_090544.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 12.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 10.6,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.47,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 26.6,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1030_4": {
+   "raw": {
+    "tempo": 0.3,
+    "width_trophy": 26.976,
+    "land_time": 0.366,
+    "land_fwd": 15.929,
+    "land_side": -0.917,
+    "left_first": 1.0,
+    "land_in": 0.433,
+    "land_frame": 32735,
+    "impact_frame": 32724,
+    "trophy_frame": 32715,
+    "land_xy": [
+     0.779,
+     0.433
+    ],
+    "front0_xy": [
+     0.794,
+     0.173
+    ],
+    "fps": 30.017,
+    "video": "data/game/singles_20261030/20261030_090544.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 15.9,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": -0.9,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.3,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "빠름"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 27.0,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "logo1030_1": {
+   "raw": {
+    "note": "발이 안 보이거나 착지를 못 찾음",
+    "tempo": null
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": null,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   }
+  },
+  "logo1030_2": {
+   "raw": {
+    "tempo": 0.5,
+    "width_trophy": 3.942,
+    "land_time": 0.2,
+    "land_fwd": -1.161,
+    "land_side": 9.528,
+    "left_first": 1.0,
+    "land_in": -0.043,
+    "land_frame": 24139,
+    "impact_frame": 24133,
+    "trophy_frame": 24118,
+    "land_xy": [
+     -1.53,
+     -0.043
+    ],
+    "front0_xy": [
+     -1.7,
+     -0.022
+    ],
+    "fps": 30.017,
+    "video": "data/game/singles_20261030/20261030_090544.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": -1.2,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "경계",
+    "word": "덜 들어감"
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 9.5,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.5,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 3.9,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "참고",
+    "word": "발을 모음"
+   }
+  },
+  "logo1030_3": {
+   "raw": {
+    "note": "발이 안 보이거나 착지를 못 찾음",
+    "tempo": 0.267
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.27,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "빠름"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   }
+  },
+  "logo1030_4": {
+   "raw": {
+    "tempo": 0.566,
+    "width_trophy": 16.832,
+    "land_time": 0.2,
+    "land_fwd": 7.905,
+    "land_side": 26.424,
+    "left_first": 0.0,
+    "land_in": 0.315,
+    "land_frame": 27877,
+    "impact_frame": 27871,
+    "trophy_frame": 27854,
+    "land_xy": [
+     -0.26,
+     0.315
+    ],
+    "front0_xy": [
+     -0.72,
+     0.177
+    ],
+    "fps": 30.017,
+    "video": "data/game/singles_20261030/20261030_090544.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 7.9,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 26.4,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "참고",
+    "word": "오른쪽으로"
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.57,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 16.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1124_1": {
+   "raw": {
+    "tempo": 0.633,
+    "width_trophy": 25.574,
+    "land_time": 0.267,
+    "land_fwd": 21.053,
+    "land_side": -2.435,
+    "left_first": 1.0,
+    "land_in": 0.379,
+    "land_frame": 3242,
+    "impact_frame": 3234,
+    "trophy_frame": 3215,
+    "land_xy": [
+     1.186,
+     0.379
+    ],
+    "front0_xy": [
+     1.226,
+     0.032
+    ],
+    "fps": 30.007,
+    "video": null
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 21.1,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": -2.4,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.63,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 25.6,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1124_2": {
+   "raw": {
+    "tempo": 0.467,
+    "width_trophy": 31.799,
+    "land_time": 0.267,
+    "land_fwd": 22.842,
+    "land_side": 0.003,
+    "left_first": 1.0,
+    "land_in": 0.527,
+    "land_frame": 3485,
+    "impact_frame": 3477,
+    "trophy_frame": 3463,
+    "land_xy": [
+     1.476,
+     0.527
+    ],
+    "front0_xy": [
+     1.476,
+     0.15
+    ],
+    "fps": 30.007,
+    "video": null
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 22.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 0.0,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.47,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 31.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "참고",
+    "word": "발을 벌림"
+   }
+  },
+  "me1124_3": {
+   "raw": {
+    "tempo": 0.467,
+    "width_trophy": 25.677,
+    "land_time": 0.233,
+    "land_fwd": 9.439,
+    "land_side": -0.201,
+    "left_first": 1.0,
+    "land_in": 0.251,
+    "land_frame": 3639,
+    "impact_frame": 3632,
+    "trophy_frame": 3618,
+    "land_xy": [
+     1.891,
+     0.251
+    ],
+    "front0_xy": [
+     1.894,
+     0.095
+    ],
+    "fps": 30.007,
+    "video": null
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 9.4,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": -0.2,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.47,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 25.7,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "me1124_4": {
+   "raw": {
+    "tempo": 0.3,
+    "width_trophy": 21.677,
+    "land_time": 0.233,
+    "land_fwd": 29.8,
+    "land_side": 3.789,
+    "left_first": 1.0,
+    "land_in": 0.618,
+    "land_frame": 3784,
+    "impact_frame": 3777,
+    "trophy_frame": 3768,
+    "land_xy": [
+     2.332,
+     0.618
+    ],
+    "front0_xy": [
+     2.268,
+     0.121
+    ],
+    "fps": 30.007,
+    "video": null
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 29.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "참고",
+    "word": "더 들어감"
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 3.8,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.3,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "빠름"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 21.7,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "hood": {
+   "raw": {
+    "tempo": 0.433,
+    "width_trophy": 15.966,
+    "land_time": 0.167,
+    "land_fwd": 63.468,
+    "land_side": 5.151,
+    "left_first": 1.0,
+    "land_in": 1.164,
+    "land_frame": 890,
+    "impact_frame": 885,
+    "trophy_frame": 872,
+    "land_xy": [
+     -2.192,
+     1.164
+    ],
+    "front0_xy": [
+     -2.278,
+     0.111
+    ],
+    "fps": 29.993,
+    "video": "data/serve/clips/20261129_162557.mp4"
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 63.5,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "참고",
+    "word": "더 들어감"
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 5.2,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.43,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 16.0,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   }
+  },
+  "dark": {
+   "raw": {
+    "note": "발이 안 보이거나 착지를 못 찾음",
+    "tempo": 0.533
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.53,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": null,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "못 잼",
+    "word": ""
+   }
+  },
+  "hero": {
+   "raw": {
+    "tempo": 0.467,
+    "width_trophy": 31.799,
+    "land_time": 0.267,
+    "land_fwd": 22.842,
+    "land_side": 0.003,
+    "left_first": 1.0,
+    "land_in": 0.527,
+    "land_frame": 3485,
+    "impact_frame": 3477,
+    "trophy_frame": 3463,
+    "land_xy": [
+     1.476,
+     0.527
+    ],
+    "front0_xy": [
+     1.476,
+     0.15
+    ],
+    "fps": 30.007,
+    "video": null
+   },
+   "x_land_fwd": {
+    "label": "착지 · 앞으로",
+    "unit": "키 %",
+    "mine": 22.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 1.124,
+      "p50": 13.354,
+      "p90": 23.219,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -1.818,
+      "p50": 0.967,
+      "p90": 22.108,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_land_side": {
+    "label": "착지 · 옆으로",
+    "unit": "키 %",
+    "mine": 0.0,
+    "by_dataset": {
+     "bath": {
+      "p10": -2.073,
+      "p50": 5.001,
+      "p90": 16.847,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": -9.325,
+      "p50": 0.168,
+      "p90": 11.38,
+      "n_players": 15
+     }
+    },
+    "verdict": "범위 안",
+    "word": ""
+   },
+   "x_tempo": {
+    "label": "트로피 → 칠 때",
+    "unit": "초",
+    "mine": 0.47,
+    "by_dataset": {
+     "uva": {
+      "p10": 0.327,
+      "p50": 0.38,
+      "p90": 0.463,
+      "n_players": 54
+     }
+    },
+    "verdict": "참고",
+    "word": "느림"
+   },
+   "x_width_trophy": {
+    "label": "트로피 때 발 간격",
+    "unit": "키 %",
+    "mine": 31.8,
+    "by_dataset": {
+     "bath": {
+      "p10": 12.172,
+      "p50": 19.796,
+      "p90": 28.573,
+      "n_players": 15
+     },
+     "tennis_mocap": {
+      "p10": 9.8,
+      "p50": 18.856,
+      "p90": 27.346,
+      "n_players": 15
+     }
+    },
+    "verdict": "참고",
+    "word": "발을 벌림"
+   }
+  }
+ }
+}

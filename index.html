@@ -989,6 +989,8 @@ const SERVE_ITEMS = {
 // 어깨 높이는 각도가 아니라 '두 어깨 높이 차 ÷ 몸통 길이'. 사이트에는 높은 쪽 어깨 기준 % 로 보인다 (값이 작을수록 덜 올라감).
 let TURN = {};                                   // serve/serve_turn.json (pipelines/serve3d/serve_turn.py) — overlay 키 → 트로피 때 몸 돌림
 const turnReady = fetch('serve/serve_turn.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => (TURN = j.people)).catch(() => {});
+let EXTRA = {};                                  // serve/serve_extra.json (pipelines/serve3d/serve_extra.py) — overlay 키 → 착지·발 간격·리듬
+const extraReady = fetch('serve/serve_extra.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => (EXTRA = j.people)).catch(() => {});
 const tiltShow = (k, v) => k === 'impact_tilt' ? -v * 100 : v * 100;
 function serveFixes(A, E, M) {                                   // '후보'(범위 밖) 각도만 범위 안쪽으로
   // 고치지 않고 '?'로만 두는 두 경우 (사람마다 다르게 판단):
@@ -1024,6 +1026,21 @@ function serveFixes(A, E, M) {                                   // '후보'(범
     if (fx) specs.push({ kind: 'turn', at, hw: Math.max(1, Math.round((E.impact - at) * 0.6)), sign: -1, dSh, dHip,      // sign −1 = 위에서 볼 때 시계 방향 = 등이 네트 쪽으로 (오른손잡이)
       label: `몸 더 돌리기 · ${[dSh > 0 ? `어깨 +${Math.round(dSh)}°` : '', dHip > 0 ? `골반 +${Math.round(dHip)}°` : ''].filter(Boolean).join(' ')}` });
   }
+  // 착지·발 간격·리듬 (serve/serve_extra.json). 3D 로 고쳐 그리지 않는 항목 → 범위 밖이면 '?'로만. 착지 = 코트 m (카메라에 안 기댐)
+  const DSN = { bath: 'Bath ', tennis_mocap: 'MoCap ', uva: '' }, ev = E.impact + 1;
+  const xr = (r, d = 0) => Object.entries(r.by_dataset).map(([ds, q]) => `${DSN[ds] ?? ds + ' '}${q.p10.toFixed(d)}~${q.p90.toFixed(d)}${r.unit === '초' ? '초' : '%'}`).join(' · ');
+  const xv = r => r.verdict === '후보' || r.verdict === '경계', xw = r => r.word ? ` · ${r.word}` : '';
+  const xn = (r, src, d = 0) => r.verdict === '후보' ? `${src} 범위(${xr(r, d)}) 밖${xw(r)}` : r.verdict === '경계' ? `${src} 범위(${xr(r, d)}) 경계${xw(r)}` : r.verdict === '참고' ? `${src} 범위(${xr(r, d)}) 밖이지만 손해 아닌 쪽${xw(r)}` : `${src} 범위 ${xr(r, d)} · 범위 안`;
+  const LF = A && A.x_land_fwd, TP = A && A.x_tempo, WT = A && A.x_width_trophy, raw = A && A.raw;
+  if (LF && LF.mine != null) items.push({ title: '착지 · 앞으로', mine: LF.mine, unit: '%', fix: false, warn: xv(LF), at: ev, key: null,
+    mean: '트로피 때 앞발 자리에서 먼저 디딘 발까지 네트 쪽으로 간 거리 (키 대비) — 키의 10%면 170 cm 기준 약 17 cm',
+    note: (raw && raw.land_in != null ? `베이스라인 ${raw.land_in >= 0 ? '안쪽' : '바깥'} ${Math.abs(raw.land_in).toFixed(2)} m에 착지 · ` : '') + xn(LF, '숙련 선수(실험실)') });
+  else if (raw && raw.note) items.push({ title: '착지 · 앞으로', mine: NaN, unit: '', fix: false, warn: true, at: ev, key: null, note: '못 잼 — 공 친 뒤 곧바로 움직여 착지 순간을 확실히 못 잡음' });
+  if (TP && TP.mine != null) items.push({ title: '리듬 · 트로피 → 칠 때', mine: TP.mine, unit: '초', digits: 2, fix: false, warn: xv(TP), at: E.trophy, key: null,
+    mean: '무릎이 가장 굽은 순간부터 공을 칠 때까지 걸린 시간 (1초 30장이라 ±0.03초)', note: xn(TP, 'UVA 프로', 2) });
+  if (WT && WT.mine != null) items.push({ title: '트로피 때 발 간격', mine: WT.mine, unit: '%', fix: false, warn: false, at: E.trophy, key: null,
+    mean: '두 발 사이 거리 (키 대비). 뒷발을 앞발 쪽으로 끌어오는 서브(핀포인트)는 좁고, 그대로 두는 서브(플랫폼)는 넓어요 — 방식 차이라 고칠 점 아님',
+    note: `숙련 선수(실험실) ${xr(WT)}` });
   items.sort((a, b) => b.fix - a.fix || b.warn - a.warn || a.at - b.at); specs.sort((a, b) => a.at - b.at);
   return { items, specs };
 }
@@ -1099,7 +1116,7 @@ function fixList(el, items, onJump) {
   let c = 0, q = 0;
   items.forEach(it => { if (it.fix) it.q = q++; });
   el.innerHTML = items.map(it => { const g = it.svg || (it.key ? glyph(it.key, it.mine, it.lo, it.hi, 72, !!it.fix) : ''); return `<li class="${it.fix ? 'fx' : it.warn ? 'wn' : 'ok'}${g ? ' g' : ''}"><span class="n num">${it.fix ? '①②③④⑤⑥⑦⑧⑨⑩'[c++] || c : it.warn ? '?' : '✓'}</span>${g ? `<span class="gl">${g}</span>` : ''}<div><b>${esc(it.title)}</b>
-    <span class="num">${it.digits ? it.mine.toFixed(it.digits) : Math.round(it.mine)}${it.unit || '°'}${it.fix ? ` → ${Math.round(it.target)}${it.unit || '°'}` : ''}</span>${it.dir ? `<em class="dir">${esc(it.dir)}</em>` : ''}${it.mean || (it.key && MEAN[GLYPH[it.key]]) ? `<small class="mean">${esc(it.mean || MEAN[GLYPH[it.key]])}</small>` : ''}<small>${esc(it.note)}</small></div>${it.fix ? `<button type="button" data-q="${it.q}">고친 모습 보기</button>` : ''}</li>`; }).join('');
+    <span class="num">${!isFinite(it.mine) ? '—' : (it.digits ? it.mine.toFixed(it.digits) : Math.round(it.mine)) + (it.unit || '°')}${it.fix ? ` → ${Math.round(it.target)}${it.unit || '°'}` : ''}</span>${it.dir ? `<em class="dir">${esc(it.dir)}</em>` : ''}${it.mean || (it.key && MEAN[GLYPH[it.key]]) ? `<small class="mean">${esc(it.mean || MEAN[GLYPH[it.key]])}</small>` : ''}<small>${esc(it.note)}</small></div>${it.fix ? `<button type="button" data-q="${it.q}">고친 모습 보기</button>` : ''}</li>`; }).join('');
   el.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => onJump(+b.dataset.q)));
 }
 
@@ -1150,10 +1167,10 @@ fetch('serve/hero_serve.json').then(r => { if (!r.ok) throw 0; return r.json(); 
       onFrame: draw2d, onView: (y, p) => { if (FX) FX.stage.setView(y, p); } });
     FX = makeFix('oFixCv', 'oFix', () => stages.serve_o, { phases: phasesOf(E), origin: d.origin, tgt: [0.1, -0.1, 1.0], dist: 3.4, fps: 30 * d.step * 2.2, n: d.me.length });
     stages.serve_fix = FX.stage;
-    const setFix = () => { const { items, specs } = serveFixes({ ...cur.angles, ...(TURN[cur.tkey] || {}) }, cur.events, i => unpack(cur.me, Math.min(i, cur.me.length - 1), 15));
+    const setFix = () => { const { items, specs } = serveFixes({ ...cur.angles, ...(TURN[cur.tkey] || {}), ...(EXTRA[cur.tkey] || {}) }, cur.events, i => unpack(cur.me, Math.min(i, cur.me.length - 1), 15));
       FX.set(i => unpack(cur.me, Math.min(i, cur.me.length - 1), 15), cur.me.length, specs, { origin: cur.origin, phases: phasesOf(cur.events) });
       fixList($('oList'), items, q => FX.show(q)); };
-    setFix(); turnReady.then(setFix);          // 몸 돌림 값이 늦게 오면 한 번 더
+    setFix(); turnReady.then(setFix); extraReady.then(setFix);          // 몸 돌림·착지 값이 늦게 오면 한 번 더
     const label = () => { $('oMeL').textContent = cur.who; $('oProL').textContent = (KO[cur.pro.name] || cur.pro.name) + ' 겹치기'; $('oNote').textContent = cur.note; };
     const show = k => {
       cur = P[k];
