@@ -15,7 +15,7 @@
       "shoulder_finish": 63.2,
       "hip_finish": 0.2,
       "pelvis_forward": 5.4,
-      "lag": 102.4
+      "lag": 61.2
      },
      "dist": {
       "3dtennisds": {
@@ -191,7 +191,7 @@
       "shoulder_finish": -63.2,
       "hip_finish": -63.9,
       "pelvis_forward": 5.4,
-      "lag": 82.6
+      "lag": 52.2
      },
      "dist": {
       "3dtennisds": {
@@ -367,7 +367,7 @@
       "shoulder_finish": 35.9,
       "hip_finish": 15.4,
       "pelvis_forward": -2.7,
-      "lag": 43.2
+      "lag": 46.1
      },
      "dist": {
       "3dtennisds": {
@@ -902,7 +902,7 @@
       "shoulder_finish": 79.6,
       "hip_finish": 41.9,
       "pelvis_forward": 17.4,
-      "lag": 122.8
+      "lag": 57.9
      },
      "dist": {
       "3dtennisds": {
