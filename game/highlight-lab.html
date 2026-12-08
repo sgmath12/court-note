@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 원본: pipelines/highlight/auto_highlight.py · play_state.py (2026-12-08). 숫자를 바꾸면 이 페이지도 같이 고친다. -->
+<title>영상만 올리면 하이라이트가 나올까 — 코트 노트</title>
+<meta name="description" content="아마추어가 펜스에 휴대폰을 걸어 찍은 테니스 영상에서 랠리를 자동으로 잘라 내는 실험과, 관련 연구 정리.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 사이트 첫 화면(index.html)과 같은 말투·색: 코트 파랑 바닥, 흰 선, 공 노랑 = 강조. 한 단 읽을거리 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0d1b2e,#e8eef7);--soft:light-dark(#4a5a70,#9fb0c6);--line:light-dark(#d9e0ea,#22324a);
+  --court:#17407a;--ball:#d7f238;--blue:light-dark(#1f5aa6,#7fb0ff);--tint:light-dark(#f2f6fb,#111f33);--bar0:light-dark(#c3d1e4,#2b4262);--now:light-dark(#17407a,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+header.hero{background:var(--court);color:#fff;padding:22px 0 40px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:auto -10% 18px;height:2px;background:rgba(255,255,255,.55)}
+.back{color:#cfe0ff;text-decoration:none;font-size:14px}
+.eyebrow{color:var(--ball);font:600 13px/1 "IBM Plex Sans KR";letter-spacing:.02em;margin:22px 0 10px}
+h1{font:800 clamp(28px,5.4vw,44px)/1.2 "IBM Plex Sans KR";letter-spacing:-.03em;margin:0;text-wrap:balance}
+.lede{color:#dbe6f7;font-size:17px;max-width:60ch;margin:14px 0 0}
+main section{padding:44px 0;border-bottom:1px solid var(--line)}
+main section.tint{background:var(--tint)}
+h2{font:700 23px/1.35 "IBM Plex Sans KR";letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font:700 17px/1.4 "IBM Plex Sans KR";margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.note{color:var(--soft);font-size:14px}
+video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:16/9}
+.cap{font-size:14px;color:var(--soft);margin-top:8px}
+/* 큰 숫자 줄 */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 6px}
+.num{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.num b{display:block;font:800 clamp(30px,6vw,44px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.num b small{font-size:.45em;font-weight:500;color:var(--soft);margin-left:2px}
+.num span{display:block;font-size:14px;color:var(--soft);margin-top:8px;line-height:1.5}
+/* 단계 */
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+ol.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--court);color:#fff;display:grid;place-items:center;font:800 15px Archivo,sans-serif}
+ol.steps p{margin:0}
+/* 비교 막대 (그림만, 숫자는 옆 글자) */
+.cmp{display:grid;gap:14px;margin:6px 0 4px}
+.cmp .row{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:12px;align-items:center}
+.cmp .lab{font-size:14px}
+.cmp .bars{display:grid;gap:4px}
+.cmp .bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.cmp .bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--bar0)}
+.cmp .bar.now i{background:var(--now)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* 연구 카드 */
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paper{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.paper .who{font-size:13px;color:var(--soft)}
+.paper p{margin:0;font-size:15px}
+.paper .us{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.paper .us b{color:var(--ink)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-size:14px}
+ol.refs{font-size:13.5px;color:var(--soft);padding-left:1.3em;margin:10px 0 0;display:grid;gap:4px}
+ul.clean{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:68ch}
+.tip{border-left:4px solid var(--ball);padding:6px 0 6px 14px;background:transparent}
+footer{padding:28px 0 48px;color:var(--soft);font-size:13.5px}
+@media (max-width:640px){.nums{grid-template-columns:1fr}.papers{grid-template-columns:1fr}.cmp .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../index.html">← 코트 노트</a>
+  <p class="eyebrow">연구 노트 · 2026년 12월</p>
+  <h1>영상만 올리면 하이라이트가 나올까</h1>
+  <p class="lede">펜스에 휴대폰을 걸어 찍은 동호인 경기 영상에서, 사람 손을 거치지 않고 랠리만 잘라 내 보는 실험입니다. 사람이 하는 일은 영상마다 코트 선 몇 개 찍기뿐입니다.</p>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>자동으로 고른 랠리 5개</h2>
+  <video src="doubles-1129-auto.mp4" controls playsinline preload="metadata" poster="doubles-1129-poster.jpg"></video>
+  <p class="cap">2026-11-29 흙 코트 복식, 7분짜리 영상. 프로그램이 혼자 고르고 잘랐습니다. 클립 사이는 0.3초씩 화면이 서서히 바뀝니다.</p>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>얼마나 맞았나</h2>
+  <div class="nums">
+    <div class="num"><b id="n-match">4<small>/5</small></b><span>11/29 복식: 전에 사람이 직접 고른 랠리 5개 중 똑같이 고른 수</span></div>
+    <div class="num"><b id="n-real">13<small>/15</small></b><span>사람 기록이 있는 영상 3개에서 고른 클립 중 기록된 포인트와 맞은 수</span></div>
+    <div class="num"><b id="n-cut">5<small>%</small></b><span>랠리 끝이 1초 넘게 일찍 잘린 포인트 (기록 있는 86포인트)</span></div>
+  </div>
+  <p class="note">기록 있는 영상: 10/30 단식, 4/15 복식, 7/1 복식. 나머지 2개는 7/1 복식에서 먼 쪽이 서브한 게임이라 기록 자체가 없는 구간입니다. 10/30 단식은 고른 5개가 모두 끝까지 잘리지 않았고, 기록상 가장 긴 랠리 5개 중 4개를 골랐습니다.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>어떻게 고르나</h2>
+  <ol class="steps">
+    <li><div><h3>서브 찾기</h3><p>베이스라인 근처에서 팔을 머리 위로 뻗고, 발을 거의 안 움직이는 순간. 듀스·애드 쪽이 번갈아 바뀌는 테니스 규칙으로 포인트와 게임을 나눕니다.</p></div></li>
+    <li><div><h3>친 순간 찾기</h3><p>'탁' 하는 타구 소리가 나고, 그 0.3초 안에 우리 코트의 누군가가 손목을 빠르게 휘둘렀을 때만 셉니다. 옆 코트 소리는 이걸로 걸러집니다. 속도는 그 사람 키에 대한 비율로 재서 카메라 거리와 상관없습니다.</p></div></li>
+    <li><div><h3>먼 쪽은 확대해서</h3><p>먼 쪽 선수는 화면에서 손가락 한 마디만 합니다. 그 부분만 2~5배 키워서 관절을 다시 찾으면, 가까운 쪽↔먼 쪽으로 공이 오간 횟수를 셀 수 있습니다. 하이라이트 순서는 이 횟수로 정합니다.</p></div></li>
+    <li><div><h3>경기 중인지 쉬는 중인지</h3><p>0.25초마다 소리·휘두름·선수가 움직이는 속도·공이 네트를 넘는지를 모아 '경기 중일 확률'을 냅니다. 이 확률이 1초 넘게 떨어지거나 타구가 3초 넘게 끊기면, 둘 중 먼저 오는 쪽을 랠리 끝으로 봅니다.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>랠리 끝을 잡기가 가장 어려웠다</h2>
+  <p>처음에는 '타구가 4초 넘게 없으면 끝'으로 잘랐습니다. 그런데 포인트가 끝난 뒤에도 공을 줍고 넘겨주며 치는 동작이 타구로 잡혀서, 클립이 늘어지거나 거꾸로 상한(25초)에 걸려 긴 랠리 끝이 잘렸습니다. '경기 중일 확률'로 바꾼 뒤를 비교하면 이렇습니다.</p>
+  <div class="cmp" role="img" aria-label="랠리 끝 비교. 1초 넘게 일찍 잘림: 예전 0~6%, 지금 5%. 3초 넘게 늘어짐: 예전 33~44%, 지금 10%.">
+    <div class="row"><div class="lab">1초 넘게 일찍 잘림</div><div class="bars">
+      <div class="bar"><i style="width:calc(6% * 1.4)"></i>예전 0~6%</div>
+      <div class="bar now"><i style="width:calc(5% * 1.4)"></i>지금 5%</div></div></div>
+    <div class="row"><div class="lab">3초 넘게 늘어짐</div><div class="bars">
+      <div class="bar"><i style="width:calc(44% * 1.4)"></i>예전 33~44%</div>
+      <div class="bar now"><i style="width:calc(10% * 1.4)"></i>지금 10%</div></div></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--bar0)"></i>타구 빈틈 4초 규칙</span><span><i style="background:var(--now)"></i>경기 중/쉬는 중 판별</span></div>
+  <p class="note" style="margin-top:12px">공정하게 재려고 영상 3개 중 하나를 빼고 배운 판별기로 그 영상을 시험했습니다. 표본이 3개 영상, 86포인트라 숫자는 참고용입니다.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>연구에서 배운 것</h2>
+  <p>비슷한 문제를 다룬 논문을 찾아 읽었습니다. 대부분 중계 화면용이지만, 우리 쪽에 그대로 가져올 생각이 꽤 있었습니다.</p>
+  <div class="papers">
+    <div class="paper"><h3>'경기 중 / 쉬는 중' 두 상태로 나누기</h3><p class="who">Xie 외, 축구 영상 구조 분석, ICASSP 2002</p>
+      <p>경기 화면을 두 상태로 보고 상태가 바뀌는 지점을 찾는 방식. 이후 테니스 중계 분석(Kijak 외 2006, Delakis 외 2008)도 소리와 화면을 합쳐 같은 틀을 씁니다.</p>
+      <p class="us"><b>우리:</b> 4단계 판별기가 이 생각입니다. 랠리 하나를 통째로 점수 매기는 방식(세그먼트 모델)도 시험했는데 결과가 비슷했습니다.</p></div>
+    <div class="paper"><h3>소리로 찾고 화면으로 확인하기</h3><p class="who">Huang 외, APSIPA 2012</p>
+      <p>타구 소리 검출을 화면 단서로 거르니 소리 쪽 정확도가 크게 올랐다는 보고. 타구 사이 간격(리듬)도 도움이 됐다고 합니다.</p>
+      <p class="us"><b>우리:</b> 2단계(소리 + 손목)가 같은 구조입니다. 리듬은 아직 안 넣었습니다.</p></div>
+    <div class="paper"><h3>중계용 모델은 휴대폰 영상에서 무너진다</h3><p class="who">Soeiro-Vuong · Rochet, arXiv 2026</p>
+      <p>중계 화면으로 배운 바운드 검출이 중계에선 0.99점, 휴대폰·코트 높이 영상에선 0.13점. 배우지 않은 규칙(손목 속도를 선수 키로 나눔, 치기와 바운드가 번갈아)으로 휴대폰 영상에서 0.83점.</p>
+      <p class="us"><b>우리:</b> 키 비율로 재는 방향이 맞다는 근거. 낮은 카메라의 먼 코트는 사람도 확인이 어렵다고 해서, 먼 쪽 공은 보조 증거로만 씁니다.</p></div>
+    <div class="paper"><h3>작은 공 추적</h3><p class="who">TrackNet 2019 · TrackNetV3 2023 · WASB 2023</p>
+      <p>여러 프레임을 한 번에 보고 공 위치를 찾는 신경망. V3는 배경 사진을 같이 넣고 끊긴 궤적을 메웁니다.</p>
+      <p class="us"><b>우리:</b> 지금은 배경과 다른 노란 점을 찾는 단순한 방식이라 높은 카메라 단식에서만 믿을 만했습니다. 끊긴 궤적 메우기는 빌려 올 만합니다.</p></div>
+    <div class="paper"><h3>하이라이트 고르기</h3><p class="who">Merler 외 (IBM), IEEE TMM 2019</p>
+      <p>관중 환호·해설 톤·선수 반응으로 '흥분도'를 매겨 메이저 대회 하이라이트를 자동으로 고른 시스템. 공식 하이라이트와 54% 겹쳤습니다.</p>
+      <p class="us"><b>우리:</b> 동호인 경기엔 관중·해설이 없어서 랠리에서 공이 오간 횟수를 씁니다. 끝난 뒤 함성·몸짓은 다음 후보.</p></div>
+    <div class="paper"><h3>아직 아무도 못 푼 것</h3><p class="who">조사 결과</p>
+      <p>아마추어 영상에서 '포인트가 끝났다'(아웃·두 번 바운드)를 자동으로 판정한 논문은 찾지 못했습니다.</p>
+      <p class="us"><b>우리:</b> 그래서 규칙과 '경기 중일 확률'로 갑니다. 사람 기록이 쌓이면 판별기를 다시 배웁니다.</p></div>
+  </div>
+  <details><summary>참고한 논문 목록</summary>
+    <ol class="refs">
+      <li>Xie, Chang, Divakaran, Sun. Structure analysis of soccer video with hidden Markov models. ICASSP 2002. <a href="https://ee.columbia.edu/ln/dvmm/publications/02/icassp02_xlx.pdf">pdf</a></li>
+      <li>Kijak, Gravier, Gros 외. Audiovisual integration for tennis broadcast structuring. Multimedia Tools and Applications 30, 2006. <a href="https://doi.org/10.1007/s11042-006-0031-5">doi</a></li>
+      <li>Delakis, Gravier, Gros. Audiovisual integration with segment models for tennis video parsing. CVIU 111, 2008. <a href="https://research.google/pubs/audiovisual-integration-with-segment-models-for-tennis-video-parsing/">link</a></li>
+      <li>Huang, Cox, Zhou, Xie. Detection of ball hits in a tennis game using audio and visual information. APSIPA ASC 2012. <a href="https://pure.nwpu.edu.cn/zh/publications/detection-of-ball-hits-in-a-tennis-game-using-audio-and-visual-in">link</a></li>
+      <li>Soeiro-Vuong, Rochet. Can event detectors leave the broadcast camera? Evidence from tennis. arXiv 2610.38042, 2026. <a href="https://arxiv.org/abs/2610.38042">arXiv</a></li>
+      <li>Huang 외. TrackNet. arXiv 1907.03698, 2019. <a href="https://arxiv.org/abs/1907.03698">arXiv</a></li>
+      <li>Chen, Wang. TrackNetV3. ACM MMAsia 2023. <a href="https://github.com/qaz812345/TrackNetV3">code</a></li>
+      <li>Tarashima 외. WASB. BMVC 2023. <a href="https://arxiv.org/abs/2311.05237">arXiv</a></li>
+      <li>Merler 외. Automatic curation of sports highlights using multimodal excitement features. IEEE TMM 21(5), 2019. <a href="https://openaccess.thecvf.com/content_cvpr_2017_workshops/w2/html/Merler_Auto-Curation_and_Personalization_CVPR_2017_paper.html">CVPRW 2017 판</a></li>
+      <li>Chaudhury 외. Unsupervised temporal feature aggregation for event detection in unstructured sports videos (탁구 랠리). ISM 2019. <a href="https://arxiv.org/abs/2002.08097">arXiv</a></li>
+    </ol>
+  </details>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>찍을 때 한 가지만</h2>
+  <p class="tip"><b>뒤쪽 펜스 높은 곳에서, 코트 전체가 나오게.</b> 높이 찍은 10/30 단식에서는 공이 네트를 넘는 순간까지 잡혀 하이라이트가 가장 정확했습니다. 눈높이로 찍으면 먼 코트가 작아서 공을 못 쓰고, 선수 움직임과 소리로만 고릅니다.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>아직 안 되는 것</h2>
+  <ul class="clean">
+    <li><b>'멋진' 랠리 고르기:</b> 지금은 공이 오간 횟수만 셉니다. 사람은 네 명이 다 치는 장면, 네트 앞 발리처럼 내용을 보고 고릅니다.</li>
+    <li><b>랠리 끝:</b> 10포인트 중 1포인트 정도는 끝난 뒤 걷거나 공을 넘겨주는 장면이 3초 넘게 붙습니다. 걷는 자세(다리를 펴고 발 간격이 좁음)를 단서로 넣어 봤지만, 늘어짐이 줄어든 만큼 잘림이 늘어서 뺐습니다.</li>
+    <li><b>시간:</b> 새 영상은 관절을 뽑는 데 그래픽카드로 20분 영상당 1시간쯤 걸립니다.</li>
+    <li><b>표본:</b> 사람 기록이 있는 영상이 3개뿐이라 모든 숫자는 참고용입니다.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>코트 노트 · 개인 테니스 분석 프로젝트 · <a href="../index.html">첫 화면</a></p>
+</div></footer>
+</body>
+</html>
