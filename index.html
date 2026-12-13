@@ -798,12 +798,29 @@ function makeStage(o) {
     L([xs[0], y0, 0], [xs[3], y0, 0]); L([xs[1], ys, 0], [xs[2], ys, 0]); L([-ox, ys, 0], [-ox, yn, 0]);     for (const x of xs) L([x, y0, 0], [x, yn, 0]);
     ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2 * dpr; ctx.beginPath(); L([xs[0], yn, 0], [xs[3], yn, 0]); ctx.stroke();
   }
-  function figure(ctx, P, W, H, fg, dpr) {
+  function figure(ctx, P, W, H, fg, dpr, Pp, Pn) {
     const Q = P.map(p => proj(p, W, H)), w = fg.w * dpr;
     ctx.globalAlpha = fg.alpha; ctx.strokeStyle = fg.color; ctx.fillStyle = fg.color; ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.beginPath();
     for (const [a, b] of BONES) { ctx.moveTo(Q[a][0], Q[a][1]); ctx.lineTo(Q[b][0], Q[b][1]); }
     ctx.moveTo(Q[13][0], Q[13][1]); ctx.lineTo(Q[14][0], Q[14][1]); ctx.stroke();
-    if (fg.racket && Q[15]) { ctx.lineWidth = w * 0.55; ctx.beginPath(); ctx.moveTo(Q[5][0], Q[5][1]); ctx.lineTo(Q[15][0], Q[15][1]); ctx.stroke(); ctx.beginPath(); ctx.arc(Q[15][0], Q[15][1], w * 0.9, 0, 7); ctx.fill(); }
+    if (fg.racket && Q[15]) {                              // 라켓: 손잡이 + 타원 머리 (3D 로 만들어 비춘다)
+      const sub = (u, v) => [u[0] - v[0], u[1] - v[1], u[2] - v[2]], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+      const crs = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const nrm = u => { const l = Math.hypot(...u); return l > 1e-6 ? u.map(x => x / l) : null; };
+      const Wr = P[5], s3 = sub(P[15], Wr), L = Math.hypot(...s3), a3 = nrm(s3);
+      if (a3) {
+        // 면이 보는 쪽 ≈ 라켓 끝이 움직이는 쪽 (휘두를 때 면이 진행 방향을 본다). 거의 안 움직이면 바닥과 나란한 폭으로.
+        let face = Pp && Pn && Pp[15] && Pn[15] ? sub(Pn[15], Pp[15]) : null; if (face) face = sub(face, a3.map(x => x * dot(face, a3)));
+        let wv = face && Math.hypot(...face) > 0.02 ? nrm(crs(a3, nrm(face))) : null;
+        if (!wv) wv = nrm(crs(a3, [0, 0, 1])) || [1, 0, 0];
+        const at = t => Wr.map((x, j) => x + s3[j] * t), C = at(0.75);
+        ctx.lineWidth = w * 0.55; ctx.beginPath(); const th = proj(at(0.5), W, H); ctx.moveTo(Q[5][0], Q[5][1]); ctx.lineTo(th[0], th[1]); ctx.stroke();
+        ctx.beginPath();
+        for (let k = 0; k <= 24; k++) { const t = k / 24 * 2 * Math.PI, A = 0.25 * L * Math.cos(t), B = 0.19 * L * Math.sin(t);
+          const q = proj([C[0] + A * a3[0] + B * wv[0], C[1] + A * a3[1] + B * wv[1], C[2] + A * a3[2] + B * wv[2]], W, H); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+        ctx.closePath(); ctx.lineWidth = w * 0.4; ctx.stroke(); const ga = ctx.globalAlpha; ctx.globalAlpha = ga * 0.2; ctx.fill(); ctx.globalAlpha = ga;
+      }
+    }
     const r = Math.max(6, w * 2.1); ctx.beginPath(); ctx.arc(Q[14][0], Q[14][1] - r * 0.4, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     if (fg.glow) {                                         // 고치는 관절: 반짝이는 고리 (세기 = 바뀌는 정도)
       const pulse = 0.75 + 0.25 * Math.sin(performance.now() / 140);
@@ -830,7 +847,7 @@ function makeStage(o) {
       for (let i = 0; i <= f; i++) { const q = proj(o.trail(i), W, H); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
       ctx.stroke();
     }
-    figs.forEach((fg, k) => figure(ctx, Ps[k], W, H, fg, dpr));
+    figs.forEach((fg, k) => figure(ctx, Ps[k], W, H, fg, dpr, fg.racket ? fg.get(Math.max(0, f - 1)) : null, fg.racket ? fg.get(f + 1) : null));
     for (const [a, b, col, lw, dash, al] of (o.lines ? o.lines(f) : [])) {   // 몸 돌림 방향선 (원래 = 흰 점선, 고친 = 주황)
       const A = proj(a, W, H), B = proj(b, W, H); if (A[2] < .3 || B[2] < .3) continue;
       ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.lineWidth = lw * dpr; ctx.lineCap = 'round'; ctx.setLineDash(dash ? [6 * dpr, 6 * dpr] : []);
@@ -887,6 +904,14 @@ function makeStage(o) {
     jump(i, y, p) { setPlaying(false); auto = false; if (y != null) yaw = y; if (p != null) pitch = p; setFrame(i); ph = f; }, show(v) { visible = v; if (v) size(); if (V) { if (v && playing) V.play().catch(() => {}); else V.pause(); } } };
 }
 
+// 라켓 = 손잡이 + 타원 머리 (12-13 사용자: "골프채처럼 길다" — 길이는 실제와 같고, 머리 없이 막대 하나로 그려서 그렇게 보였다).
+//   손목→라켓 끝 L 중 앞쪽 절반이 머리(실제 라켓 69 cm 중 머리 약 34 cm), 머리 폭 = 길이의 0.77배. 2D 는 면이 어디를 보는지 몰라 폭을 k 배로 눌러 그린다.
+function drawRacket2D(ctx, A, B, lw, k = 0.6) {
+  const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy); if (!(L > 1)) return;
+  ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(A[0] + 0.5 * dx, A[1] + 0.5 * dy); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(A[0] + 0.75 * dx, A[1] + 0.75 * dy, 0.25 * L, 0.19 * L * k, Math.atan2(dy, dx), 0, 7);
+  ctx.lineWidth = lw * 0.8; ctx.stroke(); const ga = ctx.globalAlpha; ctx.globalAlpha = ga * 0.18; ctx.fill(); ctx.globalAlpha = ga;
+}
 const unpack = (arr, i, nj) => { const a = arr[i], o = []; for (let j = 0; j < nj; j++) o.push([a[j*3]/100, a[j*3+1]/100, a[j*3+2]/100]); return o; };
 const stages = {};
 let FEED = null;                                  // feed/feed.json — 피드·내 기록 그리기와 카드 열기(openCard)가 같이 쓴다
@@ -1246,7 +1271,7 @@ fetch('forehand/strokes.json').then(r => { if (!r.ok) throw 0; return r.json(); 
     const k = KO[cur.kind], D = cur.dist;
     $('fH1').textContent = `숙련 선수 ${k}는 이렇게 칩니다`;
     $('fDesc').textContent = `${cur.ds_name} — ${cur.level}. ${cur.n.players}명이 친 ${k} ${cur.n.shots}개 중 그 데이터셋 가운데값에 가장 가까운 하나예요. ` +
-      (cur.racket ? '흰 선 끝이 라켓 끝입니다.' : '이 데이터셋은 라켓 기록이 없어 손목까지만 그렸습니다.');
+      (cur.racket ? '타원이 라켓 머리입니다(면 방향은 휘두르는 방향으로 추정).' : '이 데이터셋은 라켓 기록이 없어 손목까지만 그렸습니다.');
     $('fWho').textContent = `${cur.player}` + (cur.racket_speed ? ` · 라켓 끝 ${Math.round(cur.racket_speed * 3.6)} km/h` : '');
     $('fKeyH').textContent = `${cur.ds_name} ${cur.n.players}명 가운데값`;
     const kv = (key, f) => D[key] ? f(D[key].p50) : '—';
@@ -1282,8 +1307,7 @@ fetch('forehand/fh_people.json').then(r => { if (!r.ok) throw 0; return r.json()
     const one = (arr, col, w, al, rk = true) => { const a = arr[i]; if (!a) return; const Q = []; for (let j = 0; j < 16; j++) Q.push([(a[j*2] - c.x) / c.w * W, (a[j*2+1] - c.y) / c.h * H]);
       ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = w * s; ctx.beginPath();
       for (const [p, q] of BONES) if (p !== 14 && q !== 14) { ctx.moveTo(...Q[p]); ctx.lineTo(...Q[q]); }
-      ctx.stroke(); if (rk) { ctx.lineWidth = w * 0.7 * s; ctx.beginPath(); ctx.moveTo(...Q[5]); ctx.lineTo(...Q[15]); ctx.stroke();
-      ctx.beginPath(); ctx.arc(Q[15][0], Q[15][1], w * 1.1 * s, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; };
+      ctx.stroke(); if (rk) drawRacket2D(ctx, Q[5], Q[15], w * 0.7 * s); ctx.globalAlpha = 1; };
     if ($('fhPro').checked) one(d.pro2, '#ffffff', 3.2, .75, gfig.racket);
     if ($('fhMe').checked) one(d.me2, '#d7f238', 3.6, 1);
   };
@@ -1519,8 +1543,7 @@ feedReady.then(async F => {
       for (let j = 0; j < nj; j++) Q.push(a[j*2] || a[j*2+1] ? M(a[j*2], a[j*2+1]) : null);
       ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = w * sc; ctx.beginPath();
       for (const [p, q] of racket ? BONES0 : [...BONES0, [13, 14]]) if (Q[p] && Q[q] && (!racket || (p !== 14 && q !== 14))) { ctx.moveTo(...Q[p]); ctx.lineTo(...Q[q]); }
-      if (racket && Q[5] && Q[15]) { ctx.moveTo(...Q[5]); ctx.lineTo(...Q[15]); }
-      ctx.stroke(); ctx.globalAlpha = 1; };
+      ctx.stroke(); if (racket && Q[5] && Q[15]) drawRacket2D(ctx, Q[5], Q[15], w * sc * 0.8); ctx.globalAlpha = 1; };
     one(cvr.pro, '#ffffff', 2.6, .7); one(cvr.me, '#d7f238', 3, 1);
   };
   const hlCard = (s, h) => `<a class="card hlc" href="#h/${s.id}">
